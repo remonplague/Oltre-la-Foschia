@@ -1,0 +1,64 @@
+<!-- OLTRE LA FOSCHIA - HOMEPAGE: l'arrivo nella Foschia, le notizie dal Campo e il cruscotto. Lo stile sta in olf.css, gli script in olf.js (GitHub: remonplague/Oltre-la-Foschia). -->
+<section class="olf-land" id="olf-land" aria-label="Oltre la Foschia">
+<div class="olf-land-pic" style="--p:url('https://images.unsplash.com/photo-1793910373111-39a15062b54f?w=2000&amp;q=70&amp;auto=format&amp;fit=crop')"></div>
+<canvas class="olf-fogcv" aria-hidden="true"></canvas>
+<div class="olf-land-in">
+<span class="olf-kick">gdr play by forum &middot; ispirato a Percy Jackson</span>
+<h1 class="olf-title">Oltre la Foschia</h1>
+<p class="olf-sub">I mortali vedono una fattoria di fragole, un temporale fuori stagione, un cane un po&rsquo; troppo grosso. <b>Tu vedi il resto.</b></p>
+<div class="olf-cta">
+<a class="olf-btn is-main olf-jump" href="#olf-board">Attraversa il confine</a>
+<button type="button" class="olf-btn" data-olf="oracle">Consulta l&rsquo;Oracolo</button>
+<button type="button" class="olf-btn" data-olf="quiz">Chi &egrave; il tuo genitore divino?</button>
+</div>
+<p class="olf-hint">muovi il cursore: la Foschia si dirada</p>
+</div>
+<span class="olf-scroll" aria-hidden="true"></span>
+</section>
+<div class="olf-ticker" aria-label="Notizie dal Campo">
+<span class="olf-tk-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l7 5V5L6 10zM16 8.5a5 5 0 0 1 0 7"/></svg>Notizie dal Campo</span>
+<div class="olf-ticker-in"><span>Le arpie della mensa non vanno nutrite dopo il coprifuoco</span><span>La parete d&rsquo;arrampicata ora ha il trenta per cento di lava in meno</span><span>Chi trova una dracma nel lago la restituisca alle naiadi</span><span>Caccia alla bandiera: venerd&igrave; sera, armatura obbligatoria</span><span>Il pegaso della stalla tre morde. Non &egrave; niente di personale</span><span>Ispezione delle Case ogni mattina. S&igrave;, anche della vostra</span><span>Vietato chiamare gli dei per nome dopo il tramonto: si offendono</span></div>
+</div>
+<section class="olf-dash" id="olf-board" aria-label="Il Campo oggi">
+<article class="olf-box olf-about">
+<h3 class="olf-h">Il Campo</h3>
+<div class="olf-scroll-box">
+<p>Sulla costa nord di Long Island c&rsquo;&egrave; una collina con un pino. Oltre quel pino, nascosto dalla Foschia, c&rsquo;&egrave; l&rsquo;unico posto al mondo dove un semidio pu&ograve; dormire tranquillo. Pi&ugrave; o meno.</p>
+<p>Le grandi guerre sono ormai leggende raccontate attorno al fal&ograve;. Adesso tocca a una nuova generazione: figli di dei che non sanno ancora di esserlo, satiri in incognito, mortali che vedono troppo.</p>
+<p>Qui l&rsquo;era &egrave; nostra: nessun personaggio canon, nessuna trama gi&agrave; scritta. Solo il Campo, le sue regole e le storie che porterete voi.</p>
+</div>
+</article>
+<article class="olf-box olf-upd">
+<h3 class="olf-h">Bacheca</h3>
+<div class="olf-scroll-box">
+<a class="olf-u" href="/?f=65116536"><time>6 dicembre</time><b>Il confine &egrave; aperto</b><span>Il forum apre i battenti: le Case aspettano i loro semidei.</span></a>
+<a class="olf-u" href="/?f=65123251"><time>6 dicembre</time><b>Lo Schedario &egrave; aperto</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda.</span></a>
+<a class="olf-u" href="/?f=65123262"><time>6 dicembre</time><b>Prima impresa in arrivo</b><span>L&rsquo;Oracolo sta preparando qualcosa. Tenete pronte le armi.</span></a>
+</div>
+</article>
+<div class="olf-box olf-live al-latest">
+<h3 class="olf-h">Ultime attivit&agrave;</h3>
+<div class="wg-hub"></div>
+</div>
+<article class="olf-box olf-oracle">
+<div class="olf-or-art" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 120 130"><path d="M24 44h72"/><path d="M29 44c0 20 13 32 31 32s31-12 31-32"/><circle cx="19" cy="40" r="5.5"/><circle cx="101" cy="40" r="5.5"/><path class="olf-coal" d="M36 44c6-8 15-11 24-11s18 3 24 11z"/><path d="M45 72 30 124M75 72l15 52M60 76v48M37 100h46M25 124h10M85 124h10M55 124h10"/></svg></div>
+<div class="olf-or-txt">
+<h3 class="olf-h">L&rsquo;Oracolo di Delfi</h3>
+<p class="olf-or-intro">Il fumo verde sale dal tripode. Fai una domanda ad alta voce, o almeno pensala con convinzione.</p>
+<div class="olf-prophecy" aria-live="polite"></div>
+<button type="button" class="olf-btn is-main" data-olf="ask">Interroga l&rsquo;Oracolo</button>
+</div>
+</article>
+<section class="olf-box olf-omega" id="olf-omega">
+<header class="olf-om-head"><h3 class="olf-h">L&rsquo;Omega delle Case</h3><p>Venti Case attorno al focolare. Passa sopra una Casa per scoprire chi ci abita.</p></header>
+<div class="olf-omega-map"></div>
+<p class="olf-omega-stat">Il censimento del Campo &egrave; in corso&hellip;</p>
+<div class="olf-om-cta"><button type="button" class="olf-btn is-main" data-olf="quiz">Scopri la tua Casa</button></div>
+</section>
+<a class="olf-box olf-guide" href="/?f=65116536" style="--img:url('https://images.unsplash.com/photo-1721363477058-64530be64e00?w=1200&amp;q=62&amp;auto=format&amp;fit=crop')"><span class="olf-g-k">la guida del semidio</span><b>Tutto quello che devi sapere prima di attraversare il confine</b><span class="olf-g-go">leggi la guida</span></a>
+<aside class="olf-box olf-staff">
+<h3 class="olf-h">Staff</h3>
+<div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div>
+</aside>
+<nav class="olf-box olf-quick" aria-label="Collegamenti rapidi"><a href="/?f=65116537">Presentati</a><a href="/?f=65123251">Prestavolti</a><a href="/?f=65123252">Richieste e legami</a><a href="/?f=65123255">Le Case</a><a href="/?f=65123261">Imprese</a><a href="/?f=65123262">Eventi di trama</a><a class="is-main" href="/?f=65123250">Crea la scheda</a></nav>
+</section>
