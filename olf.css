@@ -2390,13 +2390,13 @@ html.wg-light .al-ci-pic{background:var(--panel3)}
 html :where(.tc-land, .tc-arches, .al-board, .al-board>div, .al-notices, .al-latest)>*{margin-left:0; margin-right:0}
 
 /* etichette, titoli, pulsanti */
-.al-kick{padding:5px 11px 4px; border-radius:20px; background:linear-gradient(90deg, var(--gold), var(--rose)); color:var(--on-acc); font:700 8.5px/1 var(--f-text); letter-spacing:.26em}
+.al-kick{padding:5px 11px 4px; border-radius:20px; background:linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 65%, #ffd38f)); color:var(--on-acc); font:700 8.5px/1 var(--f-text); letter-spacing:.26em}
 .al-box-h{font:700 9.5px/1 var(--f-text); letter-spacing:.28em; color:var(--muted)}
 .al-box-h::before{content:'\2726'; font:400 11px/1 var(--f-display); letter-spacing:0; color:var(--rose)}
 .al-h2, .al3-mem-h h2{font:400 48px/.95 var(--f-goth)!important; letter-spacing:0!important; text-transform:lowercase; color:var(--text-strong); text-shadow:var(--glow)}
 .al-h2::first-letter, .al3-sh-id h2::first-letter, .al3-mem-h h2::first-letter, .al3-ac-nick::first-letter{color:inherit}
 .al-btn{border-radius:22px; font-family:var(--f-text)}
-.al-btn-main{background:linear-gradient(90deg, var(--gold), var(--rose)); border-color:transparent}
+.al-btn-main{background:linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 65%, #ffd38f)); border-color:transparent}
 .al-sec-head .al-h2{margin-top:14px}
 .al-sec-head::after{content:''; display:block; width:150px; height:34px; margin:10px auto 0; background:var(--gold); -webkit-mask:var(--orn) center / contain no-repeat; mask:var(--orn) center / contain no-repeat; opacity:.6}
 
@@ -2446,7 +2446,7 @@ html.wg-light .al-rail{background:rgba(248,246,242,.92)!important}
 .al-rail-btn{border-radius:50%!important}
 .al-rail-btn span{font-size:19px; line-height:1}
 .al-rail-jump.is-on{color:var(--text-strong)!important; border-color:rgba(var(--acc-rgb),.6)!important; box-shadow:0 0 14px rgba(var(--acc-rgb),.35)}
-.al-rail-cast{background:linear-gradient(180deg, var(--gold), var(--rose))!important; color:var(--on-acc)!important}
+.al-rail-cast{background:linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--gold) 65%, #ffd38f))!important; color:var(--on-acc)!important}
 .al-rail-cast span{display:grid; place-items:center}
 .al-rail-btn::before{border-radius:20px!important; font-family:var(--f-text)!important}
 .al-cast{background:radial-gradient(120% 40% at 50% 0, rgba(var(--acc-rgb),.1), transparent 70%), var(--panel)!important; border-left:1px solid var(--line2)!important}
@@ -2488,7 +2488,7 @@ html.wg-light .av-pop-bg{background:rgba(60,50,70,.3)}
 .al3-game .av-narr .av-say{font-weight:600; color:var(--text-strong)}
 .av-rib-n, .av-rib-b{font-family:var(--f-text)}
 .av-rib-n{border-radius:20px}
-.wg-bico{background:linear-gradient(135deg, var(--gold), var(--rose))!important}
+.wg-bico{background:linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 65%, #ffd38f))!important}
 
 /* scheda del personaggio */
 .al3-sheet .al3-sh-hero{background:radial-gradient(circle at 0 0, color-mix(in srgb, var(--vc) 18%, transparent), transparent 55%), var(--panel)}
@@ -2563,7 +2563,7 @@ li.visitatore .aa.thumbs a{border-radius:50%!important}
 .al3-ac-pic::before{left:-13px!important}
 .al3-ac-pic::after{right:-13px!important; left:auto!important}
 .al3-ac-grp{transform:none!important; border-radius:20px!important; font-family:var(--f-text)!important}
-.al3-ac-grp.is-staff{background:linear-gradient(90deg, var(--gold), var(--rose))!important; border-color:transparent!important}
+.al3-ac-grp.is-staff{background:linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 65%, #ffd38f))!important; border-color:transparent!important}
 .al3-ac-facts>div{border-left-width:1px!important; border-radius:10px}
 .al3-ac-facts b{font:400 18px/1 var(--f-display)!important}
 /* titoli degli ultimi messaggi: come sono scritti */
@@ -2627,10 +2627,12 @@ html body .wg-topbar::after{content:''!important; display:block!important; posit
 .al-brand:hover .al-dot{fill:var(--fire); filter:drop-shadow(0 0 6px rgba(var(--fire-rgb),.9))}
 
 /* ---------- testata delle pagine interne ---------- */
-.header a>span:not(.wg-tagline){font:700 50px/1 var(--f-deco)!important; letter-spacing:.02em!important; text-transform:none!important; text-shadow:0 0 22px rgba(255,214,170,.28), 0 0 60px rgba(232,145,58,.3), 0 4px 24px rgba(0,0,0,.8)!important}
-.header::after{content:''; position:absolute; z-index:1; left:0; right:0; bottom:0; height:70%; background:linear-gradient(0deg, var(--frame), transparent); pointer-events:none}
-.header>*{position:relative; z-index:2}
-@media screen and (max-width: 768px){.header a>span:not(.wg-tagline){font-size:32px!important}}
+.header a::before{content:'\25B2\00a0\00a0 campo mezzosangue \00B7  long island \00a0\00a0\25B2'!important; font:600 9px/1 var(--f-text)!important; letter-spacing:.42em!important; color:var(--gold-text)!important}
+.header.has-img::before{background-position:center 62%!important; filter:saturate(1.05) brightness(.8)!important}
+.header.has-img::after{background:radial-gradient(ellipse 70% 120% at 50% 40%, rgba(5,7,10,.15), rgba(5,7,10,.7) 80%), linear-gradient(180deg, transparent 50%, var(--frame)), radial-gradient(ellipse 120% 50% at 50% 100%, rgba(214,226,224,.18), transparent 70%)!important}
+html.wg-light .header.has-img::after{background:radial-gradient(ellipse 70% 120% at 50% 40%, rgba(5,7,10,.1), rgba(5,7,10,.55) 80%), linear-gradient(180deg, transparent 55%, var(--frame))!important}
+.header a>span:not(.wg-tagline){font:700 50px/1 var(--f-deco)!important; letter-spacing:.02em!important; text-transform:none!important; color:#fbf4e8!important; text-shadow:0 0 22px rgba(255,214,170,.28), 0 0 60px rgba(232,145,58,.3), 0 4px 24px rgba(0,0,0,.8)!important}
+@media screen and (max-width: 768px){.header a>span:not(.wg-tagline){font-size:30px!important}}
 
 /* ---------- titoli: inciso nel marmo ---------- */
 .al-h2, .al3-mem-h h2{font:700 34px/1.05 var(--f-goth)!important; letter-spacing:.06em!important; text-transform:none!important}
@@ -2891,6 +2893,8 @@ html.wg-light .olf-tip{background:rgba(255,253,249,.97)}
    Poi le notizie dal Campo, il cruscotto, l'Oracolo e l'Omega delle Case.
    ===================================================================== */
 html.olf-lock{overflow:hidden}
+/* il riquadro homepage di ForumFree sta dentro una tabella: la si scioglie, cosi' niente la allarga */
+#board .container>table:has(#olf-land), #board .container>table:has(#olf-land)>tbody, #board .container>table:has(#olf-land)>tbody>tr, #board .container>table:has(#olf-land)>tbody>tr>td{display:block; width:auto!important; margin:0!important; padding:0!important; border:0!important; background:none!important; text-align:left}
 #board .container>.olf-land, #board .olf-land{margin-left:-16px; margin-right:-16px}
 .olf-land{position:relative; z-index:0; box-sizing:border-box; min-height:max(620px, calc(100vh - 64px)); display:grid; place-items:center; overflow:hidden; isolation:isolate; text-align:center; background:#05070a; color:#fbf4e8; cursor:crosshair}
 .olf-land-pic{position:absolute; inset:-3%; z-index:-4; background:var(--p) center 58% / cover no-repeat; filter:saturate(1.15) contrast(1.06) brightness(.95); animation:olf-kb 46s ease-in-out infinite alternate}
@@ -2901,9 +2905,13 @@ html.olf-lock{overflow:hidden}
 @keyframes olf-flash{0%, 92%, 100%{opacity:0} 92.6%{opacity:.85} 93.2%{opacity:.08} 93.8%{opacity:.55} 95.5%{opacity:0}}
 .olf-land-in{position:relative; z-index:1; max-width:920px; padding:110px 24px 90px; cursor:default}
 .olf-kick{display:inline-block; padding:7px 15px 6px; border:1px solid rgba(232,145,58,.65); border-radius:3px; background:rgba(5,7,10,.5); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); font:600 9.5px/1 var(--f-text); letter-spacing:.36em; text-transform:uppercase; color:#f7c289}
-.olf-title{margin:26px 0 16px; padding:0; font:700 clamp(48px, 8.6vw, 118px)/.95 var(--f-deco)!important; letter-spacing:.005em; color:#fbf4e8; text-shadow:0 0 26px rgba(255,214,170,.38), 0 0 90px rgba(232,145,58,.4), 0 6px 34px rgba(0,0,0,.85)}
+.olf-title{margin:22px 0 18px; padding:0; font:700 clamp(58px, 10.5vw, 150px)/.9 var(--f-deco)!important; letter-spacing:.005em; color:#fbf4e8; text-shadow:0 0 26px rgba(255,214,170,.38), 0 0 90px rgba(232,145,58,.4), 0 6px 34px rgba(0,0,0,.85)}
 .olf-title span{display:inline-block; opacity:0; transform:translateY(26px); filter:blur(10px); animation:olf-in 1.2s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i, 0) * 55ms + 250ms)}
 .olf-title span.sp{width:.28em; animation:none; opacity:1; filter:none; transform:none}
+.olf-title .olf-t1, .olf-title .olf-t2, .olf-title span.w{display:block; opacity:1; filter:none; transform:none; animation:none}
+.olf-title span.w{display:inline-block; white-space:nowrap}
+.olf-title .olf-t1{margin:0 0 .12em; font-size:.3em; letter-spacing:.55em; padding-left:.55em; color:#f7c289; text-shadow:0 0 18px rgba(232,145,58,.6), 0 2px 12px rgba(0,0,0,.8)}
+.olf-title .olf-t2{letter-spacing:.02em}
 @keyframes olf-in{to{opacity:1; transform:none; filter:none}}
 .olf-sub{max-width:640px; margin:0 auto 34px; font:italic 400 19px/1.6 var(--f-quote); color:#ece8de; text-shadow:0 2px 16px rgba(0,0,0,.9)}
 .olf-sub b{font-style:normal; font-weight:600; color:#f7c289}
@@ -2922,7 +2930,7 @@ html.olf-lock{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.olf-land-pic, .olf-land::after, .olf-title span, .olf-hint, .olf-scroll{animation:none!important; opacity:1!important; transform:none!important; filter:none!important}}
 
 /* ---------- notizie dal Campo: il nastro arancione ---------- */
-.olf-ticker{position:relative; z-index:1; display:flex; margin:0 -16px; overflow:hidden; background:var(--gold); color:#170c02; box-shadow:0 10px 30px rgba(232,145,58,.18)}
+.olf-ticker{position:relative; z-index:1; display:flex; contain:inline-size; margin:0 -16px; overflow:hidden; background:var(--gold); color:#170c02; box-shadow:0 10px 30px rgba(232,145,58,.18)}
 .olf-tk-h{position:relative; z-index:2; flex:0 0 auto; display:flex; align-items:center; gap:9px; padding:12px 20px 11px; background:#170c02; color:var(--gold); font:700 10.5px/1 var(--f-goth); letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; clip-path:polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding-right:30px}
 .olf-tk-h svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .olf-ticker-in{display:flex; width:max-content; animation:olf-marquee 70s linear infinite}
@@ -2933,7 +2941,7 @@ html.olf-lock{overflow:hidden}
 html.wg-light .olf-ticker{color:#fff} html.wg-light .olf-tk-h{background:#1d1912}
 
 /* ---------- il cruscotto ---------- */
-.olf-dash{display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:18px; margin:30px 0 8px; padding:0}
+.olf-dash{display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:18px; margin:30px 0 8px; padding:0; text-align:left}
 .olf-dash>*{margin:0!important; min-width:0}
 .olf-box{position:relative; box-sizing:border-box; padding:22px 24px 22px; background:linear-gradient(180deg, rgba(255,255,255,.018), transparent 160px), var(--panel); border:1px solid var(--line2); border-radius:8px; box-shadow:0 18px 44px rgba(0,0,0,.36)}
 html.wg-light .olf-box{box-shadow:0 12px 30px rgba(70,55,35,.1)}

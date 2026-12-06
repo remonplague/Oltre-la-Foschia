@@ -7865,17 +7865,30 @@ var WG_CONFIG = {
     if (!land || land.getAttribute("data-on")) return;
     land.setAttribute("data-on", "1");
     var title = q(".olf-title", land);
-    if (title && !title.querySelector("span")) {
-      var t = title.textContent,
-        k = 0;
-      title.setAttribute("aria-label", t);
-      title.innerHTML = t
-        .split("")
-        .map(function (ch) {
-          if (ch === " ") return '<span class="sp" aria-hidden="true"> </span>';
-          return '<span aria-hidden="true" style="--i:' + k++ + '">' + esc(ch) + "</span>";
-        })
-        .join("");
+    if (title && !title.getAttribute("data-split")) {
+      title.setAttribute("data-split", "1");
+      var k = 0;
+      if (!title.getAttribute("aria-label")) title.setAttribute("aria-label", title.textContent.replace(/\s+/g, " ").trim());
+      var parts = qa(".olf-t1, .olf-t2", title);
+      if (!parts.length) parts = [title];
+      parts.forEach(function (el) {
+        el.innerHTML = el.textContent
+          .trim()
+          .split(/\s+/)
+          .map(function (w) {
+            return (
+              '<span class="w" aria-hidden="true">' +
+              w
+                .split("")
+                .map(function (ch) {
+                  return '<span style="--i:' + k++ + '">' + esc(ch) + "</span>";
+                })
+                .join("") +
+              "</span>"
+            );
+          })
+          .join('<span class="sp" aria-hidden="true"> </span>');
+      });
     }
     var cv = q("canvas.olf-fogcv", land);
     if (!cv || !cv.getContext) return;
@@ -7910,13 +7923,24 @@ var WG_CONFIG = {
         });
     }
     size();
-    window.addEventListener("resize", function () {
-      size();
-    });
-    function brush(x, y, r) {
+    if (window.ResizeObserver) {
+      var lastW = 0;
+      new ResizeObserver(function () {
+        var w = Math.round(land.getBoundingClientRect().width);
+        if (w !== lastW) {
+          lastW = w;
+          size();
+        }
+      }).observe(land);
+    } else
+      window.addEventListener("resize", function () {
+        size();
+      });
+    function brush(x, y, r, a) {
+      a = a || 1;
       var g = mx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, "rgba(0,0,0,.95)");
-      g.addColorStop(0.55, "rgba(0,0,0,.6)");
+      g.addColorStop(0, "rgba(0,0,0," + 0.55 * a + ")");
+      g.addColorStop(0.45, "rgba(0,0,0," + 0.3 * a + ")");
       g.addColorStop(1, "rgba(0,0,0,0)");
       mx.fillStyle = g;
       mx.beginPath();
@@ -7952,7 +7976,7 @@ var WG_CONFIG = {
       mx.fillStyle = "rgba(0,0,0,.012)";
       mx.fillRect(0, 0, W, Hh);
       mx.globalCompositeOperation = "source-over";
-      var R = Math.max(W, Hh) * 0.11;
+      var R = Math.max(W, Hh) * 0.13;
       if (mouse) {
         if (last) {
           var dx = mouse.x - last.x,
@@ -7964,7 +7988,7 @@ var WG_CONFIG = {
         last = { x: mouse.x, y: mouse.y };
       } else if (!land.classList.contains("is-touched")) {
         /* finche' nessuno tocca, la Foschia respira da sola */
-        brush(W * (0.5 + 0.28 * Math.sin(t * 0.35)), Hh * (0.55 + 0.14 * Math.cos(t * 0.5)), R * 1.1);
+        brush(W * (0.5 + 0.32 * Math.sin(t * 0.3)), Hh * (0.6 + 0.16 * Math.cos(t * 0.45)), R * 1.5, 0.22);
       }
       ctx.clearRect(0, 0, W, Hh);
       ctx.globalCompositeOperation = "source-over";
@@ -7982,8 +8006,8 @@ var WG_CONFIG = {
       }
       /* velo uniforme sotto le nuvole, piu' denso in basso */
       var v = ctx.createLinearGradient(0, 0, 0, Hh);
-      v.addColorStop(0, light ? "rgba(255,255,255,.12)" : "rgba(160,176,174,.10)");
-      v.addColorStop(1, light ? "rgba(255,255,255,.6)" : "rgba(170,186,184,.42)");
+      v.addColorStop(0, light ? "rgba(255,255,255,.1)" : "rgba(160,176,174,.06)");
+      v.addColorStop(1, light ? "rgba(255,255,255,.5)" : "rgba(170,186,184,.36)");
       ctx.fillStyle = v;
       ctx.fillRect(0, 0, W, Hh);
       ctx.globalCompositeOperation = "destination-out";
