@@ -61,5 +61,14 @@ scrive il codice del nuovo commit nel riquadro "in cima" di ForumFree (tre volte
   Gruppi di sezioni sotto un frontone di tempio, ritratti con frontone e simbolo del
   riconoscimento, meandro greco, homepage con Foschia interattiva, Oracolo, Omega delle Case
   e test del genitore divino.
+- **v4, Linea Omega**: interfaccia nuova. La metropolitana del mito, 1928: nero caldo,
+  ottone, vino, terracotta e smalto crema (giorno: smalto crema e ottone brunito). Caratteri
+  Limelight, Big Shoulders Display, Cormorant Garamond e Inter. Homepage a banchina: linee da
+  scegliere con quadrante e partenze in tempo reale, treno con i semidei nei finestrini,
+  manifesti in banchina, mappa della rete (ogni fermata e' una sezione), Omega delle Case e
+  biglietto del test. Gruppi di sezioni come cartelli di linea, ritratti in cornice d'ottone.
+  Le Doti: Forza, Agilita', Ingegno, Fascino, Sangue divino e Foschia (da 1 a 5) piu' Eta',
+  Livello, Estati al Campo e Dracme, sempre in vista sotto il ritratto nei post di gioco e
+  nella scheda.
 
 Codice di Skylark. Tutti i diritti riservati.

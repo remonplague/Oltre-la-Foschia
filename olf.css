@@ -3269,3 +3269,11 @@ html.wg-light .olf-cab-n{fill:#7a561c}
 .al3-game .av-narr::first-letter{font:600 3.5em/.78 var(--f-goth)!important; font-style:normal!important}
 #topic td.al-has-pc .olf-chips{display:flex!important; flex-flow:row wrap!important; justify-content:center; width:100%}
 #topic td.al-has-pc .olf-chips span{display:inline-block!important; width:auto!important}
+/* annunci: il testo scorre sotto l'etichetta e sparisce sul bordo */
+.lx-board .lx-board-f{padding-left:0}
+.lx-board-f b{padding-left:16px}
+.lx-pst-n{font:italic 600 30px/1 var(--f-goth)!important}
+.board .mback_center{padding:42px 0 64px!important}
+.board>li.skin_tbl>.mainbg{padding-top:18px!important}
+html.wg-light .olf-mortal{text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6)}
+.lx-train-in{animation-duration:48s}
