@@ -47,7 +47,7 @@ html:not(.olf-skin) .container a{color:#F1D58E}
 html:not(.olf-skin) .container a:hover{color:#FBF4E4}
 html:not(.olf-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #1C140D, #0B0806) !important; border-bottom:1px solid #3A2A17}
 html:not(.olf-skin) .container>h1.header{padding:58px 20px 50px}
-html:not(.olf-skin) .container>.header::before{content:'Linea \03A9\000020\0000B7\000020Campo Mezzosangue'; display:block; margin:0 0 14px; font:500 10px/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F1D58E}
+html:not(.olf-skin) .container>.header::before{content:'Linea \3A9 \20 \B7 \20 Campo Mezzosangue'; display:block; margin:0 0 14px; font:500 10px/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F1D58E}
 html:not(.olf-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #D6A64A, transparent)}
 html:not(.olf-skin) .container>.header a, html:not(.olf-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Cormorant Garamond',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#FBF4E4!important; text-decoration:none!important}
 html:not(.olf-skin) .container>h1.header a, html:not(.olf-skin) .container>h1.header span{font-size:46px!important}
@@ -125,8 +125,8 @@ html:not(.olf-skin) body.error .msg .darkbar input{padding:13px 28px!important; 
 @media (max-width: 600px){html:not(.olf-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.olf-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.olf-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
 
 /* ---------- Oltre la Foschia: pagina di errore, una fermata soppressa ---------- */
-html:not(.olf-skin) body.error .msg::before{content:'\03A9'!important; font-family:'Limelight',Georgia,serif!important; font-weight:400!important; background:#120D09!important; border:3px solid #D6A64A!important; box-shadow:inset 0 0 0 3px #120D09, inset 0 0 0 5px #6E1D2A, 0 0 40px rgba(255,181,71,.25)!important; color:#F1D58E!important}
-html:not(.olf-skin) body.error .msg .skin_tbl::after{content:'\03A9'!important; font-family:'Limelight',Georgia,serif!important}
+html:not(.olf-skin) body.error .msg::before{content:'\3A9 '!important; font-family:'Limelight',Georgia,serif!important; font-weight:400!important; background:#120D09!important; border:3px solid #D6A64A!important; box-shadow:inset 0 0 0 3px #120D09, inset 0 0 0 5px #6E1D2A, 0 0 40px rgba(255,181,71,.25)!important; color:#F1D58E!important}
+html:not(.olf-skin) body.error .msg .skin_tbl::after{content:'\3A9 '!important; font-family:'Limelight',Georgia,serif!important}
 html:not(.olf-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#D6A64A!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
 html:not(.olf-skin) body.error .msg .mtitle{font-family:'Cormorant Garamond',Georgia,serif!important; font-style:italic!important; font-weight:600!important; text-transform:none!important; letter-spacing:0!important}
 html:not(.olf-skin) body.error .msg .mtitle::before{font-family:'Big Shoulders Display','Arial Narrow',sans-serif!important; font-weight:800!important; color:#F1D58E!important}
