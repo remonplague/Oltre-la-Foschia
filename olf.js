@@ -1774,7 +1774,7 @@ var WG_CONFIG = {
         '<div class="al3-sh-id"><span class="al-kick">Scheda personaggio</span><h2>' +
         esc(name) +
         '</h2><p class="al3-sh-sub">' +
-        esc([c.ruolo, v.name || c.villaggio].filter(Boolean).join(" \u00b7 ")) +
+        esc(olfSub(c, v)) +
         "</p>";
       if (quote) h += "<blockquote>" + esc(quote) + "</blockquote>";
       h += '<div class="al3-ids av-ids">';

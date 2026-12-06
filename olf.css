@@ -3238,3 +3238,34 @@ html.wg-light .olf-cab-n{fill:#7a561c}
  .lx-sh-t{font-size:30px!important}
 }
 @media (prefers-reduced-motion: reduce){.lx-train-in, .olf-ticker-in, .lx-lamp, .lx-dot, .olf-fog::before, .olf-fog::after{animation:none!important}}
+
+/* ---------- ritocchi dopo la prima prova ---------- */
+/* ForumFree centra ogni div con margin:auto: qui dentro no, cosi' griglie e colonne restano piene */
+.lx-hero div, .lx-sec div, .olf-stats div, .lx-stop div, .lx-quick div{margin-left:0; margin-right:0}
+.lx-hero .lx-hero-in{margin:0 auto}
+.lx-hero .lx-train{margin:40px -40px 0}
+.lx-hero .lx-edge{margin:0 -40px}
+.lx-sec .olf-omega-map{margin:0 auto}
+@media (max-width:700px){.lx-hero .lx-train, .lx-hero .lx-edge{margin-left:-16px; margin-right:-16px}}
+.lx-train-in{animation-delay:-26s}
+.lx-posters{grid-template-columns:repeat(3, minmax(0, 290px)); justify-content:center; gap:44px}
+@media (max-width:900px){.lx-posters{grid-template-columns:repeat(2, minmax(0, 290px))}}
+.lx-board-f{position:relative}
+.lx-board-f b{position:relative; z-index:2; padding-right:12px; background:#0b0806; box-shadow:12px 0 12px #0b0806}
+/* capistazione */
+.lx-staff .tc-staff-list{display:flex; flex-wrap:wrap; gap:12px 18px}
+.lx-staff .tc-mem{display:flex; align-items:center; gap:12px; text-decoration:none!important}
+.lx-staff .tc-pic{display:grid; place-items:center; flex:0 0 auto; width:46px!important; height:46px!important; overflow:hidden; border-radius:50%; background:var(--tile); box-shadow:0 0 0 2px var(--panel), 0 0 0 3.5px var(--gold); font:400 20px/1 var(--f-deco); color:var(--gold-text)}
+.lx-staff .tc-pic img{display:block; width:100%!important; height:100%!important; max-width:none!important; object-fit:cover; object-position:50% 25%}
+.lx-staff .tc-mem-t{display:flex; flex-direction:column; gap:4px}
+.lx-staff .tc-mem-t b{font:italic 600 21px/1 var(--f-goth); color:var(--text-strong)}
+.lx-staff .tc-mem-t small{font:800 10px/1 var(--f-caps); letter-spacing:.2em; text-transform:uppercase; color:var(--terra)}
+/* cartello della linea: il sottotitolo sotto il cartello */
+.board .mtitle{position:relative!important}
+.board .mback_center{overflow:visible!important; padding:42px 0 74px!important}
+.board .mtitle::after{top:calc(100% + 30px)!important}
+#forum .container>.board .mback_center{padding:36px 0 66px!important}
+/* capolettera nei post di gioco: Cormorant, nel colore del genitore divino */
+.al3-game .av-narr::first-letter{font:600 3.5em/.78 var(--f-goth)!important; font-style:normal!important}
+#topic td.al-has-pc .olf-chips{display:flex!important; flex-flow:row wrap!important; justify-content:center; width:100%}
+#topic td.al-has-pc .olf-chips span{display:inline-block!important; width:auto!important}
