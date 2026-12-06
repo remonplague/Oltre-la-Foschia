@@ -110,7 +110,7 @@ html:not(.olf-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none
 html:not(.olf-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#DADFDB}
 html:not(.olf-skin) body.error .msg ul.list>li>br, html:not(.olf-skin) body.error .msg ul.list .alert br{display:none}
 html:not(.olf-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
-html:not(.olf-skin) body.error .msg ul.list .alert::before{content:'Questa pagina si \E8  persa nel Labirinto. Forse \E8  stata spostata o cancellata, o forse la Foschia non ti permette di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Literata',Georgia,Georgia,serif; color:#DADFDB}
+html:not(.olf-skin) body.error .msg ul.list .alert::before{content:'Questa pagina si \E8\20 persa nel Labirinto. Forse \E8\20 stata spostata o cancellata, o forse la Foschia non ti permette di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Literata',Georgia,Georgia,serif; color:#DADFDB}
 html:not(.olf-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(232,145,58,.4); border-left:3px solid #E8913A; background:rgba(232,145,58,.08); font:500 14px/1.5 'Jost','Segoe UI',Arial,sans-serif; color:#F7F1E5}
 html:not(.olf-skin) body.error .msg ul.list .alert b span{font:inherit}
 html:not(.olf-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #232C36}
