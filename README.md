@@ -1,2 +1,65 @@
-# Oltre-la-Foschia
-Skin e script del GDR Oltre la Foschia (oltrelafoscha.forumfree.it), ispirato a Percy Jackson.
+# Oltre la Foschia
+
+Skin e script del forum **Oltre la Foschia** (oltrelafoschia.forumfree.it), un GDR play by forum
+ispirato al mondo di Percy Jackson e gli dei dell'Olimpo, con storia e personaggi originali.
+Il Campo Mezzosangue, le venti Case, il mondo dei mortali e cio' che la Foschia nasconde.
+
+Il motore (barra in alto, pannelli, discussioni, schede, calendario, Tocca a te) deriva da quello di
+Tre Cieli; identita' grafica, homepage e funzioni del mito sono nuove.
+
+## File
+
+| File | Cosa contiene | Dove viene caricato |
+|---|---|---|
+| `olf-boot.js` | Avvio: dati salvati, tema Artemide/Apollo, ingresso riservato agli utenti registrati | Riquadro "in cima", per primo |
+| `olf.css` | Tutta la grafica del forum (notte e giorno), homepage compresa | Riquadro "in cima" |
+| `olf.js` | Tutti gli script (vedi sotto) | Riquadro "in cima" |
+| `forumfree/` | Il codice da incollare nei riquadri di ForumFree e in "Colori e stili" | — |
+
+`forumfree/colori-e-stili.css` e' una base di emergenza: vale solo se i file di GitHub
+non arrivano e nelle pagine di errore (il Labirinto), dove ForumFree non carica i riquadri HTML.
+
+## Cosa fanno gli script
+
+- **La Foschia**: nebbia che scorre sullo sfondo; sulle foto delle sezioni la Foschia copre i
+  colori e mostra come i mortali vedono il luogo, al passaggio si dirada e rivela la verita'.
+- **Homepage**: un tempio di notte nascosto dalla Foschia, che si dirada seguendo il cursore;
+  il nastro arancione delle notizie dal Campo; il cruscotto (il Campo, bacheca, ultime attivita'
+  con tagboard, staff, collegamenti); l'**Oracolo di Delfi**, che compone profezie a caso;
+  l'**Omega delle Case**, le venti Case attorno al focolare con il numero di semidei
+  riconosciuti per ognuna; il test **Chi e' il tuo genitore divino?**
+- **Il riconoscimento**: ogni personaggio ha il simbolo del genitore divino (fulmine, tridente,
+  civetta...) sul ritratto; al passaggio il simbolo si accende sopra la testa.
+- **Barra in alto, pannello del personaggio, scorciatoie, ricerca (Ctrl K), Tocca a te,
+  calendario delle giocate, discussioni con la scheda accanto ai post, profilo, lista utenti,
+  Messenger**: dal motore di Tre Cieli, con la grafica di Oltre la Foschia.
+- **Schede**: i campi letti sono Nome, Ritratto, Genitore divino, Casa, Specie, Luogo di nascita,
+  Eta', Arma, Poteri, Difetto fatale, Citazione, Volto, Interpretato da; le parti Aspetto,
+  Carattere, Storia, Moodboard, Legami.
+
+Le Case stanno in `olf.js`, nel blocco `VILL` (nome, numero, colore, simbolo); le sezioni in
+`WG_CONFIG.sections` (colore, foto, citazione, come le vedono i mortali).
+
+## Aggiornare
+
+I file arrivano al forum tramite jsDelivr con il codice di un commit fisso (per esempio
+`@1a2b3c...` nell'indirizzo). Una modifica qui diventa visibile sul forum solo quando si
+scrive il codice del nuovo commit nel riquadro "in cima" di ForumFree (tre volte).
+
+## Regole
+
+- Solo codice: niente immagini o file pesanti in questo progetto.
+- Niente password, chiavi o dati privati: il progetto e' pubblico.
+- Le pubblicita' e i crediti di ForumFree non vengono toccati.
+- Grafiche originali: i forum di riferimento sono solo ispirazione.
+- Foto da Unsplash (licenza Unsplash), caricate dal loro sito.
+
+## Versioni
+
+- **v1**: prima versione. Notte (Artemide) in nero mare con arancio del Campo, bronzo celeste e
+  fuoco greco; giorno (Apollo) in marmo chiaro. Titoli in Cinzel, testo in Jost e Literata.
+  Gruppi di sezioni sotto un frontone di tempio, ritratti con frontone e simbolo del
+  riconoscimento, meandro greco, homepage con Foschia interattiva, Oracolo, Omega delle Case
+  e test del genitore divino.
+
+Codice di Skylark. Tutti i diritti riservati.
