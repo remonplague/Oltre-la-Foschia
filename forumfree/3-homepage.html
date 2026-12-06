@@ -1,64 +1,83 @@
-<!-- OLTRE LA FOSCHIA - HOMEPAGE: l'arrivo nella Foschia, le notizie dal Campo e il cruscotto. Lo stile sta in olf.css, gli script in olf.js (GitHub: remonplague/Oltre-la-Foschia). -->
-<section class="olf-land" id="olf-land" aria-label="Oltre la Foschia">
-<div class="olf-land-pic" style="--p:url('https://images.unsplash.com/photo-1793910373111-39a15062b54f?w=2000&amp;q=70&amp;auto=format&amp;fit=crop')"></div>
-<canvas class="olf-fogcv" aria-hidden="true"></canvas>
-<div class="olf-land-in">
-<span class="olf-kick">gdr play by forum &middot; ispirato a Percy Jackson</span>
-<h1 class="olf-title" aria-label="Oltre la Foschia"><span class="olf-t1">Oltre la</span><span class="olf-t2">Foschia</span></h1>
-<p class="olf-sub">I mortali vedono una fattoria di fragole, un temporale fuori stagione, un cane un po&rsquo; troppo grosso. <b>Tu vedi il resto.</b></p>
-<div class="olf-cta">
-<a class="olf-btn is-main olf-jump" href="#olf-board">Attraversa il confine</a>
-<button type="button" class="olf-btn" data-olf="oracle">Consulta l&rsquo;Oracolo</button>
-<button type="button" class="olf-btn" data-olf="quiz">Chi &egrave; il tuo genitore divino?</button>
+<!-- OLTRE LA FOSCHIA - HOMEPAGE "LINEA OMEGA": la banchina, le partenze, il treno, i manifesti, la mappa e l'Omega delle Case. Lo stile sta in olf.css, gli script in olf.js (GitHub: remonplague/Oltre-la-Foschia). -->
+<section class="lx-hero" id="olf-land" data-line="o" aria-label="Oltre la Foschia, banchina Omega">
+<div class="lx-vault" aria-hidden="true"><i class="lx-lamp l1"></i><i class="lx-lamp l2"></i><i class="lx-lamp l3"></i></div>
+<div class="lx-hero-in">
+<div class="lx-hero-l">
+<span class="lx-kick"><b>&Omega;</b>Banchina 600 &middot; dal 1928</span>
+<p class="lx-lede">Sotto Long Island c&rsquo;&egrave; una linea che non compare su nessuna mappa. I mortali vedono una fattoria di fragole, un temporale fuori stagione, un cane un po&rsquo; troppo grosso. <em>Tu vedi il resto.</em></p>
+<span class="lx-lab">Scegli la linea</span>
+<div class="lx-dest" role="group" aria-label="Scegli la linea">
+<button type="button" class="lx-db" data-dest="o" aria-pressed="true"><i class="lx-bul" style="--lc:#c65a2e">&Omega;</i><span>Campo<small>Long Island</small></span></button>
+<button type="button" class="lx-db" data-dest="m" aria-pressed="false"><i class="lx-bul" style="--lc:#d6a64a">M</i><span>Mortali<small>New York</small></span></button>
+<button type="button" class="lx-db" data-dest="l" aria-pressed="false"><i class="lx-bul" style="--lc:#2e8b6e">O</i><span>Olimpo<small>600&deg; piano</small></span></button>
+<button type="button" class="lx-db" data-dest="i" aria-pressed="false"><i class="lx-bul" style="--lc:#8c7cff">I</i><span>Inferi<small>Los Angeles</small></span></button>
 </div>
-<p class="olf-hint">muovi il cursore: la Foschia si dirada</p>
+<div class="lx-cta"><a class="lx-btn is-main" href="/?f=65123250">Biglietto &middot; crea il semidio</a><button type="button" class="lx-btn" data-olf="quiz">Chi &egrave; il tuo genitore divino?</button></div>
 </div>
-<span class="olf-scroll" aria-hidden="true"></span>
+<div class="lx-hero-c">
+<svg class="lx-dial" viewBox="0 0 240 132" aria-hidden="true"><path class="lx-dial-arc" d="M20 120a100 100 0 0 1 200 0"/><path class="lx-dial-arc2" d="M36 120a84 84 0 0 1 168 0"/><g class="lx-dial-ticks"><path d="M30 92l9 5M53 55l7 7M88 31l4 9M120 22v10M152 31l-4 9M187 55l-7 7M210 92l-9 5"/></g><text x="38" y="78">&Omega;</text><text x="86" y="52">M</text><text x="146" y="52">O</text><text x="196" y="78">I</text><g class="lx-needle"><path d="M120 120 120 40"/><circle cx="120" cy="120" r="9"/><circle cx="120" cy="120" r="3.5"/></g></svg>
+<div class="lx-sign"><div class="lx-sign-in"><span class="lx-sign-k">Stazione</span><h1 class="lx-sign-t">Oltre la Foschia</h1><span class="lx-sign-s">Campo Mezzosangue &middot; Long Island</span></div></div>
+<p class="lx-now"><span class="lx-dot"></span><b class="lx-now-t">In banchina</b><span class="lx-now-d">Linea &Omega; per Campo Mezzosangue</span></p>
+</div>
+<div class="lx-hero-r">
+<div class="lx-board" aria-label="Partenze">
+<div class="lx-board-h"><span>Partenze</span><b class="lx-clock">--:--</b></div>
+<a class="lx-dep" data-line="o" href="/?f=65123253"><i class="lx-bul" style="--lc:#c65a2e">&Omega;</i><span>Collina Mezzosangue</span><time data-m="2"></time><em>in orario</em></a>
+<a class="lx-dep" data-line="o" href="/?f=65123255"><i class="lx-bul" style="--lc:#c65a2e">&Omega;</i><span>Le Case</span><time data-m="7"></time><em>in banchina</em></a>
+<a class="lx-dep" data-line="m" href="/?f=65123260"><i class="lx-bul" style="--lc:#d6a64a">M</i><span>New York</span><time data-m="4"></time><em>in orario</em></a>
+<a class="lx-dep" data-line="m" href="/?f=65123261"><i class="lx-bul" style="--lc:#d6a64a">M</i><span>Imprese</span><time data-m="12"></time><em>profezia in arrivo</em></a>
+<a class="lx-dep" data-line="l" href="/?f=65123263"><i class="lx-bul" style="--lc:#2e8b6e">O</i><span>Olimpo &middot; 600&deg;</span><time data-m="19"></time><em class="is-late">ritardo: lite tra dei</em></a>
+<a class="lx-dep" data-line="i" href="/?f=65123264"><i class="lx-bul" style="--lc:#8c7cff">I</i><span>Inferi</span><time data-m="26"></time><em>solo andata</em></a>
+<div class="lx-board-f olf-ticker" aria-label="Annunci"><b>Annunci</b><div class="olf-ticker-in"><span>Le arpie della mensa non vanno nutrite dopo il coprifuoco</span><span>Caccia alla bandiera: venerd&igrave; sera, armatura obbligatoria</span><span>Chi trova una dracma nel lago la restituisca alle naiadi</span><span>Il pegaso della stalla tre morde. Non &egrave; niente di personale</span><span>Vietato chiamare gli dei per nome dopo il tramonto</span><span>La parete d&rsquo;arrampicata ha il trenta per cento di lava in meno</span></div></div>
+</div>
+</div>
+</div>
+<div class="lx-train" aria-hidden="true"><div class="lx-train-in"></div></div>
+<div class="lx-edge"><span>Attenzione al vuoto tra il treno e la Foschia</span></div>
 </section>
-<div class="olf-ticker" aria-label="Notizie dal Campo">
-<span class="olf-tk-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l7 5V5L6 10zM16 8.5a5 5 0 0 1 0 7"/></svg>Notizie dal Campo</span>
-<div class="olf-ticker-in"><span>Le arpie della mensa non vanno nutrite dopo il coprifuoco</span><span>La parete d&rsquo;arrampicata ora ha il trenta per cento di lava in meno</span><span>Chi trova una dracma nel lago la restituisca alle naiadi</span><span>Caccia alla bandiera: venerd&igrave; sera, armatura obbligatoria</span><span>Il pegaso della stalla tre morde. Non &egrave; niente di personale</span><span>Ispezione delle Case ogni mattina. S&igrave;, anche della vostra</span><span>Vietato chiamare gli dei per nome dopo il tramonto: si offendono</span></div>
-</div>
-<section class="olf-dash" id="olf-board" aria-label="Il Campo oggi">
-<article class="olf-box olf-about">
-<h3 class="olf-h">Il Campo</h3>
-<div class="olf-scroll-box">
-<p>Sulla costa nord di Long Island c&rsquo;&egrave; una collina con un pino. Oltre quel pino, nascosto dalla Foschia, c&rsquo;&egrave; l&rsquo;unico posto al mondo dove un semidio pu&ograve; dormire tranquillo. Pi&ugrave; o meno.</p>
-<p>Le grandi guerre sono ormai leggende raccontate attorno al fal&ograve;. Adesso tocca a una nuova generazione: figli di dei che non sanno ancora di esserlo, satiri in incognito, mortali che vedono troppo.</p>
-<p>Qui l&rsquo;era &egrave; nostra: nessun personaggio canon, nessuna trama gi&agrave; scritta. Solo il Campo, le sue regole e le storie che porterete voi.</p>
-</div>
+
+<section class="lx-sec lx-posters-wrap" aria-label="Manifesti in banchina">
+<header class="lx-sh"><span class="lx-sh-k">Manifesti in banchina</span><h2 class="lx-sh-t">I volti della linea</h2><a class="lx-sh-a" href="/?act=Members">Tutti i semidei</a></header>
+<div class="lx-posters"></div>
+</section>
+
+<section class="lx-sec lx-desk" id="olf-board" aria-label="Il Campo oggi">
+<article class="lx-box lx-news">
+<h3 class="lx-bh"><i class="lx-bul" style="--lc:#d6a64a">B</i>Bacheca di stazione</h3>
+<a class="lx-n" href="/?f=65116536"><time>6 dic</time><b>Il confine &egrave; aperto</b><span>Il forum apre i battenti: le Case aspettano i loro semidei.</span></a>
+<a class="lx-n" href="/?f=65123251"><time>6 dic</time><b>Lo Schedario &egrave; aperto</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda.</span></a>
+<a class="lx-n" href="/?f=65123262"><time>6 dic</time><b>Prima impresa in arrivo</b><span>L&rsquo;Oracolo sta preparando qualcosa. Tenete pronte le armi.</span></a>
+<div class="lx-staff"><span class="lx-lab">Capistazione</span><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
 </article>
-<article class="olf-box olf-upd">
-<h3 class="olf-h">Bacheca</h3>
-<div class="olf-scroll-box">
-<a class="olf-u" href="/?f=65116536"><time>6 dicembre</time><b>Il confine &egrave; aperto</b><span>Il forum apre i battenti: le Case aspettano i loro semidei.</span></a>
-<a class="olf-u" href="/?f=65123251"><time>6 dicembre</time><b>Lo Schedario &egrave; aperto</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda.</span></a>
-<a class="olf-u" href="/?f=65123262"><time>6 dicembre</time><b>Prima impresa in arrivo</b><span>L&rsquo;Oracolo sta preparando qualcosa. Tenete pronte le armi.</span></a>
-</div>
-</article>
-<div class="olf-box olf-live al-latest">
-<h3 class="olf-h">Ultime attivit&agrave;</h3>
+<div class="lx-box olf-live al-latest">
+<h3 class="lx-bh"><i class="lx-bul" style="--lc:#c65a2e">&Omega;</i>In carrozza adesso</h3>
 <div class="wg-hub"></div>
 </div>
-<article class="olf-box olf-oracle">
-<div class="olf-or-art" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 120 160"><path d="M30 40h60"/><path d="M36 40c0 15 10 23 24 23s24-8 24-23"/><circle cx="26" cy="35" r="4.5"/><circle cx="94" cy="35" r="4.5"/><path class="olf-coal" d="M42 40c5-7 11-9 18-9s13 2 18 9z"/><path d="M47 59 25 152M73 59l22 93M60 63v89M35 112h50M20 152h10M90 152h10M55 152h10"/></svg></div>
-<div class="olf-or-txt">
-<h3 class="olf-h">L&rsquo;Oracolo di Delfi</h3>
-<p class="olf-or-intro">Il fumo verde sale dal tripode. Fai una domanda ad alta voce, o almeno pensala con convinzione.</p>
-<div class="olf-prophecy" aria-live="polite"></div>
-<button type="button" class="olf-btn is-main" data-olf="ask">Interroga l&rsquo;Oracolo</button>
+</section>
+
+<section class="lx-sec lx-map-wrap" aria-label="La mappa della metro">
+<header class="lx-sh"><span class="lx-sh-k">Mappa della rete</span><h2 class="lx-sh-t">Dove porta la linea</h2><span class="lx-sh-a">Tocca una fermata</span></header>
+<div class="lx-map-grid">
+<div class="lx-map"><div class="lx-map-svg"></div></div>
+<aside class="lx-stop" aria-live="polite"><div class="lx-stop-pic"></div><div class="lx-stop-in"><span class="lx-stop-k"></span><h3 class="lx-stop-t"></h3><p class="lx-stop-q"></p><p class="lx-stop-m"></p><a class="lx-btn is-main lx-stop-go" href="#">Scendi qui</a></div></aside>
 </div>
-</article>
-<section class="olf-box olf-omega" id="olf-omega">
-<header class="olf-om-head"><h3 class="olf-h">L&rsquo;Omega delle Case</h3><p>Venti Case attorno al focolare. Passa sopra una Casa per scoprire chi ci abita.</p></header>
+</section>
+
+<section class="lx-sec lx-omega-wrap olf-omega" id="olf-omega" aria-label="L'Omega delle Case">
+<div class="lx-omega">
+<header class="lx-sh"><span class="lx-sh-k">Capolinea</span><h2 class="lx-sh-t">L&rsquo;Omega delle Case</h2><span class="lx-sh-a">Venti Case attorno al focolare</span></header>
 <div class="olf-omega-map"></div>
 <p class="olf-omega-stat">Il censimento del Campo &egrave; in corso&hellip;</p>
-<div class="olf-om-cta"><button type="button" class="olf-btn is-main" data-olf="quiz">Scopri la tua Casa</button></div>
-</section>
-<a class="olf-box olf-guide" href="/?f=65116536" style="--img:url('https://images.unsplash.com/photo-1721363477058-64530be64e00?w=1200&amp;q=62&amp;auto=format&amp;fit=crop')"><span class="olf-g-k">la guida del semidio</span><b>Tutto quello che devi sapere prima di attraversare il confine</b><span class="olf-g-go">leggi la guida</span></a>
-<aside class="olf-box olf-staff">
-<h3 class="olf-h">Staff</h3>
-<div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div>
+</div>
+<aside class="lx-ticket">
+<div class="lx-ticket-in">
+<span class="lx-tk-k">Biglietto per il riconoscimento</span>
+<b class="lx-tk-t">Chi &egrave; il tuo genitore divino?</b>
+<p>Sei domande, un simbolo che si accende sopra la tua testa. Valido per una sola corsa (ma puoi rifarlo).</p>
+<button type="button" class="lx-btn is-ink" data-olf="quiz">Timbra il biglietto</button>
+<span class="lx-tk-n">N&deg; 000600 &middot; linea &Omega;</span>
+</div>
 </aside>
-<nav class="olf-box olf-quick" aria-label="Collegamenti rapidi"><a href="/?f=65116537">Presentati</a><a href="/?f=65123251">Prestavolti</a><a href="/?f=65123252">Richieste e legami</a><a href="/?f=65123255">Le Case</a><a href="/?f=65123261">Imprese</a><a href="/?f=65123262">Eventi di trama</a><a class="is-main" href="/?f=65123250">Crea la scheda</a></nav>
 </section>
+
+<nav class="lx-quick" aria-label="Collegamenti rapidi"><a href="/?f=65116537">Presentati</a><a href="/?f=65123251">Prestavolti</a><a href="/?f=65123252">Richieste e legami</a><a href="/?f=65123255">Le Case</a><a href="/?f=65123261">Imprese</a><a href="/?f=65123262">Eventi di trama</a><a class="is-main" href="/?f=65123250">Crea la scheda</a></nav>
