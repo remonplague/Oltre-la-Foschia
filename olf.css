@@ -2760,6 +2760,14 @@ html.wg-light .al-rail{background:rgba(250,247,241,.94)!important}
 .olf-tip small{display:block; margin:2px 0 6px; font:600 8.5px/1.3 var(--f-text); letter-spacing:.22em; text-transform:uppercase; color:var(--vc, var(--gold-text))}
 html.wg-light .olf-tip{background:rgba(255,253,249,.97)}
 
+/* ---------- ritocchi: testo dei post, cartellini, ritratto dell'account ---------- */
+.post .color{color:var(--soft)!important}
+.olf-mortal b{color:#e9ecea!important}
+.al3-ac-pic::before{content:''!important; left:50%!important; right:auto!important; top:-19px!important; bottom:auto!important; width:78%!important; height:14px!important; border:0!important; transform:translateX(-50%); background:color-mix(in srgb, var(--gold) 70%, transparent)!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M2 13 100 1.5 198 13zM26 12 100 4.5 174 12'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M2 13 100 1.5 198 13zM26 12 100 4.5 174 12'/%3E%3C/svg%3E") center / 100% 100% no-repeat; font-size:0!important}
+.al3-ac-pic::after{content:none!important}
+.wg-sec-text small::before{content:'\25B2\00a0\00a0'!important; font-size:7px!important; vertical-align:1px; color:var(--gold)!important}
+li.visitatore .aa.thumbs a::before{content:'\03A9'!important; font-family:var(--f-goth)!important}
+
 /* Oltre la Foschia - homepage: attivita, tagboard, visti di recente (dal motore di Tre Cieli) */
 
 .al-latest{min-width: 0}
@@ -2913,7 +2921,7 @@ html.olf-lock{overflow:hidden}
 .olf-title .olf-t1{margin:0 0 .12em; font-size:.3em; letter-spacing:.55em; padding-left:.55em; color:#f7c289; text-shadow:0 0 18px rgba(232,145,58,.6), 0 2px 12px rgba(0,0,0,.8)}
 .olf-title .olf-t2{letter-spacing:.02em}
 @keyframes olf-in{to{opacity:1; transform:none; filter:none}}
-.olf-sub{max-width:640px; margin:0 auto 34px; font:italic 400 19px/1.6 var(--f-quote); color:#ece8de; text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.olf-sub{max-width:640px; margin:0 auto 34px; font:italic 400 19px/1.6 var(--f-quote); color:#f3efe6; text-shadow:0 0 6px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.9), 0 2px 30px rgba(0,0,0,.8)}
 .olf-sub b{font-style:normal; font-weight:600; color:#f7c289}
 .olf-cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
 .olf-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px 13px; border:1px solid rgba(255,255,255,.3); border-radius:4px; background:rgba(5,7,10,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); font:600 10.5px/1 var(--f-text); letter-spacing:.22em; text-transform:uppercase; color:#fbf4e8!important; text-decoration:none!important; cursor:pointer; transition:transform .25s, background .25s, border-color .25s, box-shadow .25s}

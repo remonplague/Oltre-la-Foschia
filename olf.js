@@ -7784,7 +7784,7 @@ var WG_CONFIG = {
   }
 
   /* ---------- gruppi di sezioni: lettera greca nel frontone ---------- */
-  var GREEK = ["Α", "Β", "Γ", "Δ", "Ε", "Ζ", "Η", "Θ", "Ι", "Κ"];
+  var GREEK = ["\u0394", "\u03a3", "\u03a6", "\u039b", "\u03a9", "\u03a8", "\u039e", "\u03a0", "\u0398", "\u0393"];
   function pediments() {
     qa(".board>li.skin_tbl .mback_center").forEach(function (c, i) {
       if (!c.getAttribute("data-glyph")) c.setAttribute("data-glyph", "· " + (GREEK[i] || "Ω") + " ·");
