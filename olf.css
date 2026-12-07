@@ -3449,3 +3449,7 @@ html.wg-light .olf-cab-n{fill:#7f5212}
 #topic li.post:not(.al3-is-sheet) td.right .av-rib i{background:#a98551!important}
 /* pannelli centrali */
 .mx-mid .mx-arrivals .mx-polas{gap:18px 20px}
+/* sulle schede delle sezioni la frase "per i mortali" resta solo nell'intestazione della sezione */
+.board .big_list>li.wg-card :is(.olf-mortal, .olf-truth){display:none!important}
+/* tema chiaro: niente riquadro dietro al titolo della categoria */
+html.wg-light .board li.skin_tbl.av-cat{background:transparent!important; border-color:transparent!important; box-shadow:none!important}
