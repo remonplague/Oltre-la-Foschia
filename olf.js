@@ -82,8 +82,7 @@ var WG_CONFIG = {
     { label: "Le Case", href: "/?f=65123255", icon: "omega" },
     { group: "Il gioco" },
     { label: "Personaggi", href: "/?act=Members", icon: "users" },
-    { label: "Schede in revisione", href: "/?f=65123250", icon: "pen" },
-    { label: "Schede approvate", href: "/?f=65123249", icon: "scroll" },
+    { label: "Schedario", href: "/?f=65123283", icon: "scroll" },
     { group: "Archivi" },
     { label: "Giocate concluse", href: "/?f=65123269", icon: "archive" },
     { label: "Bacheca", href: "/?f=65116536", icon: "bell" },
@@ -160,6 +159,7 @@ var WG_CONFIG = {
     f65116536: { acc: "#E8913A", img: olfPhoto("1594026200204-a25bea256816"), quote: "Avvisi dalla Casa Grande. Leggere prima di lamentarsi col direttore.", mortal: "una bacheca di sughero con le offerte del mese" },
     f65116537: { acc: "#E8913A", img: olfPhoto("1593283590172-adfce2adf213"), quote: "Ogni semidio ha una storia. Di solito comincia con un mostro in classe.", mortal: "un nuovo iscritto al campo estivo" },
     f65116538: { acc: "#C9A15A", img: olfPhoto("1628250192999-1a9f14d64b17"), quote: "Anche gli eroi hanno bisogno di alleati. E di un passaggio in pegaso.", mortal: "un cavallo bianco. Niente ali. Proprio niente." },
+    f65123283: { acc: "#D6A64A", img: olfPhoto("1672478384289-af60579cadd6"), quote: "Ogni semidio comincia da un foglio: nome, volto, e un dio che non risponde al telefono.", mortal: "la segreteria di un campo estivo" },
     f65123249: { acc: "#4CC9B0", img: olfPhoto("1672478384289-af60579cadd6"), quote: "Riconosciuti: il simbolo è apparso, non si torna indietro.", mortal: "ragazzi con l’ADHD e una sfortuna leggendaria" },
     f65123250: { acc: "#4CC9B0", img: olfPhoto("1552820755-733e038f86d5"), quote: "In attesa di un segno dall’alto. Pazienza: gli dei sono impegnati.", mortal: "moduli d’iscrizione compilati a metà" },
     f65123251: { acc: "#4CC9B0", img: olfPhoto("1601887389937-0b02c26b602c"), quote: "Un volto mortale per un sangue che mortale non è.", mortal: "una foto tessera venuta male" },
@@ -3521,7 +3521,7 @@ var WG_CONFIG = {
     }
     var JUMPS = [
       ["f65116536", "Benvenuto", "B"],
-      ["f65123249", "Schedario", "S"],
+      ["f65123283", "Schedario", "S"],
       ["f65123253", "Campo Mezzosangue", "\u03a9"],
       ["f65123260", "Il mondo dei mortali", "M"],
       ["f65123263", "Oltre la Foschia", "O"],
@@ -8731,7 +8731,7 @@ var WG_CONFIG = {
   }
   var SICO = {
     "65116536": "scroll", "65116537": "hand", "65116538": "shield",
-    "65123249": "quill", "65123250": "hourglass", "65123251": "mask", "65123252": "link",
+    "65123283": "scroll", "65123249": "quill", "65123250": "hourglass", "65123251": "mask", "65123252": "link",
     "65123253": "pine", "65123254": "house", "65123255": "cabin", "65123256": "swords", "65123257": "trees", "65123258": "wave", "65123259": "flame",
     "65123260": "skyline", "65123261": "compass", "65123262": "bolt",
     "65123263": "columns", "65123264": "skull", "65123265": "maze", "65123266": "tentacle",
@@ -9211,12 +9211,95 @@ var WG_CONFIG = {
     }
   });
 
+  /* ---------- lo Schedario: una scheda sola con le quattro stanze, e l'Omega accanto ---------- */
+  var SCHED = "65123283",
+    SUBS = [
+      ["65123249", "Schede approvate", "scroll", "semidei riconosciuti", "semidio riconosciuto"],
+      ["65123250", "Schede in revisione", "hourglass", "in attesa del segno", "in attesa del segno"],
+      ["65123251", "Prestavolti", "mask", "volti presi", "volto preso"],
+      ["65123252", "Richieste e legami", "link", "richieste aperte", "richiesta aperta"],
+    ];
+  function schedario() {
+    var card = d.getElementById("f" + SCHED);
+    if (!card) return;
+    var cat = card.closest("li.skin_tbl");
+    if (!cat || cat.classList.contains("mx-sched")) return;
+    cat.classList.add("mx-sched");
+    card.classList.add("mx-sched-card");
+    var tiles = d.createElement("div");
+    tiles.className = "mx-sched-tiles";
+    tiles.innerHTML = SUBS.map(function (x) {
+      return (
+        '<a class="mx-st" href="/?f=' + x[0] + '"><span class="mx-st-ico">' + ico(x[2]) + '</span><span class="mx-st-t"><b>' + esc(x[1]) +
+        '</b><small data-f="' + x[0] + '"><em>·</em> ' + esc(x[3]) + "</small></span></a>"
+      );
+    }).join("");
+    var desc = q(".wg-card-desc", card) || q(".desc", card);
+    if (desc && desc.parentNode) desc.parentNode.insertBefore(tiles, desc.nextSibling);
+    else card.appendChild(tiles);
+    SUBS.forEach(function (x) {
+      fetch("/api.php?f=" + x[0] + "&cookie=1", { credentials: "same-origin" })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (j) {
+          var n = +((j.info || {}).topics || 0),
+            sm = q('small[data-f="' + x[0] + '"]', tiles);
+          if (sm) sm.innerHTML = "<em>" + n + "</em> " + esc(n === 1 ? x[4] : x[3]);
+        })
+        .catch(function () {});
+    });
+    var om = d.getElementById("olf-omega");
+    if (om) {
+      var li = d.createElement("li");
+      li.className = "mx-sched-om";
+      li.appendChild(om);
+      card.parentNode.appendChild(li);
+    }
+  }
+  /* ---------- Prestavolti: la galleria dei volti si compone da sola dalle schede ---------- */
+  function prestavolti() {
+    if (B.id !== "forum" || !/[?&]f=65123251(&|$)/.test(location.search) || q(".mx-pv")) return;
+    var host = q(".forum") || q(".mainbg");
+    if (!host || !window.OLF_PG) return;
+    var box = d.createElement("section");
+    box.className = "mx-pv";
+    box.innerHTML =
+      '<header class="mx-pv-h"><span class="mx-pv-k">La galleria del Campo</span><h2>Volti gi&agrave; presi</h2><p>Si aggiorna da sola con le schede: il volto di ogni personaggio approvato o in revisione. Per prenotarne uno, scrivi nella discussione delle prenotazioni.</p></header><div class="mx-pv-grid"><p class="mx-pv-wait">La Foschia si dirada&hellip;</p></div>';
+    host.parentNode.insertBefore(box, host);
+    window.OLF_PG.index().then(function (ix) {
+      return Promise.all(ix.list.map(window.OLF_PG.sheet));
+    }).then(function (list) {
+      var g = q(".mx-pv-grid", box);
+      list = list.filter(function (c) {
+        return c && c.nome;
+      });
+      list.sort(function (a, b) {
+        return String(a.pv || a.nome).localeCompare(String(b.pv || b.nome));
+      });
+      if (!list.length) {
+        g.innerHTML = '<p class="mx-pv-wait">Nessun volto preso, per ora: il primo &egrave; tuo.</p>';
+        return;
+      }
+      g.innerHTML = list.map(function (c) {
+        var v = (window.NR && window.NR.villageOf && window.NR.villageOf(c)) || {};
+        return (
+          '<a class="mx-pv-i' + (c.sheet && c.sheet.ok ? "" : " is-pend") + '" href="/?t=' + esc(c.t) + '" style="--vc:' + esc(v.c || "#d4a554") + '"><span class="mx-pv-pic">' +
+          (/^https?:/.test(c.ritratto || "") ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<i>" + esc(c.nome.charAt(0)) + "</i>") +
+          '</span><b>' + esc(c.pv || "Volto non indicato") + "</b><small>" + esc(c.nome) + (c.nick ? " · " + esc(c.nick) : "") + "</small>" +
+          (c.sheet && c.sheet.ok ? "" : "<em>in revisione</em>") + "</a>"
+        );
+      }).join("");
+    }).catch(function () {});
+  }
   function home() {
+    prestavolti();
     if (B.id !== "board") return;
     icons();
     lcd();
     arrivals();
     omega();
+    schedario();
   }
 
   /* ---------- avvio: subito, poi quando il motore ha costruito la pagina ---------- */
