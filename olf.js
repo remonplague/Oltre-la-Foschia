@@ -67,7 +67,7 @@ var WG_CONFIG = {
   title: "Oltre la Foschia",
   absenceTopic: "",
   minChars: 0,
-  tagline: "Linea \u03a9 \u00b7 GDR play by forum",
+  tagline: "Teatro di Dioniso \u00b7 GDR play by forum",
   banner: olfPhoto("1793910373096-5d13684e365e", 1800),
   banners: [],
   nav: [
@@ -146,12 +146,12 @@ var WG_CONFIG = {
   ],
   /* gruppi di sezioni: sottotitolo e iniziale */
   catInfo: {
-    benvenuto: ["Biglietteria \u00b7 primi passi oltre il confine", "B"],
-    schedario: ["Deposito \u00b7 schede, volti e legami", "S"],
-    "campo mezzosangue": ["Linea \u03a9 \u00b7 Long Island, oltre la Collina", "\u03a9"],
-    "il mondo dei mortali": ["Linea M \u00b7 dove la Foschia inganna", "M"],
-    "oltre la foschia": ["Linee O e I \u00b7 Olimpo, Inferi e terre del mito", "O"],
-    "fuori dal gioco": ["Sala d\u2019attesa \u00b7 chiacchiere e archivio", "F"],
+    benvenuto: ["Il foyer \u00b7 primi passi oltre il confine", "F"],
+    schedario: ["I camerini \u00b7 schede, volti e legami", "C"],
+    "campo mezzosangue": ["Atto I \u00b7 Long Island, oltre la Collina", "I"],
+    "il mondo dei mortali": ["Atto II \u00b7 dove la Foschia inganna", "II"],
+    "oltre la foschia": ["Atto III \u00b7 Olimpo, Inferi e terre del mito", "III"],
+    "fuori dal gioco": ["Dietro le quinte \u00b7 chiacchiere e archivio", "Q"],
   },
   /* sezioni: colore, foto (Unsplash), citazione e come le vedono i mortali */
   sections: {
@@ -3509,12 +3509,12 @@ var WG_CONFIG = {
       }
     }
     var JUMPS = [
-      ["f65116536", "Benvenuto", "B"],
-      ["f65123249", "Schedario", "S"],
-      ["f65123253", "Campo Mezzosangue", "\u03a9"],
-      ["f65123260", "Il mondo dei mortali", "M"],
-      ["f65123263", "Oltre la Foschia", "O"],
-      ["f65123267", "Fuori dal gioco", "F"],
+      ["f65116536", "Il foyer", "\u2726"],
+      ["f65123249", "I camerini", "C"],
+      ["f65123253", "Atto I \u00b7 Il Campo", "I"],
+      ["f65123260", "Atto II \u00b7 I mortali", "II"],
+      ["f65123263", "Atto III \u00b7 Oltre la Foschia", "III"],
+      ["f65123267", "Dietro le quinte", "Q"],
       ["al-registry", "Registro del Campo", "R"],
     ];
     function rail() {
@@ -7825,10 +7825,10 @@ var WG_CONFIG = {
 
 /* =====================================================================
    OLTRE LA FOSCHIA - il mito in movimento
-   Linea Omega: la Foschia sulle foto delle fermate, il simbolo del riconoscimento
-   sopra i ritratti; in homepage la banchina (linee, quadrante, partenze),
-   il treno con i semidei nei finestrini, i manifesti, la mappa della rete,
-   l'Omega delle Case e il biglietto del riconoscimento.
+   Il teatro di Dioniso: la Foschia sulle foto delle scene, il simbolo del
+   riconoscimento sopra i ritratti; in homepage il sipario, l'occhio di bue che
+   svela la scena vera, il programma di sala, l'Omega delle Case
+   e il biglietto del provino.
    ===================================================================== */
 (function () {
   "use strict";
@@ -7993,93 +7993,68 @@ var WG_CONFIG = {
     return a;
   }
 
-  /* ---------- la banchina: scegli la linea, il quadrante e le partenze rispondono ---------- */
-  var LINES = {
-    o: { a: -62, t: "In banchina", d: "Linea Ω per Campo Mezzosangue" },
-    m: { a: -21, t: "In arrivo", d: "Linea M per New York, fermata Manhattan" },
-    l: { a: 21, t: "In ritardo", d: "Linea O per l’Olimpo, seicentesimo piano" },
-    i: { a: 62, t: "Solo andata", d: "Linea I per gli Inferi, capolinea Caronte" },
-  };
-  function hhmm(t) {
-    var x = new Date(t);
-    return ("0" + x.getHours()).slice(-2) + ":" + ("0" + x.getMinutes()).slice(-2);
-  }
-  function station() {
-    var hero = q(".lx-hero");
+  /* ---------- il palco: il sipario si apre, l'occhio di bue svela la scena vera ---------- */
+  function stage() {
+    var hero = q(".tx-hero");
     if (!hero || hero.getAttribute("data-on")) return;
     hero.setAttribute("data-on", "1");
-    var board = q(".lx-board", hero),
-      needle = q(".lx-needle", hero);
-    function tick() {
-      var now = Date.now(),
-        ck = q(".lx-clock", hero);
-      if (ck) ck.textContent = hhmm(now);
-      qa(".lx-dep time", hero).forEach(function (t) {
-        var m = +t.getAttribute("data-m") || 0;
-        t.textContent = hhmm(now + m * 60000);
-      });
+    var st = q(".tx-stage", hero),
+      S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {},
+      pic = (S.f65123253 && S.f65123253.img) || "";
+    if (pic) hero.style.setProperty("--stage", "url('" + pic + "')");
+    var tog = q(".tx-toggle", hero);
+    function open(on) {
+      hero.classList.toggle("is-open", on);
+      if (tog) tog.textContent = on ? "Chiudi il sipario" : "Apri il sipario";
     }
-    tick();
-    setInterval(tick, 30000);
-    function go(k, first) {
-      var L = LINES[k] || LINES.o;
-      hero.setAttribute("data-line", k);
-      if (needle) needle.style.setProperty("--a", L.a + "deg");
-      qa(".lx-db", hero).forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-dest") === k));
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem("olf-sipario") === "1";
+    } catch (e) {}
+    if (seen || RM) open(true);
+    else
+      setTimeout(function () {
+        open(true);
+        try {
+          sessionStorage.setItem("olf-sipario", "1");
+        } catch (e) {}
+      }, 450);
+    if (tog)
+      tog.addEventListener("click", function () {
+        open(!hero.classList.contains("is-open"));
       });
-      if (board) {
-        board.classList.toggle("has-dest", !first);
-        qa(".lx-dep", board).forEach(function (a) {
-          a.classList.toggle("is-on", a.getAttribute("data-line") === k);
-        });
-      }
-      var t = q(".lx-now-t", hero),
-        dd = q(".lx-now-d", hero);
-      if (t) t.textContent = L.t;
-      if (dd) dd.textContent = L.d;
+    if (!st) return;
+    var moved = 0,
+      raf = 0,
+      tx = 50,
+      ty = 45;
+    function put(x, y) {
+      hero.style.setProperty("--sx", x + "%");
+      hero.style.setProperty("--sy", y + "%");
     }
-    qa(".lx-db", hero).forEach(function (b) {
-      b.addEventListener("click", function () {
-        go(b.getAttribute("data-dest"));
-      });
+    st.addEventListener("pointermove", function (e) {
+      var r = st.getBoundingClientRect();
+      moved = Date.now();
+      tx = ((e.clientX - r.left) / r.width) * 100;
+      ty = ((e.clientY - r.top) / r.height) * 100;
+      put(tx, ty);
     });
-    go("o", true);
-    train();
+    if (RM) return;
+    /* senza mouse (o fermo da un po') la luce gira da sola sul palco */
+    var t0 = Date.now();
+    function wander() {
+      raf = requestAnimationFrame(wander);
+      if (Date.now() - moved < 2500 || document.hidden) return;
+      var k = (Date.now() - t0) / 1000;
+      put(50 + Math.sin(k * 0.35) * 30, 48 + Math.sin(k * 0.6) * 14);
+    }
+    wander();
   }
 
-  /* ---------- il treno: nei finestrini, i semidei del Campo ---------- */
-  var CARS = ["Ω", "III", "VII", "XI", "XX", "Ω"];
-  function train() {
-    var tr = q(".lx-train-in");
-    if (!tr || tr.getAttribute("data-on")) return;
-    tr.setAttribute("data-on", "1");
-    cast().then(function (list) {
-      var pics = shuffle(
-        list
-          .filter(function (c) {
-            return c.ritratto;
-          })
-          .map(function (c) {
-            return c.ritratto;
-          }),
-      );
-      var n = 0,
-        h = "";
-      for (var i = 0; i < CARS.length; i++) {
-        h += '<div class="lx-car' + (i === 0 ? " is-head" : i === CARS.length - 1 ? " is-tail" : "") + '"><b>' + CARS[i] + "</b>";
-        for (var w = 0; w < 4; w++) {
-          var p = pics.length && (n + w) % 3 === 0 ? pics[n++ % pics.length] : "";
-          h += '<span class="lx-win">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy">' : "") + "</span>";
-        }
-        h += "</div>";
-      }
-      tr.innerHTML = h;
-    });
-  }
-
-  /* ---------- i manifesti in banchina: tre semidei a caso ---------- */
+  /* ---------- la compagnia: tre semidei a caso, in cornice d'ottone ---------- */
   var ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  var MASK =
+    '<svg viewBox="0 0 54 64" aria-hidden="true"><path d="M6 6c14 5 28 5 42 0 3 22-2 46-21 54C8 52 3 28 6 6z"/><path d="M14 22q5-5 10 0M30 22q5-5 10 0"/><path d="M15 38q12 12 24 0"/></svg>';
   function posters() {
     var box = q(".lx-posters");
     if (!box || box.getAttribute("data-on")) return;
@@ -8106,101 +8081,116 @@ var WG_CONFIG = {
       });
       for (var j = pick3.length; j < 3; j++)
         h +=
-          '<a class="lx-pst is-free" href="/?f=65123250"><div class="lx-pst-fr"><div class="lx-pst-pic"><div class="lx-free"><i>Ω</i><b>Questo manifesto aspetta un volto</b><span>Crea il tuo semidio</span></div></div></div>' +
-          '<div class="lx-pst-id"><b>Spazio libero</b><small>affissione gratuita per semidei</small></div></a>';
+          '<a class="lx-pst is-free" href="/?f=65123250"><div class="lx-pst-fr"><div class="lx-pst-pic"><div class="lx-free"><i>' + MASK + "</i><b>Ruolo da assegnare</b><span>Fai il provino</span></div></div></div>" +
+          '<div class="lx-pst-id"><b>Parte libera</b><small>la compagnia cerca semidei</small></div></a>';
       box.innerHTML = h;
     });
   }
 
-  /* ---------- la mappa della rete: ogni fermata e' una sezione ---------- */
-  var STOPS = [
-    { f: "65123259", n: "Padiglione e falò", x: 58, y: 330, l: "o", ty: 26 },
-    { f: "65123257", n: "Il Bosco", x: 88, y: 270, l: "o", tx: -14, ta: "end" },
-    { f: "65123258", n: "Il lago", x: 99, y: 172, l: "o", tx: -14, ta: "end" },
-    { f: "65123255", n: "Le Case", x: 200, y: 110, l: "o", ty: -18 },
-    { f: "65123256", n: "Arena", x: 301, y: 172, l: "o", tx: 16 },
-    { f: "65123254", n: "Casa Grande", x: 312, y: 270, l: "o", tx: 16 },
-    { f: "65123253", n: "Collina Mezzosangue", x: 380, y: 330, l: "o", hub: 1, ty: 30 },
-    { f: "65123260", n: "New York", x: 520, y: 330, l: "m", ty: 28 },
-    { f: "65123261", n: "Imprese", x: 650, y: 272, l: "m", ty: -16 },
-    { f: "65123262", n: "Eventi di trama", x: 790, y: 272, l: "m", ty: -16 },
-    { f: "65123265", n: "Il Labirinto", x: 500, y: 210, l: "l", tx: -14, ta: "end" },
-    { f: "65123263", n: "Olimpo", x: 790, y: 112, l: "l", ty: -18 },
-    { f: "65123266", n: "Mare dei Mostri", x: 560, y: 410, l: "i", ty: 28 },
-    { f: "65123264", n: "Gli Inferi", x: 790, y: 410, l: "i", ty: 28 },
+  /* ---------- il programma di sala: tre atti, ogni scena e' una sezione ---------- */
+  var ACTS = [
+    {
+      n: "I",
+      t: "Il Campo",
+      c: "#c65a2e",
+      s: [
+        ["65123253", "Collina Mezzosangue"],
+        ["65123254", "La Casa Grande"],
+        ["65123255", "Le Case"],
+        ["65123256", "Arena e armeria"],
+        ["65123257", "Il Bosco"],
+        ["65123258", "Il lago e la spiaggia"],
+        ["65123259", "Padiglione e falò"],
+      ],
+    },
+    {
+      n: "II",
+      t: "I mortali",
+      c: "#d6a64a",
+      s: [
+        ["65123260", "New York"],
+        ["65123261", "Imprese"],
+        ["65123262", "Eventi di trama"],
+      ],
+    },
+    {
+      n: "III",
+      t: "Oltre la Foschia",
+      c: "#2e8b6e",
+      s: [
+        ["65123263", "Olimpo"],
+        ["65123264", "Gli Inferi"],
+        ["65123265", "Il Labirinto"],
+        ["65123266", "Il Mare dei Mostri"],
+      ],
+    },
   ];
-  var LCOL = { o: "#c65a2e", m: "#d6a64a", l: "#2e8b6e", i: "#8c7cff" };
-  var LNAME = { o: "Linea Ω · Campo", m: "Linea M · Mortali", l: "Linea O · Olimpo", i: "Linea I · Inferi" };
-  var LETTER = { o: "Ω", m: "M", l: "O", i: "I" };
-  function metro() {
-    var box = q(".lx-map-svg");
-    if (!box || box.getAttribute("data-on")) return;
-    box.setAttribute("data-on", "1");
-    var P = {
-      o: "M30 330H131A120 120 0 1 1 269 330H380",
-      m: "M380 330H580Q600 330 612 318L640 290Q658 272 680 272H830",
-      l: "M380 330L480 230Q500 210 520 210H640Q660 210 674 196L760 112H830",
-      i: "M380 330L450 400Q460 410 474 410H830",
-    };
-    var h = '<svg viewBox="0 0 880 460" role="img" aria-label="Mappa della metropolitana del mito">';
-    h += '<text class="lx-map-leg" x="24" y="34">Rete del mito · 1928</text>';
-    ["i", "l", "m", "o"].forEach(function (k) {
-      h += '<path id="lx-p-' + k + '" class="lx-mline lx-mline-' + k + '" d="' + P[k] + '"/>';
-      if (!RM)
-        h +=
-          '<circle class="lx-mtrain" r="5"><animateMotion dur="' + (k === "o" ? 16 : 11) + 's" repeatCount="indefinite" rotate="auto"><mpath href="#lx-p-' + k + '"/></animateMotion></circle>';
-    });
-    var L = ["o", "m", "l", "i"];
-    L.forEach(function (k, i) {
-      var x = 600 + i * 70;
-      h += '<g transform="translate(' + (x - 8) + ' 26)"><circle r="12" cx="12" cy="4" fill="' + LCOL[k] + '"/><text x="12" y="9" fill="#fff" text-anchor="middle" style="font:900 13px Big Shoulders Display, sans-serif">' + LETTER[k] + "</text></g>";
-    });
-    STOPS.forEach(function (s, i) {
-      var tx = s.tx || 0,
-        ty = s.ty || 0,
-        ta = s.ta || (tx ? "start" : "middle");
-      h +=
-        '<g class="lx-st' + (s.hub ? " is-hub" : "") + '" tabindex="0" role="button" data-i="' + i + '" style="--sc:' + LCOL[s.l] + '" aria-label="' + esc(s.n) + '">' +
-        '<circle cx="' + s.x + '" cy="' + s.y + '" r="' + (s.hub ? 11 : 8) + '"/>' +
-        '<text x="' + (s.x + tx) + '" y="' + (s.y + ty + (ty ? 0 : 5)) + '" text-anchor="' + ta + '">' + esc(s.n) + "</text></g>";
-    });
-    h += "</svg>";
-    box.innerHTML = h;
-    var S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {},
+  function topicsOf(f) {
+    var li = q("#f" + f + " .wg-count");
+    var m = li && (li.textContent || "").match(/(\d+)\s*discuss/i);
+    return m ? +m[1] : null;
+  }
+  function programma() {
+    var tabs = q(".tx-acts"),
+      list = q(".tx-scenes"),
       card = q(".lx-stop");
-    function show(i) {
-      var s = STOPS[i],
-        cfg = S["f" + s.f] || {};
-      qa(".lx-st", box).forEach(function (g) {
-        g.classList.toggle("is-on", +g.getAttribute("data-i") === i);
+    if (!tabs || !list || tabs.getAttribute("data-on")) return;
+    tabs.setAttribute("data-on", "1");
+    var S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {};
+    tabs.innerHTML = ACTS.map(function (a, i) {
+      return '<button type="button" class="tx-act" role="tab" aria-selected="false" data-i="' + i + '">Atto ' + a.n + "<small>" + esc(a.t) + "</small></button>";
+    }).join("");
+    function show(ai, si) {
+      var a = ACTS[ai],
+        s = a.s[si],
+        cfg = S["f" + s[0]] || {};
+      qa(".tx-scn", list).forEach(function (b) {
+        b.classList.toggle("is-on", +b.getAttribute("data-s") === si);
       });
       if (!card) return;
       var pic = q(".lx-stop-pic", card);
       if (pic) pic.style.setProperty("--img", cfg.img ? "url('" + cfg.img + "')" : "none");
-      q(".lx-stop-k", card).innerHTML = '<i class="lx-bul" style="--lc:' + LCOL[s.l] + '">' + LETTER[s.l] + "</i>" + esc(LNAME[s.l]);
-      q(".lx-stop-t", card).textContent = s.n;
+      q(".lx-stop-k", card).innerHTML = '<i class="lx-bul" style="--lc:' + a.c + '">' + a.n + "</i>Atto " + a.n + " · scena " + (si + 1);
+      q(".lx-stop-t", card).textContent = s[1];
       q(".lx-stop-q", card).textContent = cfg.quote || "";
       q(".lx-stop-m", card).innerHTML = cfg.mortal ? "<b>Per i mortali</b>" + esc(cfg.mortal) : "";
-      q(".lx-stop-go", card).setAttribute("href", "/?f=" + s.f);
+      q(".lx-stop-go", card).setAttribute("href", "/?f=" + s[0]);
     }
-    qa(".lx-st", box).forEach(function (g) {
-      var i = +g.getAttribute("data-i");
-      g.addEventListener("mouseenter", function () {
-        show(i);
+    function act(ai) {
+      qa(".tx-act", tabs).forEach(function (b) {
+        b.setAttribute("aria-selected", String(+b.getAttribute("data-i") === ai));
       });
-      g.addEventListener("focus", function () {
-        show(i);
+      list.innerHTML = ACTS[ai].s
+        .map(function (s, si) {
+          var n = topicsOf(s[0]);
+          return (
+            '<li><button type="button" class="tx-scn" data-s="' + si + '"><em>Scena ' + (si + 1) + "</em><b>" + esc(s[1]) + "</b><span>" +
+            (n == null ? "" : n === 1 ? "1 giocata" : n + " giocate") + "</span></button></li>"
+          );
+        })
+        .join("");
+      qa(".tx-scn", list).forEach(function (b) {
+        var si = +b.getAttribute("data-s");
+        b.addEventListener("mouseenter", function () {
+          show(ai, si);
+        });
+        b.addEventListener("focus", function () {
+          show(ai, si);
+        });
+        b.addEventListener("click", function () {
+          if (b.classList.contains("is-on") && b.getAttribute("data-tap")) location.href = "/?f=" + ACTS[ai].s[si][0];
+          show(ai, si);
+          b.setAttribute("data-tap", "1");
+        });
       });
-      g.addEventListener("click", function () {
-        if (g.classList.contains("is-on") && g.getAttribute("data-tap")) location.href = "/?f=" + STOPS[i].f;
-        show(i);
-        g.setAttribute("data-tap", "1");
-      });
-      g.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") location.href = "/?f=" + STOPS[i].f;
+      show(ai, 0);
+    }
+    qa(".tx-act", tabs).forEach(function (b) {
+      b.addEventListener("click", function () {
+        act(+b.getAttribute("data-i"));
       });
     });
-    show(6);
+    act(0);
   }
 
   /* ---------- notizie dal Campo: il nastro scorre senza fine ---------- */
@@ -8469,10 +8459,9 @@ var WG_CONFIG = {
 
   function home() {
     if (B.id !== "board") return;
-    station();
+    stage();
     ticker();
-    posters();
-    metro();
+    programma();
     omega();
   }
 

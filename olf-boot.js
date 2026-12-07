@@ -52,8 +52,8 @@
   var g = document.createElement('div');
   g.id = 'al-gate';
   g.innerHTML = '<div class="og-pic"></div><div class="og-mist"><i></i><i></i></div><div class="al-box"><div class="al-mark"><svg viewBox="0 0 40 40" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33h8.5v-4.2A11.5 11.5 0 1 1 24.5 28.8V33H33"/><path fill="currentColor" stroke="none" d="M20 12.5c2.2 2.6 3.8 4.3 3.8 6.8a3.8 3.8 0 0 1-7.6 0c0-1.4.7-2.6 1.8-3.3 0 1.3.6 2.1 1.7 2.1 0-2-.6-3.4.3-5.6z"/></svg></div><h1>Oltre la Foschia</h1>' +
-    '<div class="al-sub">Linea &Omega; &middot; Campo Mezzosangue &middot; Long Island</div>' +
-    '<p>Questa banchina non compare su nessuna mappa dei mortali. Accedi con il tuo account ForumFree, oppure registrati, per salire sul treno.</p>' +
+    '<div class="al-sub">Teatro di Dioniso &middot; Campo Mezzosangue</div>' +
+    '<p>Lo spettacolo &egrave; riservato a chi vede oltre la Foschia. Accedi con il tuo account ForumFree, oppure registrati, per passare dietro le quinte.</p>' +
     '<div class="al-actions"><a class="al-btn is-main" href="/?act=Login">Accedi</a>' +
     '<a class="al-btn" href="https://accounts.forumfree.it/?act=Reg&amp;cid=1089910">Registrati</a></div>' +
     '<small>gdr play by forum &middot; ispirato a Percy Jackson</small></div>';
