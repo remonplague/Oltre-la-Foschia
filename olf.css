@@ -3428,3 +3428,24 @@ html.wg-light .olf-cab-n{fill:#7f5212}
 .mx-foot q::before, .mx-foot q::after{color:var(--gold)}
 .mx-foot .mx-lau{width:60px; height:22px}
 @media (prefers-reduced-motion: reduce){.mx-sparks i, .mx-badge, .mx-badge b, .mx-iris-bar, .mx-card-in::before, .mx-arch::after, .mx-card-art .mx-i{animation:none!important}}
+
+/* ---------- ritocchi dopo la prima prova ---------- */
+/* l'adesivo del Campo sta sulla foto della statua */
+.mx-arch .mx-badge{right:-26px; top:26px; left:auto; width:88px; height:88px; z-index:3}
+@media (max-width:720px){.mx-arch .mx-badge{width:70px; height:70px; right:-14px}}
+/* sulle schede delle sezioni "per i mortali" sta in alto a destra, sulla foto */
+.board .big_list>li.wg-card .olf-mortal{top:12px!important; bottom:auto!important; right:12px!important; left:auto!important; max-width:42%}
+.board .big_list>li.wg-card .olf-truth{top:12px!important; right:12px!important}
+/* righe delle discussioni su pergamena */
+:is(#forum, #search) .wg-trow :is(.replies, .views){background:rgba(42,29,16,.08)!important; border:1px solid #a98551!important; box-shadow:none!important}
+:is(#forum, #search) .wg-trow :is(.replies, .views) em{font:400 24px/1 var(--f-lcd)!important; color:#2a1d10!important}
+:is(#forum, #search) .wg-trow :is(.replies, .views) span, :is(#forum, #search) .wg-trow .xx small{color:#6b5434!important; font-family:var(--f-cin)!important}
+:is(#forum, #search) .wg-trow .zz, :is(#forum, #search) .wg-trow .zz a, :is(#forum, #search) .wg-trow .xx a{color:#4a3822!important}
+:is(#forum, #search) .wg-trow .wg-ava{box-shadow:0 0 0 2px #e6d2a8, 0 0 0 3px #8a6a3a!important}
+/* nei post di gioco: nastro dei turni e luogo leggibili sulla pergamena */
+#topic li.post:not(.al3-is-sheet) td.right{color:#2a1d10}
+#topic li.post:not(.al3-is-sheet) td.right .av-rib, #topic li.post:not(.al3-is-sheet) td.right .av-rib *{color:#5c4528!important}
+#topic li.post:not(.al3-is-sheet) td.right .av-rib-n{background:rgba(42,29,16,.08)!important; border-color:#a98551!important}
+#topic li.post:not(.al3-is-sheet) td.right .av-rib i{background:#a98551!important}
+/* pannelli centrali */
+.mx-mid .mx-arrivals .mx-polas{gap:18px 20px}
