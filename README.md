@@ -89,5 +89,20 @@ scrive il codice del nuovo commit nel riquadro "in cima" di ForumFree (tre volte
   Messaggio Iride (tagboard e ultime attivita'), ultimi arrivi in polaroid, notizie dalla Casa
   Grande e staff, Omega delle Case con la carta rara del test. Gruppi di sezioni con allori,
   schede delle sezioni in pergamena con medaglione e foto seppia.
+- **v7, il Fregio**: barra in alto nuova come un fregio di bronzo (ovoli in cima, meandro sotto),
+  con lo stendardo arancione del Campo appeso a sinistra, gli strumenti come dracme d'oro che
+  crescono e prendono un riflesso arcobaleno, e "Gioca come" con il personaggio scelto. A destra
+  le scorciatoie stanno in una colonna ionica (in cima la Home). **Piu' personaggi per account**
+  (3 al massimo, `pgLimit` in `WG_CONFIG`): ogni scheda approvata e' un personaggio di chi l'ha
+  aperta; nelle sezioni di gioco "Chi scrive?" aggiunge in testa al post il codice `[pg:NUMERO]`
+  (il numero della discussione della scheda), che la skin nasconde e usa per mostrare biglietto e
+  Doti di quel personaggio, solo se la scheda e' davvero di chi scrive. A sinistra **il Portfolio**:
+  i tuoi personaggi, tutti quelli del Campo con ricerca e filtri, e **le Costellazioni** (le schede
+  messe in rilievo in Schede approvate). **Schedario** come sezione con quattro sottosezioni e
+  l'Omega delle Case accanto; Prestavolti si compone da solo dalle schede. **Messaggio Iride**:
+  una finestra arcobaleno da ogni pagina (moneta dell'Iride o Alt+I) con il Falo' (la tagboard come
+  chat) e i messaggi privati del Messenger. **Mappe** disegnate a china per il Campo, New York e
+  Oltre la Foschia, con segnaposto per sezione e i colori dell'ora di Long Island; nelle sezioni di
+  gioco le discussioni sono schede di scena.
 
 Codice di Skylark. Tutti i diritti riservati.

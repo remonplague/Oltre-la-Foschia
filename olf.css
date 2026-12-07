@@ -3793,6 +3793,9 @@ html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account:hover .avatar{tra
  html body .wg-topbar form.search{width:44px!important}
 }
 
+/* tema chiaro: i titoli delle categorie senza targa bianca */
+html.wg-light .board li.skin_tbl .mback .mtitle{box-shadow:none!important; background:none!important}
+
 /* =====================================================================
    OLTRE LA FOSCHIA - IL MESSAGGIO IRIDE (finestra e pagine compatte)
    ===================================================================== */
