@@ -70,5 +70,12 @@ scrive il codice del nuovo commit nel riquadro "in cima" di ForumFree (tre volte
   Le Doti: Forza, Agilita', Ingegno, Fascino, Sangue divino e Foschia (da 1 a 5) piu' Eta',
   Livello, Estati al Campo e Dracme, sempre in vista sotto il ritratto nei post di gioco e
   nella scheda.
+- **v5, il Teatro di Dioniso**: via la metropolitana. Il Campo lo dirige il dio del teatro: la
+  Foschia e' una messa in scena, i semidei stanno dietro le quinte. Barra in alto come un
+  proscenio di velluto con frangia d'ottone, insegna al centro, ricerca a forma di biglietto
+  e icone che si accendono come lampadine. Homepage: sipario che si apre, occhio di bue che
+  svela la scena vera sotto la Foschia, ribalta, avvisi dal palco, programma di sala a tre
+  atti (ogni scena e' una sezione), Omega delle Case e biglietto del provino. Gruppi di
+  sezioni come atti, insegne con le lampadine.
 
 Codice di Skylark. Tutti i diritti riservati.

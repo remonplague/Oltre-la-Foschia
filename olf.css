@@ -3068,52 +3068,55 @@ html body .wg-topbar .menuwrap ul>li{border-left:0!important; background-image:n
 html body .wg-topbar .menuwrap ul>li>a, html body .wg-topbar .menuwrap ul>li>button, html body .wg-topbar .wg-navlink{background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; color:#efe4cf!important}
 html body .wg-topbar .menuwrap .wg-ico, html body .wg-topbar .menuwrap .wg-ico svg{background:transparent!important; border:0!important; box-shadow:none!important; color:#f1d58e!important}
 /* a sinistra: Guida, Le Case, Tocca a te, la ricerca */
-html body .wg-topbar ul.right>li.wg-nav{order:1!important}
-html body .wg-topbar ul.left>li.al-tt-li{order:3!important}
-html body .wg-topbar ul.right>li:has(>form.search){order:4!important; margin-left:10px!important; margin-right:auto!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.wg-nav{order:1!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li{order:3!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li:has(>form.search){order:4!important; margin-left:10px!important; margin-right:auto!important}
 /* a destra: account, messaggi, discussioni, notifiche, amministrazione, ForumFree, tema */
-html body .wg-topbar ul.left>li.av-m-account{order:20!important}
-html body .wg-topbar ul.left>li.av-m-msg{order:11!important}
-html body .wg-topbar ul.left>li.av-m-disc{order:12!important}
-html body .wg-topbar ul.left>li.menu:has(>a[id^="n"]){order:13!important}
-html body .wg-topbar ul.left>li.av-m-admin{order:14!important}
-html body .wg-topbar ul.left>li.av-m-mod{order:15!important}
-html body .wg-topbar ul.right>li.av-m-ff, html body .wg-topbar ul.right>li.av-m-users, html body .wg-topbar ul.right>li.help{order:16!important}
-html body .wg-topbar ul.right>li.al-theme{order:19!important; margin-left:6px!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account{order:20!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-msg{order:11!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-disc{order:12!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.menu:has(>a[id^="n"]){order:13!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-admin{order:14!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-mod{order:15!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-users, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.help{order:16!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme{order:19!important; margin-left:6px!important}
 /* le voci di testo */
-html body .wg-topbar ul.right>li.wg-nav>a, html body .wg-topbar ul.left>li.al-tt-li>a{display:inline-flex!important; align-items:center; gap:8px; height:40px!important; padding:0 12px!important; font:800 13.5px/1 var(--f-caps)!important; letter-spacing:.16em!important; text-transform:uppercase; color:#efe4cf!important; transition:color .25s, text-shadow .25s!important}
-html body .wg-topbar ul.right>li.wg-nav>a .wg-ico, html body .wg-topbar ul.left>li.al-tt-li>a .wg-ico{width:auto!important; height:auto!important; min-width:0!important}
-html body .wg-topbar ul.right>li.wg-nav>a svg, html body .wg-topbar ul.left>li.al-tt-li>a svg{width:15px!important; height:15px!important}
-html body .wg-topbar ul.right>li.wg-nav>a:hover, html body .wg-topbar ul.left>li.al-tt-li>a:hover{color:#fff4d6!important; text-shadow:0 0 12px rgba(255,214,150,.7)}
-html body .wg-topbar ul.right>li.wg-nav+li.wg-nav>a::before{content:''; width:4px; height:4px; margin:0 6px 0 -8px; background:#d6a64a; transform:rotate(45deg)}
-html body .wg-topbar ul.left>li.al-tt-li .wg-nav-label{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.wg-nav>a, html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li>a{display:inline-flex!important; align-items:center; gap:8px; height:40px!important; padding:0 12px!important; font:800 13.5px/1 var(--f-caps)!important; letter-spacing:.16em!important; text-transform:uppercase; color:#efe4cf!important; transition:color .25s, text-shadow .25s!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.wg-nav>a .wg-ico, html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li>a .wg-ico{width:auto!important; height:auto!important; min-width:0!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.wg-nav>a svg, html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li>a svg{width:15px!important; height:15px!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.wg-nav>a:hover, html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li>a:hover{color:#fff4d6!important; text-shadow:0 0 12px rgba(255,214,150,.7)}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.wg-nav+li.wg-nav>a::before{content:''; width:4px; height:4px; margin:0 6px 0 -8px; background:#d6a64a; transform:rotate(45deg)}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li .wg-nav-label{display:none!important}
 /* le icone: lampadine che si accendono */
-html body .wg-topbar ul.left>li:not(.al-tt-li):not(.av-m-account)>a, html body .wg-topbar ul.right>li.av-m-ff>a, html body .wg-topbar ul.right>li.al-theme>button{position:relative; display:grid!important; place-items:center; width:40px!important; height:40px!important; padding:0!important; border-radius:50%!important; color:#efe4cf!important; transition:color .25s, background .25s!important}
-html body .wg-topbar ul.left>li:not(.al-tt-li):not(.av-m-account)>a .wg-nav-label{display:none!important}
-html body .wg-topbar ul.left>li>a svg, html body .wg-topbar ul.right>li.av-m-ff>a svg, html body .wg-topbar ul.right>li.al-theme svg{width:19px!important; height:19px!important; color:currentColor!important}
-html body .wg-topbar ul.left>li:not(.al-tt-li):not(.av-m-account)>a::after, html body .wg-topbar ul.right>li.av-m-ff>a::after, html body .wg-topbar ul.right>li.al-theme>button::after{content:''; position:absolute; left:50%; bottom:3px; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:#ffe3a8; opacity:0; box-shadow:0 0 8px 2px rgba(255,181,71,.8); transition:opacity .25s}
-html body .wg-topbar ul.left>li:not(.al-tt-li):not(.av-m-account)>a:hover, html body .wg-topbar ul.right>li.av-m-ff>a:hover, html body .wg-topbar ul.right>li.al-theme>button:hover{color:#fff4d6!important; background:radial-gradient(circle, rgba(255,214,150,.22), transparent 70%)!important}
-html body .wg-topbar ul.left>li>a:hover::after, html body .wg-topbar ul.right>li.av-m-ff>a:hover::after, html body .wg-topbar ul.right>li.al-theme>button:hover::after{opacity:1}
-html body .wg-topbar ul.left>li>a:hover svg, html body .wg-topbar ul.right>li.av-m-ff>a:hover svg{filter:drop-shadow(0 0 6px rgba(255,214,150,.8))}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li:not(.al-tt-li):not(.av-m-account)>a, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff>a, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme>button{position:relative; display:grid!important; place-items:center; width:40px!important; height:40px!important; padding:0!important; border-radius:50%!important; color:#efe4cf!important; transition:color .25s, background .25s!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li:not(.al-tt-li):not(.av-m-account)>a .wg-nav-label{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li>a svg, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff>a svg, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme svg{width:19px!important; height:19px!important; color:currentColor!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li:not(.al-tt-li):not(.av-m-account)>a::after, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff>a::after, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme>button::after{content:''; position:absolute; left:50%; bottom:3px; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:#ffe3a8; opacity:0; box-shadow:0 0 8px 2px rgba(255,181,71,.8); transition:opacity .25s}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li:not(.al-tt-li):not(.av-m-account)>a:hover, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff>a:hover, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme>button:hover{color:#fff4d6!important; background:radial-gradient(circle, rgba(255,214,150,.22), transparent 70%)!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li>a:hover::after, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff>a:hover::after, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme>button:hover::after{opacity:1}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li>a:hover svg, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff>a:hover svg{filter:drop-shadow(0 0 6px rgba(255,214,150,.8))}
 /* contatori delle notifiche */
 html body .wg-topbar .menuwrap :is(em, .count, .notifCount, .wg-badge, .al-badge, sup){background:#c65a2e!important; color:#fff!important; border:2px solid #4f111c!important; box-shadow:none!important; font-family:var(--f-caps)!important}
 /* l'account: il ritratto in un oblo' d'ottone */
-html body .wg-topbar ul.left>li.av-m-account{margin-left:10px!important}
-html body .wg-topbar ul.left>li.av-m-account>a{display:flex!important; align-items:center; gap:10px; height:46px!important; padding:0 4px 0 0!important}
-html body .wg-topbar ul.left>li.av-m-account>a .wg-ico{display:none!important}
-html body .wg-topbar ul.left>li.av-m-account>a .avatar{display:block!important; width:38px!important; height:38px!important; overflow:hidden; border-radius:50%; box-shadow:0 0 0 2px #4f111c, 0 0 0 3.5px #d6a64a, 0 0 16px rgba(255,181,71,.35); transition:box-shadow .3s}
-html body .wg-topbar ul.left>li.av-m-account>a .avatar img{display:block; width:100%!important; height:100%!important; object-fit:cover; object-position:50% 25%}
-html body .wg-topbar ul.left>li.av-m-account>a:hover .avatar{box-shadow:0 0 0 2px #4f111c, 0 0 0 3.5px #ffe3a8, 0 0 22px rgba(255,214,150,.6)}
-html body .wg-topbar ul.left>li.av-m-account>a .nick{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account{margin-left:10px!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account>a{display:flex!important; align-items:center; gap:10px; height:46px!important; padding:0 4px 0 0!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account>a .wg-ico{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account>a .avatar{display:block!important; width:38px!important; height:38px!important; overflow:hidden; border-radius:50%; box-shadow:0 0 0 2px #4f111c, 0 0 0 3.5px #d6a64a, 0 0 16px rgba(255,181,71,.35); transition:box-shadow .3s}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account>a .avatar img{display:block; width:100%!important; height:100%!important; object-fit:cover; object-position:50% 25%}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account>a:hover .avatar{box-shadow:0 0 0 2px #4f111c, 0 0 0 3.5px #ffe3a8, 0 0 22px rgba(255,214,150,.6)}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account>a .nick{display:none!important}
 /* la ricerca: un biglietto */
 html body .wg-topbar form.search{position:relative; display:flex!important; align-items:center; height:36px!important; width:230px!important; padding:0!important; background:#efe4cf!important; border:0!important; border-radius:0!important; box-shadow:0 4px 12px rgba(0,0,0,.3)!important; -webkit-mask:radial-gradient(circle 6px at 0 50%, transparent 5.5px, #000 6px) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, transparent 5.5px, #000 6px) right / 51% 100% no-repeat; mask:radial-gradient(circle 6px at 0 50%, transparent 5.5px, #000 6px) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, transparent 5.5px, #000 6px) right / 51% 100% no-repeat}
 html body .wg-topbar form.search input[type="text"], html body .wg-topbar form.search input:not([type]), html body .wg-topbar form.search input[name="q"]{flex:1; height:36px!important; padding:0 10px 0 18px!important; background:transparent!important; border:0!important; box-shadow:none!important; font:italic 600 16px/1 var(--f-goth)!important; color:#140e09!important}
 html body .wg-topbar form.search input::placeholder{color:#6b5a3e!important; opacity:1}
 html body .wg-topbar form.search .wg-fn-kbd{height:36px!important; display:grid!important; place-items:center; padding:0 12px 0 11px!important; margin:0!important; background:transparent!important; border:0!important; border-left:2px dashed rgba(20,14,9,.3)!important; border-radius:0!important; box-shadow:none!important; font:900 10px/1 var(--f-caps)!important; letter-spacing:.16em; color:#6e1d2a!important}
 @media (max-width:1400px){html body .wg-topbar form.search{width:180px!important}}
-@media (max-width:1179px){html body .wg-topbar ul.right>li:has(>form.search){margin-right:0!important} html body .wg-topbar ul.left>li.av-m-account{margin-left:auto!important}}
+@media (max-width:1179px){html body .wg-topbar.wg-topbar .menuwrap ul.right>li:has(>form.search){margin-right:0!important} html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account{margin-left:auto!important}}
 /* i menu che si aprono restano quelli del motore, nei nuovi colori */
 
+/* il motore spingeva "Tocca a te" con un margine automatico: la ricerca deve stargli accanto */
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li.menu{margin-right:0!important; margin-left:2px!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-users{order:16!important; margin-left:0!important}
 /* ---------- linguette laterali ---------- */
 .al-side-tab{background:linear-gradient(90deg, #4f111c, #6e1d2a)!important; border:0!important; border-right:2px solid #d6a64a!important; color:#efe4cf!important; box-shadow:4px 0 18px rgba(0,0,0,.35)!important}
 .al-side-tab *{color:#efe4cf!important}
