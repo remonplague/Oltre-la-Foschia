@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Limelight&family=Big+Shoulders+Display:wght@800;900&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap');
 /* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
 /* Oltre la Foschia: la grafica completa arriva da GitHub (olf.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .olf-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
 :root {--page: #0B0806; --frame: #120D09; --panel: #18110C; --panel2: #1C140D; --panel3: #231910; --tile: #2A1E12; --head: #0B0806; --line: #2A1F14; --line2: #3A2A17; --line3: #5C4526; --text: #D8CAB0; --text-strong: #FBF4E4; --soft: #ECE0C6; --muted: #B9A886; --dim: #A08F6E; --faint: #857558; --gold: #D6A64A; --gold-text: #F1D58E; --red: #6E1D2A; --radius: 4px; --f-display:'Cormorant Garamond', Georgia, serif; --f-text:'Inter', 'Segoe UI', Arial, sans-serif; --f-quote:'Cormorant Garamond', Georgia, serif}
@@ -47,7 +47,7 @@ html:not(.olf-skin) .container a{color:#F1D58E}
 html:not(.olf-skin) .container a:hover{color:#FBF4E4}
 html:not(.olf-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #1C140D, #0B0806) !important; border-bottom:1px solid #3A2A17}
 html:not(.olf-skin) .container>h1.header{padding:58px 20px 50px}
-html:not(.olf-skin) .container>.header::before{content:'In scena\20 \B7 \20 Campo Mezzosangue'; display:block; margin:0 0 14px; font:500 10px/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F1D58E}
+html:not(.olf-skin) .container>.header::before{content:'Campo Mezzosangue\20 \B7 \20 Long Island'; display:block; margin:0 0 14px; font:500 10px/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F1D58E}
 html:not(.olf-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #D6A64A, transparent)}
 html:not(.olf-skin) .container>.header a, html:not(.olf-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Cormorant Garamond',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#FBF4E4!important; text-decoration:none!important}
 html:not(.olf-skin) .container>h1.header a, html:not(.olf-skin) .container>h1.header span{font-size:46px!important}
@@ -103,14 +103,14 @@ html:not(.olf-skin) body.error .msg table.mback{background:none!important}
 html:not(.olf-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
 html:not(.olf-skin) body.error .msg .mback_center::before{content:none}
 html:not(.olf-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
-html:not(.olf-skin) body.error .msg .mtitle::before{content:'Avviso dal palco'; display:block; margin:0 0 12px; font:500 10px/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F1D58E}
-html:not(.olf-skin) body.error .msg .mtitle::after{content:'Scena tagliata'; display:block; font:400 34px/1.15 'Cormorant Garamond',Georgia,Georgia,serif; letter-spacing:.04em; color:#FBF4E4}
+html:not(.olf-skin) body.error .msg .mtitle::before{content:'Messaggio Iride'; display:block; margin:0 0 12px; font:500 10px/1 'Inter','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F1D58E}
+html:not(.olf-skin) body.error .msg .mtitle::after{content:'Perso nel Labirinto'; display:block; font:400 34px/1.15 'Cormorant Garamond',Georgia,Georgia,serif; letter-spacing:.04em; color:#FBF4E4}
 html:not(.olf-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
 html:not(.olf-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
 html:not(.olf-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#ECE0C6}
 html:not(.olf-skin) body.error .msg ul.list>li>br, html:not(.olf-skin) body.error .msg ul.list .alert br{display:none}
 html:not(.olf-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
-html:not(.olf-skin) body.error .msg ul.list .alert::before{content:'Questa scena \E8\20 stata tagliata dal copione: la pagina potrebbe essere stata spostata o cancellata, oppure la Foschia non ti permette di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Cormorant Garamond',Georgia,Georgia,serif; color:#ECE0C6}
+html:not(.olf-skin) body.error .msg ul.list .alert::before{content:'Dedalo ha spostato di nuovo i corridoi: la pagina potrebbe essere stata spostata o cancellata, oppure la Foschia non ti permette di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Cormorant Garamond',Georgia,Georgia,serif; color:#ECE0C6}
 html:not(.olf-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(214,166,74,.4); border-left:3px solid #D6A64A; background:rgba(214,166,74,.08); font:500 14px/1.5 'Inter','Segoe UI',Arial,sans-serif; color:#FBF4E4}
 html:not(.olf-skin) body.error .msg ul.list .alert b span{font:inherit}
 html:not(.olf-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #3A2A17}
@@ -124,14 +124,14 @@ html:not(.olf-skin) body.error .msg .darkbar{padding:22px 0 26px!important; back
 html:not(.olf-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
 @media (max-width: 600px){html:not(.olf-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.olf-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.olf-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
 
-/* ---------- Oltre la Foschia: pagina di errore, una fermata soppressa ---------- */
-html:not(.olf-skin) body.error .msg::before{content:'\3A9 '!important; font-family:'Limelight',Georgia,serif!important; font-weight:400!important; background:#120D09!important; border:3px solid #D6A64A!important; box-shadow:inset 0 0 0 3px #120D09, inset 0 0 0 5px #6E1D2A, 0 0 40px rgba(255,181,71,.25)!important; color:#F1D58E!important}
-html:not(.olf-skin) body.error .msg .skin_tbl::after{content:'\3A9 '!important; font-family:'Limelight',Georgia,serif!important}
-html:not(.olf-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#D6A64A!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
-html:not(.olf-skin) body.error .msg .mtitle{font-family:'Cormorant Garamond',Georgia,serif!important; font-style:italic!important; font-weight:600!important; text-transform:none!important; letter-spacing:0!important}
-html:not(.olf-skin) body.error .msg .mtitle::before{font-family:'Big Shoulders Display','Arial Narrow',sans-serif!important; font-weight:800!important; color:#F1D58E!important}
+/* ---------- Oltre la Foschia: pagina di errore, persi nel Labirinto ---------- */
+html:not(.olf-skin) body.error .msg::before{content:'\3A9 '!important; font-family:'Cinzel Decorative',Georgia,serif!important; font-weight:700!important; background:radial-gradient(circle at 35% 30%, #3a2a17, #120d08)!important; border:2px solid #C9A15A!important; box-shadow:inset 0 0 0 4px #120D08, inset 0 0 0 5px rgba(240,207,134,.5), 0 0 40px rgba(255,179,71,.25)!important; color:#F0CF86!important}
+html:not(.olf-skin) body.error .msg .skin_tbl::after{content:'\3A9 '!important; font-family:'Cinzel Decorative',Georgia,serif!important}
+html:not(.olf-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#D4A554!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
+html:not(.olf-skin) body.error .msg .mtitle{font-family:'Cinzel Decorative','Cinzel',Georgia,serif!important; font-weight:700!important; text-transform:none!important; letter-spacing:.01em!important}
+html:not(.olf-skin) body.error .msg .mtitle::before{font-family:'Cinzel',Georgia,serif!important; font-weight:700!important; color:#F0CF86!important}
 html:not(.olf-skin) body.error .msg .mtitle::after{font-weight:600!important}
-/* la barra di emergenza: anche qui il velluto del proscenio */
-html:not(.olf-skin) body>div:has(>.menuwrap){background:linear-gradient(180deg, rgba(0,0,0,.28), transparent 35%, transparent 70%, rgba(0,0,0,.4)), repeating-linear-gradient(90deg, #4f111c 0 7px, #6e1d2a 7px 19px, #852636 19px 25px, #6e1d2a 25px 31px, #4f111c 31px 40px)!important; border-bottom:2px solid #D6A64A!important; box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
-html:not(.olf-skin) body>div:has(>.menuwrap)::before{font-family:'Limelight',Georgia,serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#FBF4E4!important}
-html:not(.olf-skin) .menuwrap>ul>li>a, html:not(.olf-skin) .menuwrap>ul>li>a::before{color:#EFE4CF!important}
+/* la barra di emergenza: legno scuro e meandro */
+html:not(.olf-skin) body>div:has(>.menuwrap){background:linear-gradient(180deg, #2a1f13, #17110a)!important; border-bottom:2px solid #6B4A1C!important; box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html:not(.olf-skin) body>div:has(>.menuwrap)::before{font-family:'Cinzel Decorative',Georgia,serif!important; font-weight:700!important; letter-spacing:.02em!important; text-transform:none!important; color:#F0CF86!important}
+html:not(.olf-skin) .menuwrap>ul>li>a, html:not(.olf-skin) .menuwrap>ul>li>a::before{color:#F0CF86!important}
