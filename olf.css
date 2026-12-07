@@ -3462,6 +3462,8 @@ html.wg-light .board li.skin_tbl.av-cat{background:transparent!important; border
    cui giochi. A destra la colonna con le scorciatoie, a sinistra il Portfolio.
    ===================================================================== */
 
+:root{--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 44' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M85 9l5 13-5 13-5-13z' fill='%23000'/%3E%3Cpath d='M72 22H18M98 22h54'/%3E%3Cpath d='M66 22c-4-6-9-7-13-6 3 4 8 6 13 6zM56 22c-4-6-9-7-13-6 3 4 8 6 13 6zM46 22c-4-6-9-7-13-6 3 4 8 6 13 6zM66 22c-4 6-9 7-13 6 3-4 8-6 13-6zM56 22c-4 6-9 7-13 6 3-4 8-6 13-6zM46 22c-4 6-9 7-13 6 3-4 8-6 13-6z' fill='%23000' stroke='none'/%3E%3Cpath d='M104 22c4-6 9-7 13-6-3 4-8 6-13 6zM114 22c4-6 9-7 13-6-3 4-8 6-13 6zM124 22c4-6 9-7 13-6-3 4-8 6-13 6zM104 22c4 6 9 7 13 6-3-4-8-6-13-6zM114 22c4 6 9 7 13 6-3-4-8-6-13-6zM124 22c4 6 9 7 13 6-3-4-8-6-13-6z' fill='%23000' stroke='none'/%3E%3Ccircle cx='12' cy='22' r='2.4' fill='%23000'/%3E%3Ccircle cx='158' cy='22' r='2.4' fill='%23000'/%3E%3C/svg%3E")}
+
 /* ---------- il fregio ---------- */
 html body .wg-topbar{height:64px!important; padding:0 18px 0 0!important; gap:8px!important;
  background:
@@ -3724,7 +3726,7 @@ html body .wg-topbar .olf-who .olf-who-t>*{display:block!important}
 /* l'account: una moneta col tuo avatar */
 html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a{width:40px!important; padding:12px 0 0!important; gap:0!important}
 html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a .nick, html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a:has(.avatar img) .wg-ico{display:none!important}
-html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar{position:relative!important; top:0!important; width:32px!important; height:32px!important; margin:0!important; border:0!important; border-radius:50%!important; box-shadow:0 0 0 2px #1a120a, 0 0 0 3.5px #c9a15a, 0 3px 8px rgba(0,0,0,.5)!important; transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar{display:block!important; overflow:hidden!important; position:relative!important; top:0!important; width:32px!important; height:32px!important; margin:0!important; border:0!important; border-radius:50%!important; box-shadow:0 0 0 2px #1a120a, 0 0 0 3.5px #c9a15a, 0 3px 8px rgba(0,0,0,.5)!important; transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
 html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar img{width:100%!important; height:100%!important; object-fit:cover}
 html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account:hover .avatar{transform:scale(1.2) translateY(2px)!important; box-shadow:0 0 0 2px #1a120a, 0 0 0 3.5px #c9f0ff, 0 0 14px rgba(255,201,238,.6)!important}
 
