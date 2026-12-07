@@ -8187,6 +8187,17 @@ var WG_CONFIG = {
           b.classList.toggle("is-on", on);
           b.setAttribute("aria-pressed", String(on));
         });
+        var c = null;
+        ok.forEach(function (x) {
+          if (x.t === t) c = x;
+        });
+        if (c)
+          qa(".al3-qr-as").forEach(function (el) {
+            var b = q("b", el),
+              im = q("img", el);
+            if (b) b.textContent = c.nome;
+            if (im && W.isUrl(c.ritratto)) im.src = c.ritratto;
+          });
       }
       pick(want);
       L.addEventListener("click", function (e) {
@@ -8224,7 +8235,7 @@ var WG_CONFIG = {
     var li = d.createElement("li");
     li.className = "menu olf-who";
     li.innerHTML = '<button type="button" class="olf-who-btn" aria-haspopup="true" aria-expanded="false"><span class="olf-who-pic"><i>✦</i></span><span class="olf-who-t"><small>Gioca come</small><b>…</b></span><i class="olf-who-car" aria-hidden="true"></i></button>';
-    acc.parentNode.insertBefore(li, acc);
+    acc.parentNode.insertBefore(li, acc.nextSibling);
     var btn = q(".olf-who-btn", li),
       pop = null,
       LIST = [];

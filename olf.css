@@ -3538,8 +3538,8 @@ html body .wg-topbar .menuwrap li.olf-who{order:9!important; position:relative; 
 .olf-who-pic{flex:0 0 auto; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; overflow:hidden; background:#2a1f13; box-shadow:0 0 0 2px #1a130b, 0 0 0 3.5px var(--vc, #d4a554); font:700 14px/1 var(--f-cin); color:var(--gold-text)}
 .olf-who-pic img{width:100%; height:100%; object-fit:cover; object-position:50% 20%}
 .olf-who-pic i{font-style:normal}
-.olf-who-t{display:grid; gap:2px; max-width:130px}
-.olf-who-t small{font:700 8.5px/1 var(--f-cin); letter-spacing:.2em; text-transform:uppercase; color:#b48a48}
+.olf-who-t{display:grid; gap:3px; min-width:0; max-width:150px}
+.olf-who-t small{white-space:nowrap; font:700 8px/1 var(--f-cin); letter-spacing:.2em; text-transform:uppercase; color:#b48a48}
 .olf-who-t b{font:700 15px/1.05 var(--f-goth); color:#fff1cc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .olf-who-car{width:7px; height:7px; border-right:1.6px solid #c9a15a; border-bottom:1.6px solid #c9a15a; transform:rotate(45deg) translate(-2px,-2px); margin-left:2px}
 html.wg-light .olf-who-btn{background:linear-gradient(180deg, #fff, #f3e6cc 50%, #ead9b5 51%, #f5ead3); border-color:#c9a86a}
@@ -3604,7 +3604,7 @@ html.wg-light body .al-side-tab .al-tab-l{color:#6a4510!important}
 /* ---------- il Portfolio ---------- */
 html body .al-side.olf-pf{width:360px!important; background:var(--noise), linear-gradient(180deg, #221910, #150f09 70%)!important; border-right:1px solid #6b4a1c!important}
 html.wg-light body .al-side.olf-pf{background:var(--fibers), linear-gradient(180deg, #fbf4e4, #efe2c4)!important}
-.al-side.olf-pf .al-side-head{padding:16px 18px 10px!important; border:0!important; background:none!important}
+.al-side.olf-pf .al-side-head{padding:16px 18px 10px 92px!important; min-height:40px; border:0!important; background:none!important}
 .al-side.olf-pf .al-side-head>span{font:700 20px/1 var(--f-deco)!important; letter-spacing:.02em!important; text-transform:none!important; background:linear-gradient(180deg, #fff1c9, #e0b562 55%, #b07d3a); -webkit-background-clip:text; background-clip:text; color:transparent!important}
 html.wg-light .al-side.olf-pf .al-side-head>span{background:linear-gradient(180deg, #7a5212, #4a300a); -webkit-background-clip:text; background-clip:text}
 .al-side.olf-pf .al-side-body{padding:0 14px 24px!important}
@@ -3612,6 +3612,8 @@ html.wg-light .al-side.olf-pf .al-side-head>span{background:linear-gradient(180d
 html.wg-light .olf-pf-tabs{background:rgba(110,80,35,.1)}
 .olf-pf-tabs button{padding:9px 6px; border:0; border-radius:999px; background:none; color:var(--muted); font:700 10.5px/1 var(--f-cin); letter-spacing:.16em; text-transform:uppercase; cursor:pointer}
 .olf-pf-tabs button.is-on{background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 50%), var(--holo); background-size:100% 100%, 200% 200%; color:#2a1d10; box-shadow:0 2px 6px rgba(0,0,0,.35)}
+html body.al-side-open .al-side-tab{left:360px!important}
+@media (max-width:480px){ html body .al-side.olf-pf{width:86vw!important} html body.al-side-open .al-side-tab{left:86vw!important} }
 /* i miei: schede da collezione */
 .olf-pc{position:relative; display:grid; grid-template-columns:92px 1fr; gap:12px; margin:0 0 12px; padding:10px; border-radius:14px; background:var(--fibers), linear-gradient(180deg, #f1e4c7, #e4d2ac); color:var(--parch-ink); box-shadow:0 0 0 1px #a98551, 0 6px 16px rgba(0,0,0,.35)}
 .olf-pc.is-cur{box-shadow:0 0 0 1px #a98551, 0 0 0 3px #1a120a, 0 0 0 4.5px #c9f0ff, 0 0 18px rgba(255,201,238,.45), 0 6px 16px rgba(0,0,0,.35)}
@@ -3684,7 +3686,7 @@ html.wg-light .olf-pf-filters :is(input, select){background:#fff8ea; border-colo
 .olf-gt:hover::after{opacity:1; background-position:0 0}
 
 /* ---------- "Chi scrive?" sopra la risposta ---------- */
-.olf-chi{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 10px; padding:10px 12px; border-radius:14px; background:rgba(0,0,0,.22); border:1px solid #4d3618; box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.olf-chi{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; text-align:left; gap:8px 12px; margin:0 0 10px; padding:10px 12px; border-radius:14px; background:rgba(0,0,0,.22); border:1px solid #4d3618; box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
 html.wg-light .olf-chi{background:rgba(110,80,35,.08); border-color:#c9a86a}
 .olf-chi-k{font:700 10px/1 var(--f-cin); letter-spacing:.2em; text-transform:uppercase; color:#c9a15a}
 .olf-chi-list{display:flex; flex-wrap:wrap; gap:8px}
@@ -3709,6 +3711,22 @@ html.wg-light .olf-chi-c.is-on{background:linear-gradient(#fbf4e4, #fbf4e4) padd
 .olf-ac-pic img{width:100%; height:100%; object-fit:cover; object-position:50% 20%}
 .olf-ac-pic i{display:grid; place-items:center; height:100%; background:#2a1f13; color:var(--gold-text); font:700 13px/1 var(--f-cin); font-style:normal}
 .olf-ac-pgs a:hover .olf-ac-pic{box-shadow:0 0 0 2px #1a120a, 0 0 0 3.5px #c9f0ff, 0 0 10px rgba(255,201,238,.6)}
+
+/* l'ordine nel fregio: collegamenti | ricerca | dracme | chi gioca | account | tema */
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li, html body .wg-topbar.wg-topbar .menuwrap ul.right>li.av-m-ff{order:8!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.olf-who{order:9!important; margin:12px 4px 0 10px!important; padding:0!important; border:0!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.av-m-account{order:10!important; margin:0 0 0 2px!important; padding:0!important; border:0!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li.al-theme{order:11!important; margin:0 0 0 2px!important; padding:0!important; border:0!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.right>li:has(>form.wg-fn-trigger){order:6!important; margin:12px 8px 0 auto!important}
+html body .wg-topbar.wg-topbar .menuwrap ul.left>li.al-tt-li{margin:0!important; padding:0!important; border:0!important}
+html body .wg-topbar .olf-who .olf-who-t{display:grid!important}
+html body .wg-topbar .olf-who .olf-who-t>*{display:block!important}
+/* l'account: una moneta col tuo avatar */
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a{width:40px!important; padding:12px 0 0!important; gap:0!important}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a .nick, html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a:has(.avatar img) .wg-ico{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar{position:relative!important; top:0!important; width:32px!important; height:32px!important; margin:0!important; border:0!important; border-radius:50%!important; box-shadow:0 0 0 2px #1a120a, 0 0 0 3.5px #c9a15a, 0 3px 8px rgba(0,0,0,.5)!important; transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar img{width:100%!important; height:100%!important; object-fit:cover}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account:hover .avatar{transform:scale(1.2) translateY(2px)!important; box-shadow:0 0 0 2px #1a120a, 0 0 0 3.5px #c9f0ff, 0 0 14px rgba(255,201,238,.6)!important}
 
 /* telefono: il fregio si stringe */
 @media (max-width:900px){
