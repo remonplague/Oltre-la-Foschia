@@ -130,6 +130,8 @@ var WG_CONFIG = {
   registryTopic: "",
   doneSection: "65123269",
   sheetSections: ["65123249", "65123250"],
+  /* quanti personaggi puo' avere un account (schede approvate e in revisione) */
+  pgLimit: 3,
   turnSections: [
     "65123253", "65123254", "65123255", "65123256", "65123257", "65123258", "65123259",
     "65123260", "65123261", "65123262",
@@ -1207,7 +1209,7 @@ var WG_CONFIG = {
       var shell = el("div", "al-pc is-loading");
       td.insertBefore(shell, td.firstChild);
       var st = li._avst || null;
-      P(W.getChar(mid))
+      P(window.OLF_PG ? window.OLF_PG.charFor(li, mid, game) : W.getChar(mid))
         .then(function (c) {
           var v = villageOf(c) || NONE;
           shell.innerHTML = cardHtml(c, mid, game, st);
@@ -1479,15 +1481,19 @@ var WG_CONFIG = {
     }
     function summary(tp, posts) {
       var mids = [],
-        count = {};
+        count = {},
+        SAMPLE = {};
       posts.forEach(function (li) {
         var m = li.className.match(/box_m([0-9]+)/);
         if (!m) return;
-        if (!count[m[1]]) {
-          count[m[1]] = 0;
-          mids.push(m[1]);
+        if (window.OLF_PG) window.OLF_PG.scrub(li);
+        var k = m[1] + ":" + (li.getAttribute("data-pg") || "");
+        if (!count[k]) {
+          count[k] = 0;
+          mids.push(k);
+          SAMPLE[k] = li;
         }
-        count[m[1]]++;
+        count[k]++;
       });
       if (!mids.length) return;
       var place = all(".nav a").pop(),
@@ -1507,10 +1513,11 @@ var WG_CONFIG = {
         (views ? "<div>" + ico("eye") + "<span>Visite</span><b>" + esc(tx(views).replace(/[^0-9]/g, "")) + "</b></div>" : "") +
         '</div><div class="al3-sum-who"></div>';
       var who = one(".al3-sum-who", box);
-      mids.forEach(function (mid) {
+      mids.forEach(function (key) {
+        var mid = key.split(":")[0];
         var row = el("div", "al3-sum-p");
         who.appendChild(row);
-        P(W.getChar(mid))
+        P(window.OLF_PG ? window.OLF_PG.charFor(SAMPLE[key], mid) : W.getChar(mid))
           .then(function (c) {
             if (!c) return;
             var v = villageOf(c) || NONE,
@@ -1531,8 +1538,8 @@ var WG_CONFIG = {
               esc([c.ruolo, v.name].filter(Boolean).join(" · ")) +
               "</small>" +
               '<span class="al3-sum-n">' +
-              count[mid] +
-              (count[mid] === 1 ? " messaggio" : " messaggi") +
+              count[key] +
+              (count[key] === 1 ? " messaggio" : " messaggi") +
               "</span></div>" +
               (has ? pools(c, LAST[mid]) : "");
           })
@@ -3118,15 +3125,15 @@ var WG_CONFIG = {
       var side = d.createElement("aside");
       side.id = "al-side";
       side.className = "al-side";
-      side.setAttribute("aria-label", "Il mio personaggio");
+      side.setAttribute("aria-label", "Il Portfolio");
       side.innerHTML =
-        '<div class="al-side-head"><span>Il mio personaggio</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-side-body"><p class="al-muted">La Foschia si dirada…</p></div>';
+        '<div class="al-side-head"><span>Il Portfolio</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-side-body"><p class="al-muted">La Foschia si dirada…</p></div>';
       var tab = d.createElement("button");
       tab.type = "button";
       tab.id = "al-side-tab";
       tab.className = "al-side-tab";
       tab.setAttribute("aria-controls", "al-side");
-      tab.innerHTML = '<span class="al-tab-k">\u2726</span><span class="al-tab-l">Il mio personaggio</span>';
+      tab.innerHTML = '<span class="al-tab-k">\u2726</span><span class="al-tab-l">Il Portfolio</span>';
       d.body.appendChild(side);
       d.body.appendChild(tab);
       function set(open) {
@@ -3149,7 +3156,11 @@ var WG_CONFIG = {
           fillSide(side, tab, c || {});
         });
       };
-      if (W.getChar)
+      if (window.OLF_PG)
+        W.safe(function () {
+          window.OLF_PG.portfolio(side, tab);
+        });
+      else if (W.getChar)
         W.getChar(me).then(done, function () {
           done(null);
         });
@@ -3524,7 +3535,7 @@ var WG_CONFIG = {
       nav.className = "al-rail";
       nav.setAttribute("aria-label", "Navigazione rapida");
       var h =
-          '<button type="button" class="al-rail-btn al-rail-cast" data-tip="Semidei e creature del Campo" aria-controls="al-cast"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20v-1a5 5 0 0 0-3.5-4.8"/></svg></span></button>',
+          '<a class="al-rail-btn al-rail-home" href="/" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h5v-2.5A7.5 7.5 0 1 1 15 17.5V20h5"/></svg></a>',
         targets = [];
       if (BID === "board") {
         JUMPS.forEach(function (j) {
@@ -3553,10 +3564,7 @@ var WG_CONFIG = {
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
-        if (b.classList.contains("al-rail-cast")) {
-          castToggle();
-          return;
-        }
+        if (b.classList.contains("al-rail-home")) return;
         var t = targets[+b.getAttribute("data-i")];
         if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" });
       });
@@ -3580,7 +3588,6 @@ var WG_CONFIG = {
           io.observe(t);
         });
       }
-      cast();
     }
     var CAST = 0;
     function cast() {
@@ -5291,7 +5298,7 @@ var WG_CONFIG = {
   }
   var sheetPending = null;
   function sheetIndex() {
-    var hit = store("wg-sheets5" + myId());
+    var hit = store("wg-sheets6" + myId());
     if (hit && hit.m && hit.t > Date.now() - 18e5) return Promise.resolve(hit.m);
     if (sheetPending) return sheetPending;
     if (!window.fetch || !window.DOMParser) return Promise.resolve({});
@@ -5318,10 +5325,11 @@ var WG_CONFIG = {
       var map = {};
       lists.forEach(function (list) {
         list.forEach(function (x) {
-          if (!map[x.mid]) map[x.mid] = x;
+          var o = map[x.mid];
+          if (!o || (x.ok && !o.ok) || (x.ok === o.ok && +x.t < +o.t)) map[x.mid] = x;
         });
       });
-      store("wg-sheets5" + myId(), { t: Date.now(), m: map });
+      store("wg-sheets6" + myId(), { t: Date.now(), m: map });
       return map;
     });
     return sheetPending;
@@ -7824,6 +7832,793 @@ var WG_CONFIG = {
 })();
 
 /* =====================================================================
+   OLTRE LA FOSCHIA - i personaggi
+   Piu' personaggi per account: ogni scheda approvata e' un personaggio, di chi
+   ha aperto la discussione. Nei post di gioco si sceglie "Chi scrive?" e il post
+   comincia con un codice [pg:NUMERO] (il numero della scheda): la skin lo nasconde
+   e mostra quel personaggio. Il Portfolio (pannello a sinistra) raccoglie i tuoi
+   personaggi, tutti quelli del Campo e le Costellazioni (le schede importanti).
+   ===================================================================== */
+(function () {
+  "use strict";
+  var d = document,
+    C = window.WG_CONFIG || {},
+    LIMIT = C.pgLimit || 3,
+    RE = /\[pg[:=](\d{3,12})\]/i,
+    REG = /\s*\[pg[:=]\d{3,12}\]\s*/gi;
+  var W = null;
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function q(s, r) {
+    return (r || d).querySelector(s);
+  }
+  function qa(s, r) {
+    return Array.prototype.slice.call((r || d).querySelectorAll(s));
+  }
+  function ls(k, v) {
+    try {
+      if (arguments.length < 2) return JSON.parse(localStorage.getItem(k) || "null");
+      if (v == null) localStorage.removeItem(k);
+      else localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+    return null;
+  }
+  function me() {
+    return W && W.myId ? String(W.myId() || "") : "";
+  }
+  function api(u) {
+    return fetch(u + (u.indexOf("?") > -1 ? "&" : "?") + "cookie=1", { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error("api " + r.status);
+      return r.json();
+    });
+  }
+  function unHtml(h) {
+    var e = d.createElement("textarea");
+    e.innerHTML = String(h || "");
+    return e.value;
+  }
+  function NR() {
+    return window.NR || {};
+  }
+  function vOf(c) {
+    var n = NR();
+    return (n.villageOf && n.villageOf(c)) || n.NONE || {};
+  }
+  function sub(c) {
+    return window.olfSub ? window.olfSub(c, vOf(c)) : c.villaggio || "";
+  }
+  function crest(v, cls) {
+    var n = NR();
+    return v && v.name && n.crest ? n.crest(v, cls) : "";
+  }
+
+  /* ---------- l'indice: tutte le schede, approvate e in revisione ---------- */
+  var idxP = null;
+  function index(fresh) {
+    if (idxP && !fresh) return idxP;
+    var hit = ls("olf-pgx1");
+    if (!fresh && hit && hit.t > Date.now() - 6e5 && hit.list) {
+      idxP = Promise.resolve(shape(hit.list));
+      return idxP;
+    }
+    var secs = C.sheetSections || [];
+    idxP = Promise.all(
+      secs.map(function (id, i) {
+        return pages(id).then(function (threads) {
+          return threads
+            .map(function (x) {
+              var inf = x.info || {},
+                st = inf.start || {},
+                ti = unHtml(x.title || "");
+              if (!st.id || !ti) return null;
+              if (/modello|regolamento|leggere|istruzioni|registro|come si/i.test(ti)) return null;
+              return { t: String(x.id), mid: String(st.id), nick: st.name || "", title: ti, ok: i === 0 ? 1 : 0, fame: +inf.pinned === 1 ? 1 : 0 };
+            })
+            .filter(Boolean);
+        });
+      }),
+    )
+      .then(function (lists) {
+        var seen = {},
+          list = [];
+        lists.forEach(function (l) {
+          l.forEach(function (x) {
+            if (seen[x.t]) return;
+            seen[x.t] = 1;
+            list.push(x);
+          });
+        });
+        ls("olf-pgx1", { t: Date.now(), list: list });
+        return shape(list);
+      })
+      .catch(function () {
+        return shape([]);
+      });
+    return idxP;
+  }
+  function pages(fid) {
+    return api("/api.php?f=" + fid)
+      .then(function (j) {
+        var n = Math.min(+((j.info || {}).pages || 1), 10),
+          more = [];
+        for (var p = 2; p <= n; p++) more.push(api("/api.php?f=" + fid + "&st=" + (p - 1) * 30).catch(function () {
+          return {};
+        }));
+        return Promise.all(more).then(function (rest) {
+          var all = (j.threads || []).slice();
+          rest.forEach(function (r) {
+            all = all.concat(r.threads || []);
+          });
+          return all;
+        });
+      })
+      .catch(function () {
+        return [];
+      });
+  }
+  function shape(list) {
+    var byT = {},
+      byMid = {};
+    list.sort(function (a, b) {
+      return +a.t - +b.t;
+    });
+    list.forEach(function (x) {
+      byT[x.t] = x;
+      (byMid[x.mid] = byMid[x.mid] || []).push(x);
+    });
+    return { list: list, byT: byT, byMid: byMid };
+  }
+
+  /* ---------- una scheda: i campi letti dal primo messaggio ---------- */
+  var shP = {};
+  function sheet(x) {
+    var t = String(x.t || x);
+    if (shP[t]) return shP[t];
+    var hit = ls("olf-pgs2:" + t);
+    if (hit && hit.c && hit.at > Date.now() - 18e5) {
+      shP[t] = Promise.resolve(dress(hit.c, x));
+      return shP[t];
+    }
+    shP[t] = api("/api.php?t=" + t)
+      .then(function (j) {
+        var m = (j.messages || [])[0],
+          c = {};
+        if (m && W && W.readSheetDoc) {
+          var doc = new DOMParser().parseFromString(
+            '<ol><li class="post"><table class="color"><tbody><tr><td>' + String(m.content || "") + "</td></tr></tbody></table></li></ol>",
+            "text/html",
+          );
+          c = W.readSheetDoc(doc) || {};
+        }
+        ls("olf-pgs2:" + t, { at: Date.now(), c: c });
+        return dress(c, x);
+      })
+      .catch(function () {
+        return dress({}, x);
+      });
+    return shP[t];
+  }
+  function dress(c, x) {
+    var o = {};
+    Object.keys(c || {}).forEach(function (k) {
+      o[k] = c[k];
+    });
+    if (x && x.t) {
+      o.t = x.t;
+      o.mid = x.mid;
+      o.nick = o.nick || x.nick;
+      o.nome = o.nome || x.title;
+      o.sheet = { href: "/?t=" + x.t, t: x.t, ok: x.ok, fame: x.fame, title: x.title };
+    }
+    return o;
+  }
+  function all() {
+    return index().then(function (ix) {
+      return Promise.all(
+        ix.list
+          .filter(function (x) {
+            return x.ok;
+          })
+          .slice(0, 200)
+          .map(sheet),
+      );
+    });
+  }
+  function mine() {
+    var m = me();
+    return index().then(function (ix) {
+      return Promise.all((ix.byMid[m] || []).map(sheet));
+    });
+  }
+  function current(list) {
+    var t = ls("olf-pg-cur" + me()),
+      ok = (list || []).filter(function (c) {
+        return c.sheet && c.sheet.ok;
+      });
+    for (var i = 0; i < ok.length; i++) if (ok[i].t === t) return ok[i];
+    return ok[0] || null;
+  }
+  function setCurrent(t) {
+    ls("olf-pg-cur" + me(), String(t));
+    d.dispatchEvent(new CustomEvent("olf-pg", { detail: { t: String(t) } }));
+  }
+
+  /* ---------- il codice nei post: si legge, si toglie dal testo ---------- */
+  function bodyCell(li) {
+    var cells = qa("tr.center > td.right table.color td", li);
+    return cells[cells.length - 1] || q("tr.center > td.right", li);
+  }
+  function stripPost(li) {
+    if (li.hasAttribute("data-pgok")) return;
+    li.setAttribute("data-pgok", "1");
+    var cell = bodyCell(li);
+    if (!cell) return;
+    var tw = d.createTreeWalker(cell, 4, null),
+      n,
+      first = true,
+      hits = [];
+    while ((n = tw.nextNode())) if (n.nodeValue.indexOf("[pg") > -1 || n.nodeValue.indexOf("[PG") > -1) hits.push(n);
+    hits.forEach(function (t) {
+      var m = t.nodeValue.match(RE);
+      if (m && first && !(t.parentNode.closest && t.parentNode.closest(".quote,blockquote,.code"))) {
+        li.setAttribute("data-pg", m[1]);
+        first = false;
+      }
+      t.nodeValue = t.nodeValue.replace(REG, " ").replace(/^\s+/, "");
+      if (!t.nodeValue) {
+        var nx = t.nextSibling;
+        if (nx && nx.nodeName === "BR") nx.parentNode.removeChild(nx);
+      }
+    });
+  }
+  function scrub(root) {
+    qa("li.post", root).forEach(stripPost);
+    var tw = d.createTreeWalker(root || d.body, 4, {
+        acceptNode: function (n) {
+          if (n.nodeValue.indexOf("[pg") < 0 && n.nodeValue.indexOf("[PG") < 0) return 3;
+          var p = n.parentNode;
+          if (!p || /^(TEXTAREA|SCRIPT|STYLE|INPUT)$/.test(p.nodeName)) return 2;
+          return 1;
+        },
+      }),
+      n,
+      hit = [];
+    while ((n = tw.nextNode())) hit.push(n);
+    hit.forEach(function (t) {
+      t.nodeValue = t.nodeValue.replace(REG, " ").replace(/^\s+(?=\S)/, "");
+    });
+  }
+
+  /* il personaggio di un post: il codice vale solo se la scheda e' di chi scrive */
+  function charFor(li, mid, game) {
+    stripPost(li);
+    var t = li.getAttribute("data-pg");
+    if (!t || !W) return W.getChar(mid);
+    return index().then(function (ix) {
+      var x = ix.byT[t];
+      if (!x || String(x.mid) !== String(mid) || !x.ok) return W.getChar(mid);
+      return Promise.all([W.getChar(mid).catch(function () {
+        return {};
+      }), sheet(x)]).then(function (r) {
+        var acc = r[0] || {},
+          c = {};
+        Object.keys(r[1]).forEach(function (k) {
+          c[k] = r[1][k];
+        });
+        c.mid = String(mid);
+        c.nick = acc.nick || c.nick;
+        c.ava = acc.ava || "";
+        c.gruppo = acc.gruppo || "";
+        c.msg = acc.msg || "";
+        return c;
+      });
+    });
+  }
+
+  /* ---------- "Chi scrive?" nei moduli di risposta delle sezioni di gioco ---------- */
+  function forms() {
+    qa("form").forEach(function (f) {
+      var ta = q('textarea[name="Post"]', f),
+        act = q('input[name="act"]', f),
+        fi = q('input[name="f"]', f);
+      if (!ta || !act || act.value !== "Post" || f.getAttribute("data-pgf")) return;
+      var fid = fi ? String(fi.value) : (location.search.match(/[?&]f=(\d+)/) || [])[1] || "";
+      if ((C.turnSections || []).indexOf(fid) < 0) return;
+      f.setAttribute("data-pgf", "1");
+      picker(f, ta);
+    });
+  }
+  function picker(f, ta) {
+    var ti = q('input[name="t"]', f),
+      tid = ti ? String(ti.value || "") : "",
+      pre = null,
+      m = ta.value.match(/^\s*\[pg[:=](\d{3,12})\]\s*\n?/i);
+    if (m) {
+      pre = m[1];
+      ta.value = ta.value.slice(m[0].length);
+    }
+    var box = d.createElement("div");
+    box.className = "olf-chi is-loading";
+    box.innerHTML = '<span class="olf-chi-k">Chi scrive?</span><div class="olf-chi-list"><i class="olf-chi-wait">La Foschia si dirada…</i></div>';
+    var host = ta.closest(".wg-qr-box, .editor, td") || ta.parentNode;
+    if (host === f || !f.contains(host)) host = ta;
+    host.parentNode.insertBefore(box, host);
+    var sel = null;
+    mine().then(function (list) {
+      var ok = list.filter(function (c) {
+        return c.sheet && c.sheet.ok;
+      });
+      box.classList.remove("is-loading");
+      var L = q(".olf-chi-list", box);
+      if (!ok.length) {
+        L.innerHTML = '<p class="olf-chi-none">Non hai ancora un personaggio approvato: scriverai come giocatore. <a href="/?f=' + esc((C.sheetSections || [])[1] || "") + '">Crea il tuo semidio</a></p>';
+        return;
+      }
+      var want = pre || ls("olf-pg-t:" + tid) || (current(list) || {}).t;
+      if (!ok.some(function (c) {
+          return c.t === want;
+        }))
+        want = ok[0].t;
+      L.innerHTML = ok
+        .map(function (c) {
+          var v = vOf(c);
+          return (
+            '<button type="button" class="olf-chi-c" data-t="' +
+            esc(c.t) +
+            '" style="--vc:' +
+            esc(v.c || "#d4a554") +
+            '" aria-pressed="false"><span class="olf-chi-pic">' +
+            (W.isUrl(c.ritratto) ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<i>" + esc((c.nome || "?").charAt(0)) + "</i>") +
+            '</span><span class="olf-chi-t"><b>' +
+            esc(c.nome) +
+            "</b><small>" +
+            esc(sub(c)) +
+            "</small></span></button>"
+          );
+        })
+        .join("");
+      function pick(t) {
+        sel = t;
+        qa(".olf-chi-c", box).forEach(function (b) {
+          var on = b.getAttribute("data-t") === t;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      }
+      pick(want);
+      L.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest(".olf-chi-c") : null;
+        if (b) pick(b.getAttribute("data-t"));
+      });
+    });
+    function stamp() {
+      if (!sel) return;
+      if (!/^\s*\[pg[:=]\d+\]/i.test(ta.value)) ta.value = "[pg:" + sel + "]\n" + ta.value.replace(/^\s*\[pg[:=]\d+\]\s*\n?/i, "");
+      if (tid) ls("olf-pg-t:" + tid, sel);
+    }
+    function unstamp() {
+      var mm = ta.value.match(/^\s*\[pg[:=](\d{3,12})\]\s*\n?/i);
+      if (mm) ta.value = ta.value.slice(mm[0].length);
+    }
+    f.addEventListener("submit", stamp, true);
+    qa('input[type="submit"], button[type="submit"], button:not([type])', f).forEach(function (b) {
+      b.addEventListener("pointerdown", stamp, true);
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") stamp();
+      }, true);
+    });
+    ta.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") stamp();
+    }, true);
+    ta.addEventListener("focus", unstamp);
+  }
+
+  /* ---------- "Gioca come" nella barra in alto ---------- */
+  function who() {
+    if (!me() || q(".olf-who")) return;
+    var acc = q(".wg-topbar li.av-m-account");
+    if (!acc) return;
+    var li = d.createElement("li");
+    li.className = "menu olf-who";
+    li.innerHTML = '<button type="button" class="olf-who-btn" aria-haspopup="true" aria-expanded="false"><span class="olf-who-pic"><i>✦</i></span><span class="olf-who-t"><small>Gioca come</small><b>…</b></span><i class="olf-who-car" aria-hidden="true"></i></button>';
+    acc.parentNode.insertBefore(li, acc);
+    var btn = q(".olf-who-btn", li),
+      pop = null,
+      LIST = [];
+    function paint() {
+      var c = current(LIST);
+      if (!c) {
+        q(".olf-who-t", li).innerHTML = "<small>Nessun personaggio</small><b>Crea il tuo semidio</b>";
+        q(".olf-who-pic", li).innerHTML = "<i>✦</i>";
+        return;
+      }
+      var v = vOf(c);
+      li.style.setProperty("--vc", v.c || "#d4a554");
+      q(".olf-who-t", li).innerHTML = "<small>Gioca come</small><b>" + esc(c.nome) + "</b>";
+      q(".olf-who-pic", li).innerHTML = W.isUrl(c.ritratto) ? '<img src="' + esc(c.ritratto) + '" alt="">' : "<i>" + esc(c.nome.charAt(0)) + "</i>";
+    }
+    function close() {
+      if (!pop) return;
+      pop.parentNode && pop.parentNode.removeChild(pop);
+      pop = null;
+      btn.setAttribute("aria-expanded", "false");
+    }
+    function open() {
+      close();
+      var cur = current(LIST);
+      pop = d.createElement("div");
+      pop.className = "olf-who-pop";
+      pop.setAttribute("role", "menu");
+      var ok = LIST.filter(function (c) {
+          return c.sheet && c.sheet.ok;
+        }),
+        pend = LIST.filter(function (c) {
+          return !(c.sheet && c.sheet.ok);
+        });
+      pop.innerHTML =
+        '<div class="olf-who-h">I tuoi personaggi <span>' +
+        LIST.length +
+        " di " +
+        LIMIT +
+        "</span></div>" +
+        ok
+          .map(function (c) {
+            return (
+              '<button type="button" role="menuitemradio" class="olf-who-i' +
+              (cur && cur.t === c.t ? " is-on" : "") +
+              '" data-t="' +
+              esc(c.t) +
+              '"><span class="olf-who-pic">' +
+              (W.isUrl(c.ritratto) ? '<img src="' + esc(c.ritratto) + '" alt="">' : "<i>" + esc(c.nome.charAt(0)) + "</i>") +
+              "</span><span><b>" +
+              esc(c.nome) +
+              "</b><small>" +
+              esc(sub(c)) +
+              "</small></span></button>"
+            );
+          })
+          .join("") +
+        pend
+          .map(function (c) {
+            return '<a class="olf-who-i is-pend" href="/?t=' + esc(c.t) + '"><span class="olf-who-pic"><i>⌛</i></span><span><b>' + esc(c.nome) + "</b><small>Scheda in revisione</small></span></a>";
+          })
+          .join("") +
+        '<div class="olf-who-f"><button type="button" class="olf-who-pf">Apri il Portfolio</button>' +
+        (LIST.length < LIMIT ? '<a class="olf-who-new" href="/?f=' + esc((C.sheetSections || [])[1] || "") + '">+ Nuovo semidio</a>' : "") +
+        "</div>";
+      li.appendChild(pop);
+      btn.setAttribute("aria-expanded", "true");
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!LIST.length) {
+        location.href = "/?f=" + ((C.sheetSections || [])[1] || "");
+        return;
+      }
+      if (pop) close();
+      else open();
+    });
+    li.addEventListener("click", function (e) {
+      var i = e.target.closest ? e.target.closest("button.olf-who-i") : null;
+      if (i) {
+        setCurrent(i.getAttribute("data-t"));
+        close();
+      }
+      if (e.target.closest && e.target.closest(".olf-who-pf")) {
+        close();
+        openPortfolio("mine");
+      }
+    });
+    d.addEventListener("click", function (e) {
+      if (pop && !li.contains(e.target)) close();
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+    d.addEventListener("olf-pg", paint);
+    mine().then(function (list) {
+      LIST = list;
+      paint();
+    });
+  }
+
+  /* ---------- il Portfolio: i tuoi personaggi, il Campo, le Costellazioni ---------- */
+  function openPortfolio(pane) {
+    var tab = q("#al-side-tab");
+    if (!d.body.classList.contains("al-side-open") && tab) tab.click();
+    if (pane) {
+      var b = q('.olf-pf-tabs [data-p="' + pane + '"]');
+      if (b) b.click();
+    }
+  }
+  function portfolio(side, tab) {
+    var body = q(".al-side-body", side);
+    side.classList.add("olf-pf");
+    var head = q(".al-side-head > span", side);
+    if (head) head.textContent = "Il Portfolio";
+    side.setAttribute("aria-label", "Il Portfolio");
+    var tl = q(".al-tab-l", tab);
+    if (tl) tl.textContent = "Il Portfolio";
+    body.innerHTML =
+      '<div class="olf-pf-tabs" role="tablist"><button type="button" role="tab" data-p="mine" class="is-on" aria-selected="true">I miei</button><button type="button" role="tab" data-p="camp" aria-selected="false">Il Campo</button></div>' +
+      '<div class="olf-pf-pane" data-p="mine"><p class="al-muted">La Foschia si dirada…</p></div>' +
+      '<div class="olf-pf-pane" data-p="camp" hidden><p class="al-muted">La Foschia si dirada…</p></div>';
+    var filled = {};
+    function show(p) {
+      qa(".olf-pf-tabs button", body).forEach(function (b) {
+        var on = b.getAttribute("data-p") === p;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      qa(".olf-pf-pane", body).forEach(function (x) {
+        x.hidden = x.getAttribute("data-p") !== p;
+      });
+      ls("olf-pf-p", p);
+      if (!filled[p]) {
+        filled[p] = 1;
+        if (p === "mine") fillMine(q('.olf-pf-pane[data-p="mine"]', body), tab);
+        else fillCamp(q('.olf-pf-pane[data-p="camp"]', body));
+      }
+    }
+    q(".olf-pf-tabs", body).addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-p]") : null;
+      if (b) show(b.getAttribute("data-p"));
+    });
+    show(ls("olf-pf-p") === "camp" ? "camp" : "mine");
+    if (!filled.mine) fillMine(q('.olf-pf-pane[data-p="mine"]', body), tab, true);
+    d.addEventListener("olf-pg", function () {
+      filled.mine = 0;
+      if (!q('.olf-pf-pane[data-p="mine"]', body).hidden) show("mine");
+      else fillMine(q('.olf-pf-pane[data-p="mine"]', body), tab, true);
+    });
+  }
+  function pic(c, cls) {
+    return '<span class="' + (cls || "olf-pp") + '">' + (W.isUrl(c.ritratto) ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<i>" + esc((c.nome || "?").charAt(0)) + "</i>") + "</span>";
+  }
+  function fillMine(box, tab, quiet) {
+    mine().then(function (list) {
+      var cur = current(list);
+      if (tab && cur) {
+        var v = vOf(cur);
+        tab.style.setProperty("--vc", v.c || "#d4a554");
+        var k = q(".al-tab-k", tab);
+        if (k) k.innerHTML = '<span class="olf-tab-pic">' + (W.isUrl(cur.ritratto) ? '<img src="' + esc(cur.ritratto) + '" alt="">' : esc(cur.nome.charAt(0))) + "</span>";
+      }
+      if (quiet && box.hidden) {
+        box.setAttribute("data-wait", "1");
+      }
+      var newBtn =
+        list.length < LIMIT
+          ? '<a class="olf-pf-new" href="/?f=' + esc((C.sheetSections || [])[1] || "") + '"><b>+ Crea un nuovo semidio</b><small>' + list.length + " di " + LIMIT + " personaggi</small></a>"
+          : '<p class="olf-pf-full">' + LIMIT + " personaggi su " + LIMIT + ": il Campo &egrave; al completo.</p>";
+      if (!list.length) {
+        box.innerHTML =
+          '<div class="olf-pf-empty"><span class="olf-pf-empty-k">✦</span><b>Nessun semidio, ancora</b><p>Ogni scheda approvata diventa un personaggio: il ritratto, la Casa e le Doti compariranno qui.</p></div>' +
+          newBtn;
+        return;
+      }
+      box.innerHTML =
+        list
+          .map(function (c) {
+            var v = vOf(c),
+              ok = c.sheet && c.sheet.ok,
+              on = cur && cur.t === c.t;
+            return (
+              '<article class="olf-pc' +
+              (on ? " is-cur" : "") +
+              (ok ? "" : " is-pend") +
+              '" style="--vc:' +
+              esc(v.c || "#d4a554") +
+              '"><a class="olf-pc-pic" href="/?t=' +
+              esc(c.t) +
+              '">' +
+              pic(c, "olf-pc-img") +
+              (v.name ? crest(v) : "") +
+              (ok ? "" : '<em class="olf-pc-stamp">In revisione</em>') +
+              '</a><div class="olf-pc-t"><b>' +
+              esc(c.nome) +
+              "</b><small>" +
+              esc(sub(c)) +
+              "</small>" +
+              (window.NR && NR().statTiles && ok ? NR().statTiles(c, true) : "") +
+              '<div class="olf-pc-acts">' +
+              (ok ? (on ? '<span class="olf-pc-on">In gioco</span>' : '<button type="button" class="olf-pc-use" data-t="' + esc(c.t) + '">Gioca come</button>') : "") +
+              '<a href="/?t=' +
+              esc(c.t) +
+              '">Scheda</a></div></div></article>'
+            );
+          })
+          .join("") + newBtn;
+      box.onclick = function (e) {
+        var b = e.target.closest ? e.target.closest(".olf-pc-use") : null;
+        if (b) setCurrent(b.getAttribute("data-t"));
+      };
+    });
+  }
+  function fillCamp(box) {
+    all().then(function (list) {
+      list = list.filter(function (c) {
+        return c.nome;
+      });
+      list.sort(function (a, b) {
+        return String(a.nome).localeCompare(String(b.nome));
+      });
+      var fame = list.filter(function (c) {
+        return c.sheet && c.sheet.fame;
+      });
+      var gods = {},
+        kinds = {};
+      list.forEach(function (c) {
+        var v = vOf(c);
+        if (v.name) gods[v.k || v.name] = v;
+        if (c.ruolo) kinds[c.ruolo] = 1;
+      });
+      var godOpts = Object.keys(gods)
+        .map(function (k) {
+          return gods[k];
+        })
+        .sort(function (a, b) {
+          return (a.n || 99) - (b.n || 99);
+        });
+      box.innerHTML =
+        '<section class="olf-stars"><h3><span class="olf-stars-k">✦</span> Le Costellazioni</h3><p>Gli eroi che il Campo non dimentica: lo staff li mette tra le stelle.</p>' +
+        (fame.length
+          ? '<div class="olf-stars-list">' +
+            fame
+              .map(function (c) {
+                var v = vOf(c);
+                return '<a class="olf-star" href="/?t=' + esc(c.t) + '" style="--vc:' + esc(v.c || "#d4a554") + '">' + pic(c, "olf-star-pic") + "<b>" + esc(c.nome) + "</b><small>" + esc(sub(c)) + "</small></a>";
+              })
+              .join("") +
+            "</div>"
+          : '<p class="olf-stars-none">Il cielo aspetta il suo primo eroe.</p>') +
+        "</section>" +
+        '<div class="olf-pf-filters"><input type="search" class="olf-pf-q" placeholder="Cerca un nome o un giocatore" aria-label="Cerca un personaggio"><select class="olf-pf-g" aria-label="Genitore divino"><option value="">Tutte le Case</option>' +
+        godOpts
+          .map(function (v) {
+            return '<option value="' + esc(v.k || v.name) + '">' + esc((v.kanji ? v.kanji + " · " : "") + v.name) + "</option>";
+          })
+          .join("") +
+        '</select><select class="olf-pf-s" aria-label="Specie"><option value="">Tutte le specie</option>' +
+        Object.keys(kinds)
+          .sort()
+          .map(function (k) {
+            return '<option value="' + esc(k) + '">' + esc(k) + "</option>";
+          })
+          .join("") +
+        '</select></div><p class="olf-pf-count"><b>' +
+        list.length +
+        "</b> personaggi al Campo</p>" +
+        '<div class="olf-pf-grid">' +
+        list
+          .map(function (c) {
+            var v = vOf(c);
+            return (
+              '<a class="olf-gt" href="/?t=' +
+              esc(c.t) +
+              '" data-g="' +
+              esc(v.k || v.name || "") +
+              '" data-s="' +
+              esc(c.ruolo || "") +
+              '" data-q="' +
+              esc(String((c.nome || "") + " " + (c.nick || "") + " " + (v.name || "")).toLowerCase()) +
+              '" style="--vc:' +
+              esc(v.c || "#d4a554") +
+              '">' +
+              pic(c, "olf-gt-pic") +
+              '<span class="olf-gt-t"><b>' +
+              esc(c.nome) +
+              "</b><small>" +
+              esc(v.name || c.ruolo || "") +
+              "</small>" +
+              (c.nick ? "<em>" + esc(c.nick) + "</em>" : "") +
+              "</span></a>"
+            );
+          })
+          .join("") +
+        "</div>";
+      var Q = q(".olf-pf-q", box),
+        G = q(".olf-pf-g", box),
+        S = q(".olf-pf-s", box),
+        N = q(".olf-pf-count b", box);
+      function filter() {
+        var s = Q.value.trim().toLowerCase(),
+          g = G.value,
+          k = S.value,
+          n = 0;
+        qa(".olf-gt", box).forEach(function (a) {
+          var on = (!s || a.getAttribute("data-q").indexOf(s) > -1) && (!g || a.getAttribute("data-g") === g) && (!k || a.getAttribute("data-s") === k);
+          a.hidden = !on;
+          if (on) n++;
+        });
+        N.textContent = n;
+      }
+      Q.addEventListener("input", filter);
+      G.addEventListener("change", filter);
+      S.addEventListener("change", filter);
+    });
+  }
+
+  /* ---------- fuori gioco: sotto il giocatore, i suoi personaggi ---------- */
+  function playerRows() {
+    qa(".al3-ac:not([data-pgr])").forEach(function (b) {
+      b.setAttribute("data-pgr", "1");
+      var li = b.closest("li.post"),
+        m = li && (String(li.className).match(/(?:^|\s)m(\d+)(?:\s|$)/) || [])[1];
+      if (!m) {
+        var a = li && q(".nick a", li);
+        m = a && (String(a.getAttribute("href") || "").match(/MID=(\d+)/i) || [])[1];
+      }
+      if (!m) return;
+      index().then(function (ix) {
+        var mine = (ix.byMid[m] || []).filter(function (x) {
+          return x.ok;
+        });
+        if (!mine.length) return;
+        Promise.all(mine.map(sheet)).then(function (cs) {
+          var r = d.createElement("div");
+          r.className = "olf-ac-pgs";
+          r.innerHTML =
+            "<small>I suoi semidei</small><div>" +
+            cs
+              .map(function (c) {
+                var v = vOf(c);
+                return '<a href="/?t=' + esc(c.t) + '" title="' + esc(c.nome) + '" style="--vc:' + esc(v.c || "#d4a554") + '">' + pic(c, "olf-ac-pic") + "</a>";
+              })
+              .join("") +
+            "</div>";
+          b.appendChild(r);
+        });
+      });
+    });
+  }
+
+  /* ---------- avvio ---------- */
+  var mo = null,
+    tm = 0;
+  function watch() {
+    if (mo || !window.MutationObserver) return;
+    mo = new MutationObserver(function () {
+      clearTimeout(tm);
+      tm = setTimeout(function () {
+        scrub(d.body);
+        forms();
+        playerRows();
+      }, 250);
+    });
+    mo.observe(d.body, { childList: true, subtree: true });
+  }
+  window.OLF_PG = {
+    index: index,
+    sheet: sheet,
+    all: all,
+    mine: mine,
+    current: current,
+    setCurrent: setCurrent,
+    charFor: charFor,
+    portfolio: portfolio,
+    open: openPortfolio,
+    scrub: scrub,
+    LIMIT: LIMIT,
+  };
+  (window.WG_PLUGINS = window.WG_PLUGINS || []).push(function (api) {
+    W = api;
+    try {
+      scrub(d.body);
+    } catch (e) {}
+    (api.after = api.after || []).push(function () {
+      forms();
+      who();
+      playerRows();
+      watch();
+    });
+  });
+})();
+
+/* =====================================================================
    OLTRE LA FOSCHIA - il mito in movimento
    Mito e Y2K: icone incise, medaglioni sulle sezioni, alloro sui gruppi, la Foschia
    sulle foto, il simbolo del riconoscimento sopra i ritratti; in homepage il
@@ -8023,6 +8818,18 @@ var WG_CONFIG = {
   var castP = null;
   function cast() {
     if (castP) return castP;
+    if (window.OLF_PG) {
+      castP = window.OLF_PG.all()
+        .then(function (l) {
+          return (l || []).filter(function (c) {
+            return c && c.nome;
+          });
+        })
+        .catch(function () {
+          return [];
+        });
+      return castP;
+    }
     var W = window.WG;
     if (!W || !W.sheetIndex || !W.getChar || !window.NR) return Promise.resolve([]);
     castP = W.sheetIndex()
