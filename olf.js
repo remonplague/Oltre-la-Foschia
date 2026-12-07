@@ -9542,7 +9542,11 @@ var WG_CONFIG = {
   }
   function oak(x, y, k) {
     k = k || 1;
-    return '<path class="ink-f" d="M' + n(x - 10 * k) + " " + n(y) + "a" + n(10 * k) + " " + n(9 * k) + " 0 1 1 " + n(20 * k) + ' 0z"/><path d="M' + n(x) + " " + n(y) + "v" + n(8 * k) + '"/>';
+    return (
+      '<path class="ink-f" d="M' + n(x - 11 * k) + " " + n(y - 2 * k) + "a" + n(6 * k) + " " + n(6 * k) + " 0 0 1 " + n(3 * k) + " " + n(-11 * k) +
+      "a" + n(8 * k) + " " + n(8 * k) + " 0 0 1 " + n(15 * k) + " " + n(-2 * k) + "a" + n(6 * k) + " " + n(6 * k) + " 0 0 1 " + n(4 * k) + " " + n(11 * k) +
+      "a" + n(5 * k) + " " + n(5 * k) + " 0 0 1 " + n(-6 * k) + " " + n(6 * k) + "h" + n(-10 * k) + "a" + n(5 * k) + " " + n(5 * k) + " 0 0 1 " + n(-6 * k) + " " + n(-4 * k) + 'z"/><path d="M' + n(x) + " " + n(y + 4 * k) + "v" + n(8 * k) + '"/>'
+    );
   }
   function cabin(x, y, k) {
     k = k || 1;

@@ -3893,14 +3893,14 @@ li.skin_tbl:not(.olf-map-on) .olf-map-stage{display:none}
 .olf-map-art .map-shore{stroke-width:2}
 .olf-map-art .map-sand{stroke-dasharray:2 5; opacity:.6}
 .olf-map-art .map-hill{fill:rgba(120,150,70,.14)}
-.olf-map-art .map-land{fill:rgba(92,69,40,.08)}
+.olf-map-art .map-land{fill:#eadab4}
 .olf-map-art .map-gold{fill:#c8913b; stroke:#8a5a1c; stroke-width:1}
 .olf-map-art .map-fire{fill:#e8732c; stroke:none; opacity:.5}
 .olf-map-art .map-route{stroke:#8a3b2a; stroke-width:2.4; stroke-dasharray:8 7}
-.olf-map-art .map-sky{fill:rgba(160,190,230,.18); stroke:none}
+.olf-map-art .map-sky{fill:rgba(150,185,235,.28); stroke:none}
 .olf-map-art .map-star{fill:#8a6a3a; stroke:none}
 .olf-map-art .map-ground{stroke-width:2.4}
-.olf-map-art .map-under{fill:rgba(40,20,40,.22); stroke:none}
+.olf-map-art .map-under{fill:rgba(38,18,42,.38); stroke:none}
 .olf-map-art .map-styx{stroke:#3c6d6a; stroke-width:5; opacity:.6}
 .olf-map-art .map-comp circle{fill:rgba(255,250,235,.4)}
 .olf-map-art .map-comp text{font:700 12px var(--f-cin); fill:#5c4528; stroke:none; text-anchor:middle}
