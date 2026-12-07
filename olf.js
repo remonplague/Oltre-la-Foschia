@@ -9329,3 +9329,173 @@ var WG_CONFIG = {
   setTimeout(all, 1200);
   setTimeout(all, 3500);
 })();
+
+/* =====================================================================
+   OLTRE LA FOSCHIA - il Messaggio Iride
+   Una finestra arcobaleno che si apre da ogni pagina (la moneta dell'Iride nella
+   barra, o Alt+I): "Messaggi privati" e' il vero Messenger di ForumFree, "Il Falo'"
+   e' la tagboard del Campo. Dentro la finestra le pagine si mostrano in versione
+   compatta (html.olf-framed).
+   ===================================================================== */
+(function () {
+  "use strict";
+  var d = document,
+    H = d.documentElement,
+    CID = "1089910",
+    HOME = "https://oltrelafoschia.forumfree.it",
+    MSG = "https://msg.forumfree.it/?act=Msg&CODE=01&c=" + CID,
+    NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=" + CID,
+    framed = false;
+  try {
+    framed = window.self !== window.top;
+  } catch (e) {
+    framed = true;
+  }
+  var onMsg = /(^|\.)msg\.forumfree\.it$/i.test(location.hostname);
+  if (onMsg) H.classList.add("olf-on-msg");
+
+  /* ---------- dentro la finestra ---------- */
+  if (framed) {
+    H.classList.add("olf-framed");
+    if (onMsg) H.classList.add("olf-fr-msg");
+    var falo = /[?&]olf=falo(&|$)/.test(location.search);
+    if (falo) H.classList.add("olf-fr-falo");
+    /* i collegamenti che escono dal Messenger o dal falo' si aprono nella pagina vera */
+    d.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        var raw = a.getAttribute("href") || "";
+        if (!raw || raw.charAt(0) === "#" || /^javascript:/i.test(raw) || a.target === "_blank") return;
+        var u = a.href;
+        if (onMsg && /msg\.forumfree\.it/i.test(u) && /act=Msg/i.test(u)) return;
+        a.target = "_top";
+      },
+      true,
+    );
+    if (falo) {
+      var tries = 0;
+      var lift = function () {
+        var hub = d.querySelector(".mx-iris") || d.querySelector(".wg-hub");
+        if (!hub || !d.body) {
+          if (tries++ < 40) setTimeout(lift, 150);
+          return;
+        }
+        if (d.querySelector(".olf-falo-root")) return;
+        var root = d.createElement("div");
+        root.className = "olf-falo-root";
+        d.body.insertBefore(root, d.body.firstChild);
+        root.appendChild(hub);
+      };
+      if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", lift);
+      else lift();
+    }
+    return;
+  }
+
+  /* ---------- la finestra, su ogni pagina del forum ---------- */
+  var box = null;
+  function store(k, v) {
+    try {
+      if (arguments.length < 2) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  function build() {
+    if (box) return box;
+    box = d.createElement("div");
+    box.id = "olf-iris";
+    box.className = "olf-iris";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Messaggio Iride");
+    box.hidden = true;
+    box.innerHTML =
+      '<div class="olf-iris-in">' +
+      '<div class="olf-iris-bar"><span class="olf-iris-dots"><button type="button" class="olf-iris-x" aria-label="Chiudi"></button><i></i><i></i></span>' +
+      '<span class="olf-iris-tt"><b>Messaggio Iride</b><em>getta una dracma per continuare</em></span>' +
+      '<a class="olf-iris-out" href="' + MSG + '" title="Apri il Messenger a tutta pagina" aria-label="Apri il Messenger a tutta pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>' +
+      '<div class="olf-iris-tabs" role="tablist"><button type="button" role="tab" data-p="msg">Messaggi privati</button><button type="button" role="tab" data-p="falo">Il Fal&ograve;</button></div>' +
+      '<div class="olf-iris-body"><div class="olf-iris-wait"><span class="olf-iris-rb"></span><p>L&rsquo;arcobaleno si sta formando&hellip;</p></div>' +
+      '<iframe data-p="msg" title="Messaggi privati" hidden></iframe><iframe data-p="falo" title="Il Fal&ograve;: la tagboard del Campo" hidden></iframe></div>' +
+      '<div class="olf-iris-foot" data-for="msg"><button type="button" class="olf-iris-new">+ Nuovo messaggio</button><button type="button" class="olf-iris-inbox">In arrivo</button></div>' +
+      '<div class="olf-iris-foot" data-for="falo" hidden><span>Tutto il Campo legge il fal&ograve;: per i segreti, usa i messaggi privati.</span></div>' +
+      "</div>";
+    d.body.appendChild(box);
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest(".olf-iris-x")) close();
+      var tab = t.closest(".olf-iris-tabs button");
+      if (tab) show(tab.getAttribute("data-p"));
+      if (t.closest(".olf-iris-new")) load("msg", NEW, true);
+      if (t.closest(".olf-iris-inbox")) load("msg", MSG, true);
+    });
+    box.querySelectorAll("iframe").forEach(function (f) {
+      f.addEventListener("load", function () {
+        if (!f.hidden) box.classList.add("is-ready");
+      });
+    });
+    return box;
+  }
+  function load(p, url, force) {
+    var f = box.querySelector('iframe[data-p="' + p + '"]');
+    if (!f.getAttribute("src") || force) {
+      box.classList.remove("is-ready");
+      f.setAttribute("src", url);
+    }
+  }
+  function show(p) {
+    build();
+    store("olf-iris-p", p);
+    box.querySelectorAll(".olf-iris-tabs button").forEach(function (b) {
+      var on = b.getAttribute("data-p") === p;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    box.querySelectorAll("iframe").forEach(function (f) {
+      f.hidden = f.getAttribute("data-p") !== p;
+    });
+    box.querySelectorAll(".olf-iris-foot").forEach(function (x) {
+      x.hidden = x.getAttribute("data-for") !== p;
+    });
+    var f = box.querySelector('iframe[data-p="' + p + '"]');
+    if (f.getAttribute("src")) box.classList.add("is-ready");
+    else load(p, p === "msg" ? MSG : HOME + "/?olf=falo");
+  }
+  function open(p) {
+    build();
+    box.hidden = false;
+    d.body.classList.add("olf-iris-open");
+    show(p || store("olf-iris-p") || "msg");
+  }
+  function close() {
+    if (!box) return;
+    box.hidden = true;
+    d.body.classList.remove("olf-iris-open");
+  }
+  function toggle(p) {
+    if (box && !box.hidden) close();
+    else open(p);
+  }
+  window.OLF_IRIS = { open: open, close: close, toggle: toggle };
+  if (onMsg) return;
+  /* la moneta dell'Iride nella barra apre la finestra invece del menu */
+  d.addEventListener(
+    "click",
+    function (e) {
+      var a = e.target.closest ? e.target.closest(".wg-topbar li.av-m-msg > a, [data-olf='iris']") : null;
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      toggle(a.getAttribute("data-iris") || "");
+    },
+    true,
+  );
+  d.addEventListener("keydown", function (e) {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "i" || e.key === "I" || e.code === "KeyI")) {
+      e.preventDefault();
+      toggle();
+    } else if (e.key === "Escape" && box && !box.hidden) close();
+  });
+})();
