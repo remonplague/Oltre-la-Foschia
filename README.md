@@ -23,11 +23,13 @@ non arrivano e nelle pagine di errore (il Labirinto), dove ForumFree non carica 
 
 - **La Foschia**: nebbia che scorre sullo sfondo; sulle foto delle sezioni la Foschia copre i
   colori e mostra come i mortali vedono il luogo, al passaggio si dirada e rivela la verita'.
-- **Homepage**: un tempio di notte nascosto dalla Foschia, che si dirada seguendo il cursore;
-  il nastro arancione delle notizie dal Campo; il cruscotto (il Campo, bacheca, ultime attivita'
-  con tagboard, staff, collegamenti); l'**Oracolo di Delfi**, che compone profezie a caso;
-  l'**Omega delle Case**, le venti Case attorno al focolare con il numero di semidei
-  riconosciuti per ognuna; il test **Chi e' il tuo genitore divino?**
+- **Homepage**: il benvenuto al tramonto tra i pini, il Campo in cifre su contatori LCD, gli
+  ultimi arrivi in polaroid, il Messaggio Iride (tagboard e ultime attivita'), le notizie
+  dalla Casa Grande; l'**Omega delle Case**, le venti Case attorno al focolare con il numero
+  di semidei riconosciuti per ognuna; il test **Chi e' il tuo genitore divino?**
+- **Le Doti**: Forza, Agilita', Ingegno, Fascino, Sangue divino e Foschia (da 1 a 5) piu' Eta',
+  Livello, Estati al Campo e Dracme, scritte nella scheda (`Forza: 4`) e sempre in vista sotto
+  il ritratto nei post di gioco.
 - **Il riconoscimento**: ogni personaggio ha il simbolo del genitore divino (fulmine, tridente,
   civetta...) sul ritratto; al passaggio il simbolo si accende sopra la testa.
 - **Barra in alto, pannello del personaggio, scorciatoie, ricerca (Ctrl K), Tocca a te,
@@ -77,5 +79,15 @@ scrive il codice del nuovo commit nel riquadro "in cima" di ForumFree (tre volte
   svela la scena vera sotto la Foschia, ribalta, avvisi dal palco, programma di sala a tre
   atti (ogni scena e' una sezione), Omega delle Case e biglietto del provino. Gruppi di
   sezioni come atti, insegne con le lampadine.
+- **v6, Mito e Y2K**: via il teatro. Percy Jackson come e' davvero: mito, urban fantasy, caldo
+  e divertente. Bronzo scuro, oro, terracotta e verde mare, pergamena per schede e post;
+  dettagli Y2K: olografico iridescente, bottoni a pillola lucida, contatori LCD, nastro washi,
+  polaroid, la finestra del Messaggio Iride. Caratteri Cinzel, Cinzel Decorative, Cormorant
+  Garamond, Inter, Caveat e VT323. Meandro greco ai bordi, allori, filigrane d'angolo, icone
+  incise a medaglione. Homepage: tramonto tra i pini con l'arco e la statua e l'adesivo del
+  Campo, collegamenti rapidi, barra delle sezioni, il Campo in cifre, attivita' al Campo,
+  Messaggio Iride (tagboard e ultime attivita'), ultimi arrivi in polaroid, notizie dalla Casa
+  Grande e staff, Omega delle Case con la carta rara del test. Gruppi di sezioni con allori,
+  schede delle sezioni in pergamena con medaglione e foto seppia.
 
 Codice di Skylark. Tutti i diritti riservati.
