@@ -10064,7 +10064,8 @@ var WG_CONFIG = {
 
   /* ---------- il conteggio dei caratteri diventa un'icona ---------- */
   function pcount() {
-    qa(".al3-pbar a.al3-pcount:not(.nx-pc)").forEach(function (a) {
+    qa(".al3-pbar a.al3-pcount").forEach(function (a) {
+      if (a.querySelector("svg")) return;
       var n = (a.textContent.match(/[\d.]+/) || [""])[0];
       a.classList.add("nx-pc");
       a.removeAttribute("title");
@@ -10163,9 +10164,12 @@ var WG_CONFIG = {
     try {
       pcount();
       godAcc();
-      setTimeout(godAcc, 700);
-      setTimeout(godAcc, 2000);
-      setTimeout(godAcc, 4500);
+      [700, 2000, 4500].forEach(function (t) {
+        setTimeout(function () {
+          godAcc();
+          pcount();
+        }, t);
+      });
     } catch (e) {}
     try {
       prestavolti();
