@@ -8230,12 +8230,14 @@ var WG_CONFIG = {
   /* ---------- "Gioca come" nella barra in alto ---------- */
   function who() {
     if (!me() || q(".olf-who")) return;
-    var acc = q(".wg-topbar li.av-m-account");
-    if (!acc) return;
-    var li = d.createElement("li");
-    li.className = "menu olf-who";
+    var rail = q("nav.wg-rail"),
+      acc = q(".wg-topbar li.av-m-account");
+    if (!rail && !acc) return;
+    var li = d.createElement(rail ? "div" : "li");
+    li.className = rail ? "olf-who" : "menu olf-who";
     li.innerHTML = '<button type="button" class="olf-who-btn" aria-haspopup="true" aria-expanded="false"><span class="olf-who-pic"><i>✦</i></span><span class="olf-who-t"><small>Gioca come</small><b>…</b></span><i class="olf-who-car" aria-hidden="true"></i></button>';
-    acc.parentNode.insertBefore(li, acc.nextSibling);
+    if (rail) rail.insertBefore(li, rail.firstChild);
+    else acc.parentNode.insertBefore(li, acc.nextSibling);
     var btn = q(".olf-who-btn", li),
       pop = null,
       LIST = [];
@@ -8630,20 +8632,17 @@ var WG_CONFIG = {
 })();
 
 /* =====================================================================
-   OLTRE LA FOSCHIA - il mito in movimento
-   Mito e Y2K: icone incise, medaglioni sulle sezioni, alloro sui gruppi, la Foschia
-   sulle foto, il simbolo del riconoscimento sopra i ritratti; in homepage il
-   contatore, le polaroid degli ultimi arrivi, l'Omega delle Case e la carta del
-   riconoscimento.
+   OLTRE LA FOSCHIA - NOTTE AL CAMPO (script della skin)
+   La barra laterale (ritratto del personaggio, menu), la striscia in alto
+   (percorso e frecce), le schede delle sezioni (conteggi, freccia), la
+   homepage (cruscotto, ultime giocate, il Campo stasera) e la galleria
+   automatica dei Prestavolti.
    ===================================================================== */
 (function () {
   "use strict";
   var d = document,
-    H = d.documentElement,
-    B = d.body;
-  if (!B || H.classList.contains("olf-on")) return;
-  H.classList.add("olf-on");
-  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    C = window.WG_CONFIG || {},
+    W = null;
   function q(s, r) {
     return (r || d).querySelector(s);
   }
@@ -8655,1144 +8654,350 @@ var WG_CONFIG = {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function gods() {
-    return window.OLF_GODS || [];
-  }
-  function glyph(v) {
-    return window.OLF_GLYPH ? window.OLF_GLYPH(v) : "";
-  }
-  function godByKey(k) {
-    var g = gods();
-    for (var i = 0; i < g.length; i++) if (g[i].k === k) return g[i];
-    return null;
-  }
-
-  /* ---------- la Foschia sullo sfondo ---------- */
-  function mist() {
-    if (q("#olf-mist")) return;
-    var m = d.createElement("div");
-    m.id = "olf-mist";
-    m.setAttribute("aria-hidden", "true");
-    m.innerHTML = "<i></i><i></i><i></i><i></i>";
-    B.insertBefore(m, B.firstChild);
-  }
-
-  /* ---------- tema: Apollo (giorno) e Artemide (notte) ---------- */
-  function themeNames() {
-    qa(".wg-theme-btn, .al-theme button, .al-theme a").forEach(function (b) {
-      if (b.getAttribute("data-olf")) return;
-      b.setAttribute("data-olf", "1");
-      b.setAttribute("title", "Apollo o Artemide: giorno o notte");
-    });
-  }
-
-  /* ---------- icone di linea (incise nel bronzo) ---------- */
-  var ICO = {
-    scroll: "M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2h4M11 9h5M11 13h5",
-    quill: "M20 3C13 4 8 9 6 16l-1 4 4-1c7-2 12-7 13-14zM5 20l9-9M9 15h4",
-    wave: "M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0",
-    pine: "M12 2 6.5 10h3L5 16h4.5L6 21h12l-3.5-5H19l-4.5-6h3zM12 21v2",
-    trees: "M8 3 4 10h2.5L3 16h4v4h2v-4h4L9.5 10H12zM16 6l-3 5h2l-3 5h3.5v4h1.5v-4H21l-3-5h2z",
-    cabin: "M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5M8 13h2M14 13h2",
-    columns: "M3 9 12 4l9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18M4 18h16",
-    swords: "M5 3l10 10M3 5l2-2M19 3 9 13M21 5l-2-2M7 17l-2 2 2 2 2-2M17 17l2 2-2 2-2-2M7 17l3-3M17 17l-3-3",
-    flame: "M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 1.6-5 3-6.2 0 2 1 3.4 2.4 3.4C11.4 8.4 11 6 12 3z",
-    skyline: "M3 21V11h4v10M7 21V5h5v16M12 21V9h4v12M16 21v-7h5v7M2 21h20M9 8h1M9 11h1M9 14h1",
-    compass: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM15.5 8.5 13.2 13.2 8.5 15.5l2.3-4.7z",
-    bolt: "M13 2 4 14h7l-1 8 9-12h-7z",
-    skull: "M12 3a7 7 0 0 0-7 7c0 2.8 1.6 4.6 3 5.6V19h8v-3.4c1.4-1 3-2.8 3-5.6a7 7 0 0 0-7-7zM9.5 11h.01M14.5 11h.01M10.5 19v-2M13.5 19v-2",
-    maze: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M12 3v4",
-    tentacle: "M4 20c4 0 5-3 5-7s2-8 6-8 5 3 5 6-2.5 4-4.5 3-1.5-3 0-3M9 13c0 3 2 5 6 5",
-    chat: "M4 5h16v11H10l-5 4v-4H4z",
-    trophy: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4",
-    book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7",
-    hand: "M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7c-2.7 0-4.4-1.6-5.6-3.6l-2-3.6a1.5 1.5 0 0 1 2.6-1.5L8 13",
-    shield: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4",
-    hourglass: "M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9",
-    mask: "M5 4c5 2 9 2 14 0 1 9-1 15-7 17C6 19 4 13 5 4zM8.5 10h2M13.5 10h2M9 15c2 1.5 4 1.5 6 0",
-    link: "M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1",
-    users: "M9 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 3.5a4 4 0 0 1 0 7.5M18 14c2.5.8 4 3.4 4 7",
-    calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h2M14 14h2M8 17h2",
-    helmet: "M5 14a7 7 0 0 1 14 0v3h-5v-4h-4v4H5zM12 7V3M9 3h6M5 17v3h4M19 17v3h-4",
-    flag: "M5 21V4M5 4h12l-2.5 4L17 12H5",
-    laurel: "M12 21c-4-2-7-6-7-11M12 21c4-2 7-6 7-11M5 10c-1.5-1-2-3-1.5-4.5C5 6 6 7.5 5 10zM6.5 14c-2-.5-3-2-3-3.5 1.5.3 3 1.5 3 3.5zM19 10c1.5-1 2-3 1.5-4.5C19 6 18 7.5 19 10zM17.5 14c2-.5 3-2 3-3.5-1.5.3-3 1.5-3 3.5zM9 18c-2 0-3.5-1-4-2.5 1.5-.2 3.3.5 4 2.5zM15 18c2 0 3.5-1 4-2.5-1.5-.2-3.3.5-4 2.5z",
-    sparkle: "M12 1c.9 6 5 10.1 11 11-6 .9-10.1 5-11 11-.9-6-5-10.1-11-11 6-.9 10.1-5 11-11z",
-    house: "M4 10 12 4l8 6v10H4zM9 20v-6h6v6M2 11l10-8 10 8",
-  };
-  function ico(n) {
-    var p = ICO[n] || ICO.sparkle;
+  function svg(p) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>';
   }
-  function icons(root) {
-    qa(".mx-i[data-ico]", root).forEach(function (s) {
-      if (s.firstChild) return;
-      s.innerHTML = ico(s.getAttribute("data-ico"));
+  function api(u) {
+    return fetch(u + (u.indexOf("?") > -1 ? "&" : "?") + "cookie=1", { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error("api");
+      return r.json();
     });
   }
-  var SICO = {
-    "65116536": "scroll", "65116537": "hand", "65116538": "shield",
-    "65123283": "scroll", "65123249": "quill", "65123250": "hourglass", "65123251": "mask", "65123252": "link",
-    "65123253": "pine", "65123254": "house", "65123255": "cabin", "65123256": "swords", "65123257": "trees", "65123258": "wave", "65123259": "flame",
-    "65123260": "skyline", "65123261": "compass", "65123262": "bolt",
-    "65123263": "columns", "65123264": "skull", "65123265": "maze", "65123266": "tentacle",
-    "65123267": "chat", "65123268": "trophy", "65123269": "book",
-  };
-
-  /* ---------- gruppi di sezioni: un ramo d'alloro per lato ---------- */
-  function pediments() {
-    qa(".board .mtitle").forEach(function (t) {
-      if (q(".mx-lau-r", t)) return;
-      var r = d.createElement("span");
-      r.className = "mx-lau-r";
-      r.setAttribute("aria-hidden", "true");
-      t.appendChild(r);
-    });
+  function unHtml(h) {
+    var e = d.createElement("textarea");
+    e.innerHTML = String(h || "");
+    return e.value;
   }
-
-  /* ---------- schede delle sezioni: Foschia e "come la vedono i mortali" ---------- */
-  function cards() {
-    var S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {};
-    qa("li.wg-card").forEach(function (li) {
-      if (li.getAttribute("data-olf")) return;
-      li.setAttribute("data-olf", "1");
-      var id = li.id || "",
-        cfg = S[id] || S["f" + id.replace(/\D/g, "")] || {};
-      var sid = id.replace(/\D/g, "");
-      if (SICO[sid]) {
-        var mi = d.createElement("span");
-        mi.className = "mx-cico";
-        mi.setAttribute("aria-hidden", "true");
-        mi.innerHTML = '<span class="mx-i">' + ico(SICO[sid]) + "</span>";
-        li.insertBefore(mi, li.firstChild);
-      }
-      if (li.classList.contains("has-img")) {
-        var fog = d.createElement("span");
-        fog.className = "olf-fog";
-        fog.setAttribute("aria-hidden", "true");
-        li.insertBefore(fog, li.firstChild);
-      }
-      if (cfg.mortal) {
-        var m = d.createElement("span");
-        m.className = "olf-mortal";
-        m.innerHTML = "<b>Per i mortali</b><span>" + esc(cfg.mortal) + "</span>";
-        li.insertBefore(m, li.firstChild);
-        var t = d.createElement("span");
-        t.className = "olf-truth";
-        t.textContent = "oltre la Foschia";
-        li.insertBefore(t, li.firstChild);
-      }
-    });
+  function vOf(c) {
+    var n = window.NR || {};
+    return (n.villageOf && n.villageOf(c)) || {};
   }
-  function sectionHead() {
-    var head = q(".wg-sec-head .wg-sec-text");
-    if (!head || q(".olf-sec-mortal", head)) return;
-    var m = location.search.match(/[?&]f=(\d+)/);
-    var cfg = m && window.WG_CONFIG && window.WG_CONFIG.sections ? window.WG_CONFIG.sections["f" + m[1]] : null;
-    if (!cfg || !cfg.mortal) return;
-    var p = d.createElement("p");
-    p.className = "olf-sec-mortal";
-    p.innerHTML = "<b>Per i mortali</b>" + esc(cfg.mortal);
-    head.appendChild(p);
-  }
-
-  /* ---------- il riconoscimento: il simbolo si accende sopra il ritratto ---------- */
-  function claims() {
-    qa(".al-me-pic .al-crest, .al-pc-pic .al-crest, .av-pic .al-crest, .al3-ac-pic .al-crest").forEach(function (cr) {
-      var pic = cr.parentNode;
-      if (!pic || q(":scope > .olf-claim", pic)) return;
-      var sym = q(".olf-sym", cr);
-      if (!sym) return;
-      var c = d.createElement("span");
-      c.className = "olf-claim";
-      c.setAttribute("aria-hidden", "true");
-      var vc = cr.style.getPropertyValue("--vc");
-      if (vc) c.style.setProperty("--vc", vc);
-      c.appendChild(sym.cloneNode(true));
-      pic.appendChild(c);
-    });
-  }
-
-  function decorate() {
-    mist();
-    themeNames();
-    pediments();
-    cards();
-    sectionHead();
-    claims();
-  }
-
-  /* =====================================================================
-     HOMEPAGE
-     ===================================================================== */
-
-  /* ---------- i personaggi riconosciuti (una volta sola per pagina) ---------- */
-  var castP = null;
-  function cast() {
-    if (castP) return castP;
-    if (window.OLF_PG) {
-      castP = window.OLF_PG.all()
-        .then(function (l) {
-          return (l || []).filter(function (c) {
-            return c && c.nome;
-          });
-        })
-        .catch(function () {
-          return [];
-        });
-      return castP;
-    }
-    var W = window.WG;
-    if (!W || !W.sheetIndex || !W.getChar || !window.NR) return Promise.resolve([]);
-    castP = W.sheetIndex()
-      .then(function (m) {
-        var mids = Object.keys(m || {})
-          .filter(function (k) {
-            return m[k] && m[k].ok;
-          })
-          .slice(0, 120);
-        return Promise.all(
-          mids.map(function (mid) {
-            return W.getChar(mid).catch(function () {
-              return null;
-            });
-          }),
-        );
-      })
-      .then(function (list) {
-        return (list || []).filter(function (c) {
-          return c && c.nome;
-        });
-      })
-      .catch(function () {
-        return [];
+  var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  function ny() {
+    try {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date()),
+        o = {};
+      p.forEach(function (x) {
+        o[x.type] = +x.value;
       });
-    return castP;
-  }
-  function shuffle(a) {
-    a = a.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1)),
-        t = a[i];
-      a[i] = a[j];
-      a[j] = t;
+      return { y: o.year, m: o.month, d: o.day };
+    } catch (e) {
+      var n = new Date();
+      return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() };
     }
-    return a;
+  }
+  function ago(iso) {
+    var t = Date.parse(iso || "");
+    if (!t) return "";
+    var dd = new Date(t);
+    return ("0" + dd.getDate()).slice(-2) + "/" + ("0" + (dd.getMonth() + 1)).slice(-2) + "/" + dd.getFullYear() + ", " + ("0" + dd.getHours()).slice(-2) + ":" + ("0" + dd.getMinutes()).slice(-2);
   }
 
-  /* ---------- il contatore anni 2000: semidei, Case abitate, imprese aperte ---------- */
-  function pad(n, w) {
-    n = String(Math.max(0, n | 0));
-    while (n.length < w) n = "0" + n;
-    return n;
+  /* ---------- la barra laterale ---------- */
+  function rail() {
+    var r = q("nav.wg-rail");
+    if (!r || q(".nx-burger", r)) return;
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "nx-burger";
+    b.setAttribute("aria-label", "Apri il menu");
+    b.setAttribute("aria-expanded", "false");
+    b.innerHTML = svg("M4 7h16M4 12h16M4 17h16");
+    var list = q(".wg-rail-list", r);
+    r.insertBefore(b, list);
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var on = !d.body.classList.contains("olf-nav-open");
+      d.body.classList.toggle("olf-nav-open", on);
+      b.setAttribute("aria-expanded", String(on));
+    });
+    d.addEventListener("click", function (e) {
+      if (d.body.classList.contains("olf-nav-open") && !r.contains(e.target)) {
+        d.body.classList.remove("olf-nav-open");
+        b.setAttribute("aria-expanded", "false");
+      }
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") d.body.classList.remove("olf-nav-open");
+    });
+    /* le etichette al passaggio, quando la barra e' chiusa */
+    var tip = null;
+    r.addEventListener("mouseover", function (e) {
+      if (d.body.classList.contains("olf-nav-open")) return;
+      var a = e.target.closest ? e.target.closest(".wg-rail-item, .nx-burger, .olf-who-btn") : null;
+      if (!a) return;
+      var t = a.getAttribute("title") || a.getAttribute("aria-label") || ((q(".wg-rail-label", a) || {}).textContent || "");
+      if (a.classList.contains("olf-who-btn")) t = "Gioca come";
+      if (!t) return;
+      if (a.getAttribute("title")) {
+        a.setAttribute("data-t", a.getAttribute("title"));
+        a.removeAttribute("title");
+      }
+      tip = tip || d.body.appendChild(d.createElement("span"));
+      tip.className = "nx-tip";
+      tip.textContent = t;
+      var rc = a.getBoundingClientRect();
+      tip.style.left = rc.right + 10 + "px";
+      tip.style.top = rc.top + rc.height / 2 - 12 + "px";
+      tip.hidden = false;
+    });
+    r.addEventListener("mouseout", function () {
+      if (tip) tip.hidden = true;
+    });
   }
-  function lcd() {
-    var box = q(".mx-census");
+
+  /* ---------- la striscia in alto: percorso e frecce ---------- */
+  function strip() {
+    var bar = q(".wg-topbar");
+    if (!bar || q(".nx-path", bar)) return;
+    var brand = q(".al-brand", bar),
+      nav = q(".container > .nav") || q(".nav"),
+      links = nav ? qa("a", nav) : [];
+    var p = d.createElement("span");
+    p.className = "nx-path";
+    p.innerHTML = links
+      .slice(1)
+      .map(function (a) {
+        return '<i>/</i><a href="' + esc(a.getAttribute("href") || "#") + '">' + esc(a.textContent.trim()) + "</a>";
+      })
+      .join("");
+    if (brand) brand.parentNode.insertBefore(p, brand.nextSibling);
+    var ar = d.createElement("span");
+    ar.className = "nx-arrows";
+    ar.innerHTML = '<button type="button" data-go="up" aria-label="Torna su">' + svg("M12 20V4M5 11l7-7 7 7") + '</button>/<button type="button" data-go="down" aria-label="Vai in fondo">' + svg("M12 4v16M5 13l7 7 7-7") + "</button>";
+    bar.appendChild(ar);
+    ar.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-go]") : null;
+      if (!b) return;
+      window.scrollTo({ top: b.getAttribute("data-go") === "up" ? 0 : d.documentElement.scrollHeight, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- schede delle sezioni ---------- */
+  function cards() {
+    qa("li.wg-card").forEach(function (li) {
+      if (li.getAttribute("data-nx")) return;
+      li.setAttribute("data-nx", "1");
+      var cnt = q(".wg-count", li);
+      if (cnt) {
+        var m = cnt.textContent.match(/(\d+)\D+(\d+)/);
+        if (m) cnt.innerHTML = "<b>" + m[1] + "</b> " + (+m[1] === 1 ? "discussione" : "discussioni") + " / <b>" + m[2] + "</b> " + (+m[2] === 1 ? "risposta" : "risposte");
+      }
+      var a = q(".wg-card-title a", li);
+      if (a) {
+        var go = d.createElement("a");
+        go.className = "nx-go";
+        go.href = a.getAttribute("href");
+        go.setAttribute("aria-label", "Entra in " + a.textContent.trim());
+        go.innerHTML = svg("M5 12h14M13 6l6 6-6 6");
+        li.appendChild(go);
+      }
+    });
+  }
+
+  /* ---------- homepage ---------- */
+  function home() {
+    var box = d.getElementById("nx-home");
     if (!box || box.getAttribute("data-on")) return;
     box.setAttribute("data-on", "1");
-    function put(k, n, w) {
-      var b = q('.mx-lcd-n[data-k="' + k + '"]', box);
-      if (!b) return;
-      b.setAttribute("data-ghost", new Array(w + 1).join("8"));
-      var cur = 0,
-        to = n | 0;
-      if (RM || !to) {
-        b.textContent = pad(to, w);
+    var t = ny();
+    function set(k, h) {
+      qa('[data-nx="' + k + '"]', box).forEach(function (e) {
+        e.innerHTML = h;
+      });
+    }
+    var open = Date.UTC(2026, 11, 6),
+      now = Date.UTC(t.y, t.m - 1, t.d);
+    set("days", String(Math.max(0, Math.round((now - open) / 864e5))));
+    set("year", String(t.y));
+    var stag = t.m === 12 || t.m <= 2 ? "inverno" : t.m <= 5 ? "primavera" : t.m <= 8 ? "estate" : "autunno";
+    set("season", stag + " / " + MESI[t.m - 1]);
+    var last = new Date(t.y, t.m, 0).getDate();
+    set("onrol", "<b>On-rol:</b> dal 01." + ("0" + t.m).slice(-2) + " al " + last + "." + ("0" + t.m).slice(-2));
+    /* il Campo stasera va in fondo, dopo le sezioni */
+    var camp = d.getElementById("nx-camp"),
+      board = q(".board");
+    if (camp && board && board.parentNode) board.parentNode.insertBefore(camp, board.nextSibling);
+    latest();
+    gods();
+    me();
+    census();
+  }
+  /* le ultime giocate: le discussioni delle sezioni di gioco, dalla piu' recente */
+  function latest() {
+    var el = q('[data-nx="latest"]');
+    if (!el) return;
+    var hit = null;
+    try {
+      hit = JSON.parse(sessionStorage.getItem("nx-latest1") || "null");
+    } catch (e) {}
+    if (hit && hit.t > Date.now() - 18e4) return paint(hit.l);
+    var secs = (C.turnSections || []).slice(0, 16);
+    Promise.all(
+      secs.map(function (f) {
+        return api("/api.php?f=" + f)
+          .then(function (j) {
+            return (j.threads || []).map(function (x) {
+              var inf = x.info || {},
+                l = inf.last || inf.start || {};
+              return { id: x.id, t: unHtml(x.title), who: l.name || "", when: l.date || "", f: f };
+            });
+          })
+          .catch(function () {
+            return [];
+          });
+      }),
+    ).then(function (ls) {
+      var all = [].concat.apply([], ls);
+      all.sort(function (a, b) {
+        return Date.parse(b.when || 0) - Date.parse(a.when || 0);
+      });
+      all = all.slice(0, 8);
+      try {
+        sessionStorage.setItem("nx-latest1", JSON.stringify({ t: Date.now(), l: all }));
+      } catch (e) {}
+      paint(all);
+    });
+    function paint(l) {
+      if (!l || !l.length) {
+        el.innerHTML = '<p class="nx-empty">Il Campo &egrave; ancora silenzioso: apri tu la prima giocata.</p>';
+        set2("lastwho", "&mdash;");
         return;
       }
-      var t = setInterval(function () {
-        cur++;
-        b.textContent = pad(cur, w);
-        if (cur >= to) clearInterval(t);
-      }, Math.max(30, 600 / to));
-    }
-    var imp = q("#f65123261 .wg-count"),
-      m = imp && (imp.textContent || "").match(/(\d+)\s*discuss/i);
-    put("imprese", m ? +m[1] : 0, 2);
-    cast().then(function (list) {
-      var houses = {};
-      list.forEach(function (c) {
-        var v = window.NR.villageOf(c);
-        if (v && v.n) houses[v.k] = 1;
-      });
-      put("semidei", list.length, 3);
-      put("case", Object.keys(houses).length, 2);
-    });
-  }
-
-  /* ---------- ultimi arrivi: polaroid col nastro ---------- */
-  function arrivals() {
-    var box = q(".mx-polas");
-    if (!box || box.getAttribute("data-on")) return;
-    box.setAttribute("data-on", "1");
-    cast().then(function (list) {
-      var last = list
-        .filter(function (c) {
-          return c.ritratto;
-        })
-        .sort(function (a, b) {
-          return (+((b.sheet && b.sheet.t) || 0)) - (+((a.sheet && a.sheet.t) || 0));
-        })
-        .slice(0, 3);
-      if (!last.length) return;
-      box.innerHTML = last
-        .map(function (c) {
-          var v = window.NR.villageOf(c) || window.NR.NONE;
-          return (
-            '<a class="mx-pola" href="' + esc((c.sheet && c.sheet.href) || "/?act=Profile&MID=" + c.mid) + '" style="--vc:' + v.c + '" title="' + esc(c.nome) + '">' +
-            '<img src="' + esc(c.ritratto) + '" alt="Ritratto di ' + esc(c.nome) + '" loading="lazy"><b>' + esc(String(c.nome).split(" ")[0]) + "</b>" +
-            (v.n ? "<small>" + esc(v.kanji) + "</small>" : "") + "</a>"
-          );
+      el.innerHTML = l
+        .map(function (x) {
+          return '<a class="nx-lt" href="/?t=' + esc(x.id) + '"><b>' + esc(x.t) + "</b><small><i>" + esc(x.who) + "</i> / " + esc(ago(x.when)) + "</small></a>";
         })
         .join("");
+      set2("lastwho", esc(l[0].who));
+    }
+  }
+  function set2(k, h) {
+    qa('[data-nx="' + k + '"]').forEach(function (e) {
+      e.innerHTML = h;
     });
   }
-
-  /* ---------- notizie dal Campo: il nastro scorre senza fine ---------- */
-  function ticker() {
-    var t = q(".olf-ticker-in");
-    if (!t || t.getAttribute("data-on")) return;
-    t.setAttribute("data-on", "1");
-    t.innerHTML += t.innerHTML;
-  }
-
-  function pick(a) {
-    return a[Math.floor(Math.random() * a.length)];
-  }
-  /* ---------- l'Omega delle Case ---------- */
-  var counts = null;
-  function census() {
-    if (counts) return Promise.resolve(counts);
-    return cast().then(function (list) {
-      var c = {};
-      list.forEach(function (x) {
-        var v = window.NR.villageOf(x);
-        if (v) c[v.k] = (c[v.k] || 0) + 1;
-      });
-      counts = c;
-      return c;
-    });
-  }
-  function omega() {
-    var box = q(".olf-omega-map");
-    if (!box || box.getAttribute("data-on")) return;
-    box.setAttribute("data-on", "1");
-    var list = gods().filter(function (g) {
+  /* le venti Case, una fila di simboli */
+  function gods() {
+    var el = q('[data-nx="gods"]');
+    if (!el || el.children.length) return;
+    var list = (window.OLF_GODS || []).filter(function (g) {
       return g.n > 0;
     });
-    if (!list.length) return;
-    /* venti Case su un Omega: dispari a sinistra, pari a destra, la I e la II in cima */
-    var VW = 1000,
-      VH = 540,
-      cx = 500,
-      cy = 262,
-      R = 228,
-      AMAX = (145 * Math.PI) / 180;
-    function along(side, k) {
-      if (k <= 5) {
-        var f = ((11 + k * 20.8) * Math.PI) / 180;
-        return { x: cx + side * R * Math.sin(f), y: cy - R * Math.cos(f) };
-      }
-      return { x: cx + side * (R * Math.sin(AMAX) + 80 + (k - 6) * 75), y: cy - R * Math.cos(AMAX) };
-    }
-    var pos = {};
-    list.forEach(function (g) {
-      pos[g.k] = along(g.n % 2 ? -1 : 1, Math.floor((g.n - 1) / 2));
+    list.sort(function (a, b) {
+      return a.n - b.n;
     });
-    var ex = R * Math.sin(AMAX),
-      ey = cy - R * Math.cos(AMAX);
-    var h =
-      '<svg class="olf-om-svg" viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="L\u2019Omega delle Case">' +
-      '<defs><radialGradient id="olf-hearth" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="rgba(255,170,80,.5)"/><stop offset="1" stop-color="rgba(255,170,80,0)"/></radialGradient></defs>' +
-      '<path class="olf-om-path" d="M' + (cx - 470) + " " + ey + "H" + (cx - ex) + "A" + R + " " + R + " 0 1 1 " + (cx + ex) + " " + ey + "H" + (cx + 470) + '"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="130" fill="url(#olf-hearth)" class="olf-om-glow"/>' +
-      '<g class="olf-om-hearth" transform="translate(' + cx + " " + (cy + 4) + ')"><path class="olf-om-stone" d="M-40 36h80l-9 12h-62z"/><path class="olf-om-fl f1" d="M0-48c15 17 25 28 25 45a25 25 0 0 1-50 0c0-9.5 4.7-17 12-22 0 9 4.2 14 11.5 14 0-13-4.2-22.5 1.5-37z"/><path class="olf-om-fl f2" d="M0-22c8 9 13 15 13 24a13 13 0 0 1-26 0c0-5 2.4-9 6.3-11.5 0 4.6 2.2 7.3 6 7.3 0-6.8-2.2-11.6.7-19.8z"/></g>' +
-      '<text class="olf-om-hl" x="' + cx + '" y="' + (cy + 82) + '">il focolare</text>';
-    list.forEach(function (g) {
-      var p = pos[g.k];
-      h +=
-        '<a class="olf-cab" href="/?f=' + g.f + '" data-k="' + g.k + '" style="--vc:' + g.c + '" transform="translate(' + p.x.toFixed(1) + " " + p.y.toFixed(1) + ')">' +
-        '<g class="olf-cab-in"><path class="olf-cab-house" d="M-27 -10 0 -36 27 -10V30h-54z"/><path class="olf-cab-door" d="M-27 16h54"/>' +
-        '<g class="olf-cab-sym" transform="translate(-12 -15)">' + g.svg + "</g>" +
-        '<text class="olf-cab-n" y="27">' + g.kanji + "</text>" +
-        '<g class="olf-cab-c" transform="translate(24 -26)"><circle r="10"/><text y="4">0</text></g></g></a>';
-    });
-    h += "</svg>";
-    box.innerHTML = h;
-    /* suggerimento al passaggio */
-    var tip = q(".olf-tip") || d.body.appendChild(Object.assign(d.createElement("div"), { className: "olf-tip" }));
-    qa(".olf-cab", box).forEach(function (a) {
-      var g = godByKey(a.getAttribute("data-k"));
-      function show(e) {
-        var n = counts && counts[g.k] ? counts[g.k] : 0;
-        tip.style.setProperty("--vc", g.c);
-        tip.innerHTML =
-          "<b>" + esc(g.name) + "</b><small>" + esc(g.land.split("·")[0]) + "</small>" + esc((g.land.split("·")[1] || "").trim()) +
-          "<br><span class=\"olf-q\">" + (n ? n + (n === 1 ? " semidio riconosciuto" : " semidei riconosciuti") : "Ancora nessun semidio riconosciuto") + "</span>";
-        tip.classList.add("on");
-        place(e);
-      }
-      function place(e) {
-        var x = e.clientX + 16,
-          y = e.clientY + 16;
-        if (x + 290 > innerWidth) x = e.clientX - 296;
-        tip.style.left = x + "px";
-        tip.style.top = y + "px";
-      }
-      a.addEventListener("mouseenter", show);
-      a.addEventListener("mousemove", place);
-      a.addEventListener("mouseleave", function () {
-        tip.classList.remove("on");
-      });
-    });
-    census().then(function (c) {
-      var tot = 0;
-      qa(".olf-cab", box).forEach(function (a) {
-        var n = c[a.getAttribute("data-k")] || 0;
-        tot += n;
-        var t = q(".olf-cab-c text", a);
-        if (t) t.textContent = n;
-        a.classList.toggle("has-n", n > 0);
-      });
-      var s = q(".olf-omega-stat");
-      if (s) s.innerHTML = tot ? "<b>" + tot + "</b> " + (tot === 1 ? "semidio riconosciuto" : "semidei riconosciuti") + " in tutto il Campo" : "Nessun semidio riconosciuto, per ora: il primo simbolo potrebbe essere il tuo.";
-    });
+    el.innerHTML = list
+      .map(function (g) {
+        return '<a class="nx-god" href="/?f=' + esc(g.f || "65123255") + '" title="Casa ' + esc(g.kanji || g.n) + " · " + esc(g.name) + '" style="--vc:' + esc(g.c) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + g.svg + "</svg></a>";
+      })
+      .join("");
   }
-
-  /* ---------- il test: chi e' il tuo genitore divino? ---------- */
-  var QUIZ = [
-    ["Venerdì sera, Caccia alla bandiera. Tu…", [
-      ["…guidi l’attacco, ovviamente.", { zeus: 2, ares: 2, nike: 1 }],
-      ["…hai già un piano. E un piano B.", { atena: 3, ecate: 1 }],
-      ["…sei sull’albero, con l’arco teso.", { artemide: 2, apollo: 2 }],
-      ["…hai scommesso su chi vince.", { ermes: 2, tiche: 2 }],
-    ]],
-    ["Il tuo posto preferito del Campo?", [
-      ["Il lago: l’acqua mi capisce.", { poseidone: 3, iride: 1 }],
-      ["La fucina, tra scintille e bulloni.", { efesto: 3 }],
-      ["I campi di fragole.", { demetra: 3, dioniso: 1 }],
-      ["Il falò, con una chitarra.", { apollo: 2, afrodite: 1, ebe: 1 }],
-    ]],
-    ["Un mostro ti blocca la strada. Che fai?", [
-      ["Lo affronto. Subito.", { ares: 3, nike: 1 }],
-      ["Lo convinco a lasciarmi passare.", { afrodite: 2, ermes: 2 }],
-      ["Sparisco nell’ombra.", { ade: 3, ipno: 1 }],
-      ["Lo confondo con un trucco.", { ecate: 3, iride: 1 }],
-    ]],
-    ["Il tuo difetto fatale?", [
-      ["L’orgoglio.", { zeus: 2, era: 1, atena: 1 }],
-      ["La lealtà, fino all’eccesso.", { poseidone: 2, era: 2 }],
-      ["Il rancore.", { nemesi: 3, ade: 1 }],
-      ["La pigrizia (ma con stile).", { ipno: 3, dioniso: 2 }],
-    ]],
-    ["Cosa metti nello zaino per un’impresa?", [
-      ["Una spada. Basta.", { ares: 2, nike: 2 }],
-      ["Snack, mappe e calzini di ricambio.", { ermes: 2, demetra: 1, ebe: 2 }],
-      ["Un libro e tre piani di riserva.", { atena: 3 }],
-      ["Un portafortuna.", { tiche: 3, iride: 1 }],
-    ]],
-    ["Gli altri ti descrivono come…", [
-      ["Carismatico.", { zeus: 2, afrodite: 2, apollo: 1 }],
-      ["Misterioso.", { ade: 2, ecate: 2, artemide: 1 }],
-      ["Inarrestabile.", { nike: 2, ares: 1, poseidone: 1 }],
-      ["Allegro e giovane dentro.", { ebe: 3, dioniso: 1, iride: 1 }],
-    ]],
-  ];
-  var VERDICT = {
-    zeus: "Fulmini, carisma e una certa tendenza a dare ordini. La Casa I è spaziosa, solenne e un filo minacciosa.",
-    era: "Era non ha figli semidei: la Casa II è un santuario d’onore. Diciamo che la regina degli dei ti tiene d’occhio. Brr.",
-    poseidone: "Sai di salsedine, parli con i cavalli e i bagni non ti bastano mai.",
-    demetra: "Le piante crescono quando sei nervoso. E sei spesso nervoso.",
-    ares: "Prima colpisci, poi fai domande. A volte nemmeno quelle.",
-    atena: "Hai un piano per tutto, e un piano per quando il piano fallisce.",
-    apollo: "Musica, guarigione, poesie discutibili e un’abbronzatura perfetta.",
-    artemide: "Artemide non ha figli, ma le sue Cacciatrici cercano reclute. Il bosco ti chiama.",
-    efesto: "Aggiusti tutto quello che tocchi. Tranne, forse, le relazioni.",
-    afrodite: "Lo sguardo giusto vale più di una spada. E tu lo sai benissimo.",
-    ermes: "Veloce, furbo e con le mani nelle tasche altrui. Casa sempre affollata.",
-    dioniso: "Feste, viti che crescono a vista d’occhio e un debole per il caos.",
-    ade: "L’ombra ti obbedisce e i fantasmi ti salutano per strada.",
-    iride: "Colori, messaggi e una calma che fa invidia a tutto il Campo.",
-    ipno: "Potresti addormentarti a metà di questa fra…",
-    nemesi: "Ogni torto avrà il suo prezzo. E tu tieni il conto.",
-    nike: "Non giochi per partecipare. Giochi per vincere.",
-    ebe: "Energia infinita e una pazienza d’oro con i più piccoli.",
-    tiche: "La fortuna ti sorride. Quasi sempre. Non sfidarla.",
-    ecate: "La Foschia ti obbedisce come un cane ben addestrato.",
-  };
-  function quiz() {
-    var pop = q("#olf-quiz");
-    if (!pop) {
-      pop = d.createElement("div");
-      pop.id = "olf-quiz";
-      pop.className = "olf-pop";
-      pop.setAttribute("role", "dialog");
-      pop.setAttribute("aria-modal", "true");
-      pop.setAttribute("aria-label", "Chi è il tuo genitore divino?");
-      pop.innerHTML = '<div class="olf-pop-bg" data-x="1"></div><div class="olf-pop-card"><button type="button" class="olf-pop-x" data-x="1" aria-label="Chiudi">×</button><div class="olf-pop-body"></div></div>';
-      d.body.appendChild(pop);
-      pop.addEventListener("click", function (e) {
-        if (e.target.closest("[data-x]")) close();
-      });
-      d.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && pop.classList.contains("on")) close();
-      });
+  /* chi sei: il personaggio con cui giochi */
+  function me() {
+    var pic = q('[data-nx="mepic"]');
+    if (!pic) return;
+    var nick = ((q(".menuwrap .left>li.av-m-account .nick") || {}).textContent || "").trim();
+    if (nick) set2("mename", esc(nick));
+    if (!window.OLF_PG || !W || !W.myId || !W.myId()) {
+      set2("mesub", "entra o registrati per varcare il confine");
+      return;
     }
-    var body = q(".olf-pop-body", pop),
-      score = {},
-      step = 0;
-    function close() {
-      pop.classList.remove("on");
-      H.classList.remove("olf-lock");
-    }
-    function render() {
-      if (step >= QUIZ.length) return result();
-      var Qn = QUIZ[step];
-      body.innerHTML =
-        '<span class="olf-pop-kick">Il riconoscimento · ' + (step + 1) + " di " + QUIZ.length + "</span>" +
-        '<div class="olf-qbar"><i style="width:' + ((step / QUIZ.length) * 100).toFixed(0) + '%"></i></div>' +
-        "<h3>" + esc(Qn[0]) + '</h3><div class="olf-qopts">' +
-        Qn[1]
-          .map(function (o, i) {
-            return '<button type="button" class="olf-qopt" data-i="' + i + '"><span>' + "ABCD".charAt(i) + "</span>" + esc(o[0]) + "</button>";
-          })
-          .join("") +
-        "</div>";
-      qa(".olf-qopt", body).forEach(function (b) {
-        b.addEventListener("click", function () {
-          var pts = Qn[1][+b.getAttribute("data-i")][1];
-          Object.keys(pts).forEach(function (k) {
-            score[k] = (score[k] || 0) + pts[k];
-          });
-          step++;
-          body.classList.add("is-out");
-          setTimeout(function () {
-            body.classList.remove("is-out");
-            render();
-          }, RM ? 0 : 220);
-        });
-      });
-    }
-    function result() {
-      var best = [],
-        max = -1;
-      Object.keys(score).forEach(function (k) {
-        if (score[k] > max) {
-          max = score[k];
-          best = [k];
-        } else if (score[k] === max) best.push(k);
-      });
-      var g = godByKey(pick(best)) || gods()[0];
-      body.innerHTML =
-        '<div class="olf-claimed" style="--vc:' + g.c + '"><div class="olf-claimed-sym">' + glyph(g) + "</div>" +
-        '<span class="olf-pop-kick">Il simbolo che si accende sopra di te</span>' +
-        "<h3>" + esc(g.name) + "</h3><small>" + esc(g.land) + "</small><p>" + esc(VERDICT[g.k] || "") + "</p>" +
-        '<div class="olf-pop-act"><a class="olf-btn is-main" href="/?f=65123250">Scrivi la scheda</a><button type="button" class="olf-btn" data-again="1">Rifai il test</button></div></div>';
-      var again = q("[data-again]", body);
-      if (again)
-        again.addEventListener("click", function () {
-          score = {};
-          step = 0;
-          render();
-        });
-    }
-    render();
-    pop.classList.add("on");
-    H.classList.add("olf-lock");
-  }
-
-  /* ---------- pulsanti della homepage ---------- */
-  d.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-olf]") : null;
-    if (!b) return;
-    var a = b.getAttribute("data-olf");
-    if (a === "quiz") {
-      e.preventDefault();
-      quiz();
-    }
-  });
-
-  /* ---------- lo Schedario: una scheda sola con le quattro stanze, e l'Omega accanto ---------- */
-  var SCHED = "65123283",
-    SUBS = [
-      ["65123249", "Schede approvate", "scroll", "semidei riconosciuti", "semidio riconosciuto"],
-      ["65123250", "Schede in revisione", "hourglass", "in attesa del segno", "in attesa del segno"],
-      ["65123251", "Prestavolti", "mask", "volti presi", "volto preso"],
-      ["65123252", "Richieste e legami", "link", "richieste aperte", "richiesta aperta"],
-    ];
-  function schedario() {
-    var card = d.getElementById("f" + SCHED);
-    if (!card) return;
-    var cat = card.closest("li.skin_tbl");
-    if (!cat || cat.classList.contains("mx-sched")) return;
-    cat.classList.add("mx-sched");
-    card.classList.add("mx-sched-card");
-    var tiles = d.createElement("div");
-    tiles.className = "mx-sched-tiles";
-    tiles.innerHTML = SUBS.map(function (x) {
-      return (
-        '<a class="mx-st" href="/?f=' + x[0] + '"><span class="mx-st-ico">' + ico(x[2]) + '</span><span class="mx-st-t"><b>' + esc(x[1]) +
-        '</b><small data-f="' + x[0] + '"><em>·</em> ' + esc(x[3]) + "</small></span></a>"
-      );
-    }).join("");
-    var desc = q(".wg-card-desc", card) || q(".desc", card);
-    if (desc && desc.parentNode) desc.parentNode.insertBefore(tiles, desc.nextSibling);
-    else card.appendChild(tiles);
-    SUBS.forEach(function (x) {
-      fetch("/api.php?f=" + x[0] + "&cookie=1", { credentials: "same-origin" })
-        .then(function (r) {
-          return r.json();
-        })
-        .then(function (j) {
-          var n = +((j.info || {}).topics || 0),
-            sm = q('small[data-f="' + x[0] + '"]', tiles);
-          if (sm) sm.innerHTML = "<em>" + n + "</em> " + esc(n === 1 ? x[4] : x[3]);
-        })
-        .catch(function () {});
-    });
-    var om = d.getElementById("olf-omega");
-    if (om) {
-      var li = d.createElement("li");
-      li.className = "mx-sched-om";
-      li.appendChild(om);
-      card.parentNode.appendChild(li);
-    }
-  }
-  /* ---------- Prestavolti: la galleria dei volti si compone da sola dalle schede ---------- */
-  function prestavolti() {
-    if (B.id !== "forum" || !/[?&]f=65123251(&|$)/.test(location.search) || q(".mx-pv")) return;
-    var host = q(".forum") || q(".mainbg");
-    if (!host || !window.OLF_PG) return;
-    var box = d.createElement("section");
-    box.className = "mx-pv";
-    box.innerHTML =
-      '<header class="mx-pv-h"><span class="mx-pv-k">La galleria del Campo</span><h2>Volti gi&agrave; presi</h2><p>Si aggiorna da sola con le schede: il volto di ogni personaggio approvato o in revisione. Per prenotarne uno, scrivi nella discussione delle prenotazioni.</p></header><div class="mx-pv-grid"><p class="mx-pv-wait">La Foschia si dirada&hellip;</p></div>';
-    host.parentNode.insertBefore(box, host);
-    window.OLF_PG.index().then(function (ix) {
-      return Promise.all(ix.list.map(window.OLF_PG.sheet));
-    }).then(function (list) {
-      var g = q(".mx-pv-grid", box);
-      list = list.filter(function (c) {
-        return c && c.nome;
-      });
-      list.sort(function (a, b) {
-        return String(a.pv || a.nome).localeCompare(String(b.pv || b.nome));
-      });
-      if (!list.length) {
-        g.innerHTML = '<p class="mx-pv-wait">Nessun volto preso, per ora: il primo &egrave; tuo.</p>';
+    window.OLF_PG.mine().then(function (list) {
+      var c = window.OLF_PG.current(list);
+      if (!c) {
+        set2("mesub", '<a href="/?f=' + esc((C.sheetSections || [])[1] || "") + '">crea il tuo primo semidio</a>');
         return;
       }
-      g.innerHTML = list.map(function (c) {
-        var v = (window.NR && window.NR.villageOf && window.NR.villageOf(c)) || {};
-        return (
-          '<a class="mx-pv-i' + (c.sheet && c.sheet.ok ? "" : " is-pend") + '" href="/?t=' + esc(c.t) + '" style="--vc:' + esc(v.c || "#d4a554") + '"><span class="mx-pv-pic">' +
-          (/^https?:/.test(c.ritratto || "") ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<i>" + esc(c.nome.charAt(0)) + "</i>") +
-          '</span><b>' + esc(c.pv || "Volto non indicato") + "</b><small>" + esc(c.nome) + (c.nick ? " · " + esc(c.nick) : "") + "</small>" +
-          (c.sheet && c.sheet.ok ? "" : "<em>in revisione</em>") + "</a>"
-        );
-      }).join("");
-    }).catch(function () {});
+      var v = vOf(c);
+      var box = q(".nx-me");
+      if (box) box.style.setProperty("--vc", v.c || "");
+      set2("mename", esc(c.nome));
+      set2("mesub", esc(window.olfSub ? window.olfSub(c, v) : ""));
+      if (/^https?:/.test(c.ritratto || "")) pic.style.backgroundImage = "url('" + String(c.ritratto).replace(/'/g, "%27") + "')";
+    });
   }
-  function home() {
-    prestavolti();
-    if (B.id !== "board") return;
-    icons();
-    lcd();
-    arrivals();
-    omega();
-    schedario();
+  function census() {
+    if (!window.OLF_PG) return;
+    window.OLF_PG.all().then(function (l) {
+      l = (l || []).filter(function (c) {
+        return c && c.nome;
+      });
+      var cab = {};
+      l.forEach(function (c) {
+        var v = vOf(c);
+        if (v && v.n > 0) cab[v.k || v.name] = 1;
+      });
+      set2("pgs", String(l.length));
+      set2("cabins", String(Object.keys(cab).length));
+    });
+    var on = qa(".wg-online a[href*='MID='], #onlinelist a[href*='MID='], .online a[href*='MID='], .stats a[href*='MID=']")
+      .map(function (a) {
+        return a.textContent.trim();
+      })
+      .filter(Boolean);
+    if (on.length) set2("online", esc(on.slice(0, 6).join(", ")));
   }
 
-  /* ---------- avvio: subito, poi quando il motore ha costruito la pagina ---------- */
+  /* ---------- Prestavolti: la galleria si compone da sola dalle schede ---------- */
+  function prestavolti() {
+    if (d.body.id !== "forum" || !/[?&]f=65123251(&|$)/.test(location.search) || q(".nx-pv") || !window.OLF_PG) return;
+    var host = q(".forum") || q(".mainbg");
+    if (!host) return;
+    var box = d.createElement("section");
+    box.className = "nx-pv";
+    box.innerHTML =
+      '<span class="nx-pv-k">La galleria del Campo</span><h2>Volti gi&agrave; presi</h2><p>Si aggiorna da sola con le schede, approvate e in revisione. Per prenotare un volto scrivi nella discussione delle prenotazioni.</p><div class="nx-pv-grid"><p class="nx-empty">La Foschia si dirada&hellip;</p></div>';
+    host.parentNode.insertBefore(box, host);
+    window.OLF_PG.index()
+      .then(function (ix) {
+        return Promise.all(ix.list.map(window.OLF_PG.sheet));
+      })
+      .then(function (list) {
+        var g = q(".nx-pv-grid", box);
+        list = list.filter(function (c) {
+          return c && c.nome;
+        });
+        list.sort(function (a, b) {
+          return String(a.pv || a.nome).localeCompare(String(b.pv || b.nome));
+        });
+        if (!list.length) {
+          g.innerHTML = '<p class="nx-empty">Nessun volto preso, per ora.</p>';
+          return;
+        }
+        g.innerHTML = list
+          .map(function (c) {
+            return (
+              '<a class="nx-pv-i" href="/?t=' + esc(c.t) + '"><span class="nx-pv-pic">' +
+              (/^https?:/.test(c.ritratto || "") ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") +
+              "</span><b>" + esc(c.pv || "Volto non indicato") + "</b><small>" + esc(c.nome) + (c.nick ? " / " + esc(c.nick) : "") + "</small>" +
+              (c.sheet && c.sheet.ok ? "" : "<em>in revisione</em>") + "</a>"
+            );
+          })
+          .join("");
+      })
+      .catch(function () {});
+  }
+
   function all() {
     try {
-      decorate();
+      rail();
+    } catch (e) {}
+    try {
+      strip();
+    } catch (e) {}
+    try {
+      cards();
     } catch (e) {}
     try {
       home();
     } catch (e) {}
-  }
-  all();
-  function run(W) {
-    W.after = W.after || [];
-    W.after.push(all);
-  }
-  if (window.WG && window.WG.ready) run(window.WG);
-  else (window.WG_PLUGINS = window.WG_PLUGINS || []).push(run);
-  var tm = 0,
-    until = Date.now() + 20000;
-  if ("MutationObserver" in window)
-    new MutationObserver(function () {
-      if (Date.now() > until) return;
-      clearTimeout(tm);
-      tm = setTimeout(decorate, 180);
-    }).observe(B, { childList: true, subtree: true });
-  setTimeout(all, 1200);
-  setTimeout(all, 3500);
-})();
-
-/* =====================================================================
-   OLTRE LA FOSCHIA - il Messaggio Iride
-   Una finestra arcobaleno che si apre da ogni pagina (la moneta dell'Iride nella
-   barra, o Alt+I): "Il Falo'" e' la tagboard del Campo come una chat, "Messaggi
-   privati" e' il vero Messenger di ForumFree. Dentro la finestra le pagine si mostrano in versione
-   compatta (html.olf-framed).
-   ===================================================================== */
-(function () {
-  "use strict";
-  var d = document,
-    H = d.documentElement,
-    CID = "1089910",
-    HOME = "https://oltrelafoschia.forumfree.it",
-    MSG = "https://msg.forumfree.it/?act=Msg&CODE=01&c=" + CID,
-    NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=" + CID,
-    framed = false;
-  try {
-    framed = window.self !== window.top;
-  } catch (e) {
-    framed = true;
-  }
-  var onMsg = /(^|\.)msg\.forumfree\.it$/i.test(location.hostname);
-  if (onMsg) H.classList.add("olf-on-msg");
-
-  /* ---------- dentro la finestra ---------- */
-  if (framed) {
-    H.classList.add("olf-framed");
-    if (onMsg) H.classList.add("olf-fr-msg");
-    var falo = /[?&]olf=falo(&|$)/.test(location.search);
-    if (falo) H.classList.add("olf-fr-falo");
-    /* i collegamenti che escono dal Messenger o dal falo' si aprono nella pagina vera */
-    d.addEventListener(
-      "click",
-      function (e) {
-        var a = e.target.closest ? e.target.closest("a[href]") : null;
-        if (!a) return;
-        var raw = a.getAttribute("href") || "";
-        if (!raw || raw.charAt(0) === "#" || /^javascript:/i.test(raw) || a.target === "_blank") return;
-        var u = a.href;
-        if (onMsg && /msg\.forumfree\.it/i.test(u) && /act=Msg/i.test(u)) return;
-        a.target = "_top";
-      },
-      true,
-    );
-    if (falo) {
-      var tries = 0;
-      var lift = function () {
-        var hub = d.querySelector(".mx-iris") || d.querySelector(".wg-hub");
-        if (!hub || !d.body) {
-          if (tries++ < 40) setTimeout(lift, 150);
-          return;
-        }
-        if (d.querySelector(".olf-falo-root")) return;
-        var root = d.createElement("div");
-        root.className = "olf-falo-root";
-        d.body.insertBefore(root, d.body.firstChild);
-        root.appendChild(hub);
-      };
-      if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", lift);
-      else lift();
-    }
-    return;
-  }
-
-  /* ---------- la finestra, su ogni pagina del forum ---------- */
-  var box = null;
-  function store(k, v) {
     try {
-      if (arguments.length < 2) return localStorage.getItem(k);
-      localStorage.setItem(k, v);
+      prestavolti();
     } catch (e) {}
-    return null;
-  }
-  function build() {
-    if (box) return box;
-    box = d.createElement("div");
-    box.id = "olf-iris";
-    box.className = "olf-iris";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", "Messaggio Iride");
-    box.hidden = true;
-    box.innerHTML =
-      '<div class="olf-iris-in">' +
-      '<div class="olf-iris-bar"><span class="olf-iris-dots"><button type="button" class="olf-iris-x" aria-label="Chiudi"></button><i></i><i></i></span>' +
-      '<span class="olf-iris-tt"><b>Messaggio Iride</b><em>getta una dracma per continuare</em></span>' +
-      '<a class="olf-iris-out" href="' + MSG + '" title="Apri il Messenger a tutta pagina" aria-label="Apri il Messenger a tutta pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>' +
-      '<div class="olf-iris-tabs" role="tablist"><button type="button" role="tab" data-p="falo">Il Fal&ograve;</button><button type="button" role="tab" data-p="msg">Messaggi privati</button></div>' +
-      '<div class="olf-iris-body"><div class="olf-iris-wait"><span class="olf-iris-rb"></span><p>L&rsquo;arcobaleno si sta formando&hellip;</p></div>' +
-      '<iframe data-p="falo" title="Il Fal&ograve;: la tagboard del Campo" hidden></iframe><iframe data-p="msg" title="Messaggi privati" hidden></iframe></div>' +
-      '<div class="olf-iris-foot" data-for="falo"><span>Tutto il Campo legge il fal&ograve;: per i segreti, usa i messaggi privati.</span></div>' +
-      '<div class="olf-iris-foot" data-for="msg" hidden><button type="button" class="olf-iris-new">+ Nuovo messaggio</button><button type="button" class="olf-iris-inbox">In arrivo</button></div>' +
-      "</div>";
-    d.body.appendChild(box);
-    box.addEventListener("click", function (e) {
-      var t = e.target;
-      if (t.closest(".olf-iris-x")) close();
-      var tab = t.closest(".olf-iris-tabs button");
-      if (tab) show(tab.getAttribute("data-p"));
-      if (t.closest(".olf-iris-new")) load("msg", NEW, true);
-      if (t.closest(".olf-iris-inbox")) load("msg", MSG, true);
-    });
-    box.querySelectorAll("iframe").forEach(function (f) {
-      f.addEventListener("load", function () {
-        if (!f.hidden) box.classList.add("is-ready");
-      });
-    });
-    return box;
-  }
-  function load(p, url, force) {
-    var f = box.querySelector('iframe[data-p="' + p + '"]');
-    if (!f.getAttribute("src") || force) {
-      box.classList.remove("is-ready");
-      f.setAttribute("src", url);
-    }
-  }
-  function show(p) {
-    build();
-    store("olf-iris-p", p);
-    box.querySelectorAll(".olf-iris-tabs button").forEach(function (b) {
-      var on = b.getAttribute("data-p") === p;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-selected", String(on));
-    });
-    box.querySelectorAll("iframe").forEach(function (f) {
-      f.hidden = f.getAttribute("data-p") !== p;
-    });
-    box.querySelectorAll(".olf-iris-foot").forEach(function (x) {
-      x.hidden = x.getAttribute("data-for") !== p;
-    });
-    var f = box.querySelector('iframe[data-p="' + p + '"]');
-    if (f.getAttribute("src")) box.classList.add("is-ready");
-    else load(p, p === "msg" ? MSG : HOME + "/?olf=falo");
-  }
-  function open(p) {
-    build();
-    box.hidden = false;
-    d.body.classList.add("olf-iris-open");
-    show(p || store("olf-iris-p") || "falo");
-  }
-  function close() {
-    if (!box) return;
-    box.hidden = true;
-    d.body.classList.remove("olf-iris-open");
-  }
-  function toggle(p) {
-    if (box && !box.hidden) close();
-    else open(p);
-  }
-  window.OLF_IRIS = { open: open, close: close, toggle: toggle };
-  if (onMsg) return;
-  /* la moneta dell'Iride nella barra apre la finestra invece del menu */
-  d.addEventListener(
-    "click",
-    function (e) {
-      var a = e.target.closest ? e.target.closest(".wg-topbar li.av-m-msg > a, [data-olf='iris']") : null;
-      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      toggle(a.getAttribute("data-iris") || "");
-    },
-    true,
-  );
-  d.addEventListener("keydown", function (e) {
-    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "i" || e.key === "I" || e.code === "KeyI")) {
-      e.preventDefault();
-      toggle();
-    } else if (e.key === "Escape" && box && !box.hidden) close();
-  });
-})();
-
-/* =====================================================================
-   OLTRE LA FOSCHIA - le mappe
-   Le categorie di gioco diventano mappe disegnate a china sulla pergamena:
-   il Campo, New York, e il mondo oltre la Foschia in sezione (Olimpo in alto,
-   Inferi in basso). Ogni segnaposto e' una sezione: si accende quando c'e'
-   qualcosa di nuovo, mostra chi ha scritto per ultimo e, al passaggio, la foto,
-   la citazione e cosa vedono i mortali. L'ora di Long Island colora la mappa.
-   ===================================================================== */
-(function () {
-  "use strict";
-  var d = document,
-    C = window.WG_CONFIG || {};
-  function q(s, r) {
-    return (r || d).querySelector(s);
-  }
-  function qa(s, r) {
-    return Array.prototype.slice.call((r || d).querySelectorAll(s));
-  }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function ls(k, v) {
-    try {
-      if (arguments.length < 2) return localStorage.getItem(k);
-      localStorage.setItem(k, v);
-    } catch (e) {}
-    return null;
-  }
-  /* ---------- pennini: alberi, case, onde ---------- */
-  function n(v) {
-    return Math.round(v * 10) / 10;
-  }
-  function pine(x, y, k) {
-    k = k || 1;
-    return (
-      '<path class="ink-f" d="M' + n(x) + " " + n(y - 26 * k) + "l" + n(9 * k) + " " + n(12 * k) + "h" + n(-4 * k) + "l" + n(8 * k) + " " + n(10 * k) + "h" + n(-5 * k) + "l" + n(7 * k) + " " + n(9 * k) + "h" + n(-30 * k) + "l" + n(7 * k) + " " + n(-9 * k) + "h" + n(-5 * k) + "l" + n(8 * k) + " " + n(-10 * k) + "h" + n(-4 * k) + 'z"/><path d="M' + n(x) + " " + n(y + 5 * k) + "v" + n(5 * k) + '"/>'
-    );
-  }
-  function oak(x, y, k) {
-    k = k || 1;
-    return (
-      '<path class="ink-f" d="M' + n(x - 11 * k) + " " + n(y - 2 * k) + "a" + n(6 * k) + " " + n(6 * k) + " 0 0 1 " + n(3 * k) + " " + n(-11 * k) +
-      "a" + n(8 * k) + " " + n(8 * k) + " 0 0 1 " + n(15 * k) + " " + n(-2 * k) + "a" + n(6 * k) + " " + n(6 * k) + " 0 0 1 " + n(4 * k) + " " + n(11 * k) +
-      "a" + n(5 * k) + " " + n(5 * k) + " 0 0 1 " + n(-6 * k) + " " + n(6 * k) + "h" + n(-10 * k) + "a" + n(5 * k) + " " + n(5 * k) + " 0 0 1 " + n(-6 * k) + " " + n(-4 * k) + 'z"/><path d="M' + n(x) + " " + n(y + 4 * k) + "v" + n(8 * k) + '"/>'
-    );
-  }
-  function cabin(x, y, k) {
-    k = k || 1;
-    return '<path class="ink-f" d="M' + n(x - 9 * k) + " " + n(y + 8 * k) + "v" + n(-10 * k) + "l" + n(9 * k) + " " + n(-8 * k) + "l" + n(9 * k) + " " + n(8 * k) + "v" + n(10 * k) + 'z"/><path d="M' + n(x - 2 * k) + " " + n(y + 8 * k) + "v" + n(-5 * k) + "h" + n(4 * k) + "v" + n(5 * k) + '"/>';
-  }
-  function waves(x, y, w, gap) {
-    var s = "",
-      i;
-    for (i = 0; i < w; i += gap) s += '<path d="M' + n(x + i) + " " + n(y) + "q" + n(gap / 4) + " -5 " + n(gap / 2) + " 0t" + n(gap / 2) + ' 0"/>';
-    return s;
-  }
-  function wavesBand(x, y, w, h, gap) {
-    var s = "",
-      r = 0;
-    for (var yy = y; yy < y + h; yy += 18) {
-      s += waves(x + (r % 2 ? gap / 2 : 0), yy, w, gap);
-      r++;
-    }
-    return s;
-  }
-  function cols(x, y, nCol, sp, h) {
-    var s = '<path class="ink-f" d="M' + n(x - 6) + " " + n(y - h) + "h" + n((nCol - 1) * sp + 12) + "l" + n(-((nCol - 1) * sp + 12) / 2) + ' -16z"/>';
-    for (var i = 0; i < nCol; i++) s += '<path d="M' + n(x + i * sp) + " " + n(y - h + 2) + "v" + n(h - 2) + '"/>';
-    return s + '<path d="M' + n(x - 8) + " " + n(y) + "h" + n((nCol - 1) * sp + 16) + '"/>';
-  }
-  function label(x, y, t, cls) {
-    return '<text class="' + (cls || "map-lbl") + '" x="' + x + '" y="' + y + '">' + t + "</text>";
-  }
-  function compass(x, y) {
-    return (
-      '<g class="map-comp" transform="translate(' + x + " " + y + ')"><circle r="26"/><circle r="20" class="thin"/><path class="ink-f" d="M0-32 5-5 0 0-5-5zM0 32 5 5 0 0-5 5z"/><path d="M-32 0-5 5 0 0-5-5zM32 0 5 5 0 0 5-5z" class="ink-f2"/><text y="-37">N</text></g>'
-    );
-  }
-
-  /* ---------- il Campo Mezzosangue ---------- */
-  function artCampo() {
-    var s = "";
-    /* lo Stretto di Long Island */
-    s += '<path class="map-water" d="M0 0H1000V96Q900 112 800 98T600 104 400 96 200 106 0 94Z"/>' + wavesBand(30, 24, 940, 64, 46);
-    s += '<path class="map-shore" d="M0 94Q100 106 200 106T400 96 600 104 800 98 1000 96"/><path class="map-sand" d="M0 106Q120 118 230 116T420 108 610 116 820 108 1000 108"/>';
-    s += label(820, 54, "Long Island Sound", "map-lbl it");
-    /* la Collina Mezzosangue con il pino e il Vello */
-    s += '<path class="map-hill" d="M-10 470Q70 300 150 290Q230 300 300 470"/><path class="thin" d="M40 420q40-60 80-90M200 410q-20-40-40-70"/>';
-    s += pine(150, 272, 2.1) + '<path class="map-gold" d="M168 236c8 2 12 8 10 14-6-2-11-6-10-14z"/><path class="thin" d="M138 296c-10 6-6 14 4 16s16-6 8-12"/>';
-    /* la Casa Grande e i campi di fragole */
-    s += '<g class="map-house"><path class="ink-f" d="M300 300v-46l44-26 44 26v46z"/><path d="M300 270h88M318 300v-18h14v18M356 300v-18h14v18M332 250h24v12h-24zM344 228v-14M338 214h12"/><path d="M290 300h108M296 306h96"/></g>';
-    for (var r = 0; r < 5; r++) s += '<path class="dash" d="M' + (296 + r * 3) + " " + (338 + r * 14) + "h" + (120 - r * 6) + '"/>';
-    s += label(304, 418, "campi di fragole", "map-lbl it sm");
-    /* il padiglione sul mare e il falo' */
-    s += cols(470, 186, 5, 16, 38) + '<path d="M450 186h104"/>';
-    /* le Case attorno al focolare: un Omega */
-    var cx = 590,
-      cy = 268,
-      R = 86;
-    for (var i = 0; i < 12; i++) {
-      var a = Math.PI * (0.92 + (i * 1.16) / 11);
-      s += cabin(cx + R * Math.cos(a) * 1.15, cy + R * Math.sin(a) * 0.82 + 40, 1.25);
-    }
-    s += '<circle class="map-fire" cx="590" cy="300" r="7"/><path class="map-gold" d="M590 288c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>';
-    /* l'anfiteatro */
-    s += '<path d="M548 382a42 26 0 0 1 84 0M558 382a32 18 0 0 1 64 0M568 382a22 11 0 0 1 44 0"/>';
-    /* il lago, il molo e la canoa */
-    s += '<path class="map-water" d="M690 190c40-36 150-40 190 0s10 104-70 108-160-62-120-108z"/>' + waves(720, 222, 140, 34) + waves(740, 252, 110, 34);
-    s += '<path d="M700 240h-34M680 236v8M670 236v8"/><path class="ink-f" d="M800 276c14 6 30 6 44 0-6 8-38 8-44 0z"/>';
-    /* l'arena e l'armeria */
-    s += '<ellipse cx="420" cy="452" rx="64" ry="30"/><ellipse class="thin" cx="420" cy="452" rx="46" ry="18"/><path d="M406 442l28 20M434 442l-28 20"/><path class="ink-f" d="M498 440h30v26h-30z"/><path d="M498 440l15-10 15 10"/>';
-    /* il bosco */
-    var T = [[880, 340, 1.1], [920, 372, 1.3], [858, 392, 1.2], [950, 420, 1.1], [900, 440, 1.4], [820, 450, 1.0], [960, 470, 1.2], [870, 490, 1.1], [780, 492, 1.0], [700, 486, 0.9], [990, 360, 1.0], [760, 360, 0.8], [940, 310, 0.9]];
-    T.forEach(function (t, j) {
-      s += j % 3 ? pine(t[0], t[1], t[2]) : oak(t[0], t[1], t[2]);
-    });
-    s += compass(60, 160);
-    return s;
-  }
-  /* ---------- il mondo dei mortali: New York e oltre ---------- */
-  function artMortali() {
-    var s = "";
-    s += '<path class="map-water" d="M0 0H1000V440H0Z" opacity=".55"/>' + wavesBand(20, 30, 960, 390, 52);
-    /* Manhattan */
-    s += '<path class="map-land" d="M548 18c18 10 22 34 18 60-6 40-4 70-12 112-8 46-20 96-40 142-10 24-28 52-54 74-14 10-30 4-34-12-6-30 8-60 16-96 10-48 22-92 34-136 12-44 26-92 40-122 8-18 20-30 32-22z"/>';
-    s += '<path class="thin" d="M520 120h30v70h-38z"/>' + label(498, 160, "Central Park", "map-lbl it sm");
-    /* Brooklyn e il ponte */
-    s += '<path class="map-land" d="M620 330c60-10 140 4 200 40 30 18 60 50 70 70H560c10-40 30-100 60-110z"/><path d="M470 372c40-14 90-24 150-22"/><path class="thin" d="M500 366v-14M560 354v-14M600 352v-10"/>';
-    /* il New Jersey */
-    s += '<path class="map-land" d="M0 60c90 10 200 30 300 80 60 30 100 90 110 160 6 50-10 100-30 140H0z"/>';
-    /* l'Empire State Building */
-    s += '<path class="ink-f" d="M478 268v-50l6-8v-18l4-6v-20h4v20l4 6v18l6 8v50z"/><path class="map-gold" d="M488 158v-14"/>';
-    /* le imprese: una strada che esce dalla mappa */
-    s += '<path class="map-route" d="M494 290C560 280 640 230 700 200S820 150 900 170 980 210 1000 200"/>';
-    s += '<path class="ink-f" d="M900 160l12 10-14 6z"/>';
-    /* il temporale fuori stagione */
-    s += '<path class="ink-f" d="M150 130c-16 0-26-12-24-24 2-14 16-20 28-16 4-16 20-24 36-20 14 4 22 14 22 26 14-2 26 8 24 22-2 10-10 14-20 14z"/><path class="map-gold" d="M180 144l-12 24h12l-8 22 22-30h-12l8-16z"/>';
-    s += label(420, 410, "Manhattan", "map-lbl it") + label(700, 430, "Brooklyn", "map-lbl it sm") + label(120, 380, "New Jersey", "map-lbl it sm");
-    s += compass(940, 60);
-    return s;
-  }
-  /* ---------- oltre la Foschia: dal cielo agli Inferi ---------- */
-  function artOltre() {
-    var s = "";
-    /* il cielo e l'Olimpo */
-    s += '<path class="map-sky" d="M0 0H1000V200H0Z"/>';
-    s += '<path class="ink-f map-cloud" d="M330 150c-30 0-40-26-20-36-6-26 30-36 44-20 10-24 52-26 62-2 16-14 44-6 44 14 30-4 46 20 30 36 30 4 30 34 0 36-14 10-40 10-52 0-20 12-56 12-70 0-20 8-44 4-38-28z" transform="translate(70 -10)"/>';
-    s += cols(470, 112, 6, 14, 44) + '<path d="M444 112h112M440 118h120"/>';
-    for (var i = 0; i < 9; i++) s += '<circle class="map-star" cx="' + (60 + i * 110 + (i % 2) * 30) + '" cy="' + (30 + (i % 3) * 22) + '" r="1.6"/>';
-    /* la terra dei mortali */
-    s += '<path class="map-ground" d="M0 230H1000"/><path class="thin" d="M40 230v-20h20v-14h16v34M90 230v-30h24v30M130 230v-44l10-10 10 10v44M170 230v-26h22v26M820 230v-24h18v24M850 230v-36h16v36M880 230v-20h26v20"/>';
-    s += label(500, 222, "il mondo dei mortali", "map-lbl it sm");
-    /* il Labirinto */
-    s += '<g class="map-maze" transform="translate(300 330)"><path d="M-80-60H80V60H-80Z"/><path d="M-60-40H60V40H-60V-20M-40-20H40V20H-20M-20 0H20"/><path class="thin" d="M80-10h30M-80 30h-40"/></g>';
-    /* il Mare dei mostri */
-    s += '<path class="map-water" d="M600 250H1000V420H600Z"/>' + wavesBand(612, 270, 380, 140, 40);
-    s += '<path class="ink-f" d="M700 360c20-30 40-30 50 0s30 30 50 0 30-30 40 0"/><path d="M786 300l40 70h-80z" class="map-route"/>';
-    /* gli Inferi e lo Stige */
-    s += '<path class="map-under" d="M0 430H1000V560H0Z"/>';
-    s += '<path class="map-styx" d="M0 470C120 456 240 488 360 470S600 452 720 470 900 488 1000 468"/>';
-    s += '<path class="ink-f" d="M470 540v-46a30 30 0 0 1 60 0v46z"/><path d="M462 540h76"/><path class="ink-f" d="M400 470c10 6 30 6 40 0-4 6-36 6-40 0z"/><path d="M420 470v-18l8-4"/>';
-    s += compass(940, 140);
-    return s;
-  }
-  var MAPS = {
-    "campo mezzosangue": { vb: [1000, 520], art: artCampo, pins: { "65123253": [150, 300], "65123254": [344, 250], "65123255": [590, 330], "65123256": [420, 452], "65123257": [905, 410], "65123258": [790, 236], "65123259": [500, 150] } },
-    "il mondo dei mortali": { vb: [1000, 440], art: artMortali, pins: { "65123260": [490, 240], "65123261": [860, 168], "65123262": [176, 130] } },
-    "oltre la foschia": { vb: [1000, 560], art: artOltre, pins: { "65123263": [500, 86], "65123265": [300, 330], "65123266": [800, 330], "65123264": [500, 500] } },
-  };
-  function norm(s) {
-    return String(s || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  /* ---------- l'ora a Long Island ---------- */
-  function clock() {
-    var h = 12,
-      t = "";
-    try {
-      var p = new Intl.DateTimeFormat("it-IT", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
-      var hh = 0,
-        mm = 0;
-      p.forEach(function (x) {
-        if (x.type === "hour") hh = +x.value;
-        if (x.type === "minute") mm = +x.value;
-      });
-      h = hh % 24;
-      t = (hh < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
-    } catch (e) {}
-    var ph = h < 5 || h >= 21 ? ["notte", "notte fonda sul Campo"] : h < 9 ? ["alba", "alba sul lago"] : h < 17 ? ["giorno", "pieno giorno"] : ["tramonto", "tramonto sullo Stretto"];
-    return { t: t, k: ph[0], label: ph[1] };
-  }
-
-  function build(cat, M) {
-    if (cat.querySelector(".olf-map")) return;
-    var list = q(".big_list", cat);
-    if (!list) return;
-    var ck = clock();
-    var W = M.vb[0],
-      Hh = M.vb[1];
-    var wrap = d.createElement("div");
-    wrap.className = "olf-map";
-    wrap.setAttribute("data-phase", ck.k);
-    var pins = "";
-    Object.keys(M.pins).forEach(function (id) {
-      var card = d.getElementById("f" + id);
-      if (!card) return;
-      var p = M.pins[id],
-        cfg = (C.sections || {})["f" + id] || {},
-        name = (q(".wg-card-title", card) || q(".web a", card) || {}).textContent || "",
-        img = q(".wg-card-bar img, .zz img, .who img, img.avatar", card),
-        last = q(".wg-card-bar a[href*='?t='], .zz a[href*='?t=']", card),
-        isNew = card.classList.contains("on");
-      pins +=
-        '<a class="olf-pin' + (isNew ? " is-new" : "") + '" href="/?f=' + id + '" style="left:' + ((p[0] / W) * 100).toFixed(2) + "%;top:" + ((p[1] / Hh) * 100).toFixed(2) + "%;--vc:" + esc(cfg.acc || "#d4a554") + '">' +
-        '<span class="olf-pin-dot"></span><span class="olf-pin-l">' + esc(name.trim()) + "</span>" +
-        (img ? '<span class="olf-pin-who"><img src="' + esc(img.getAttribute("src")) + '" alt=""></span>' : "") +
-        '<span class="olf-pin-tip">' +
-        (cfg.img ? '<span class="olf-pin-ph" style="background-image:url(\'' + esc(cfg.img) + "')\"></span>" : "") +
-        "<b>" + esc(name.trim()) + "</b>" +
-        (cfg.quote ? "<em>" + esc(cfg.quote) + "</em>" : "") +
-        (cfg.mortal ? '<small><span>Per i mortali</span> ' + esc(cfg.mortal) + "</small>" : "") +
-        (last ? '<small class="olf-pin-last"><span>Ultima giocata</span> ' + esc(last.textContent.trim()) + "</small>" : '<small class="olf-pin-last"><span>Ultima giocata</span> ancora nessuna</small>') +
-        "</span></a>";
-    });
-    wrap.innerHTML =
-      '<div class="olf-map-bar"><span class="olf-clock" title="Ora di Long Island"><i></i>Long Island &middot; <b>' + esc(ck.t) + "</b> &middot; " + esc(ck.label) + '</span>' +
-      '<div class="olf-map-tg" role="group" aria-label="Vista"><button type="button" data-v="map">Mappa</button><button type="button" data-v="list">Elenco</button></div></div>' +
-      '<div class="olf-map-stage" style="aspect-ratio:' + W + "/" + Hh + '"><svg class="olf-map-art" viewBox="0 0 ' + W + " " + Hh + '" aria-hidden="true">' + M.art() + "</svg>" +
-      '<span class="olf-map-tint" aria-hidden="true"></span>' + pins + "</div>";
-    list.parentNode.insertBefore(wrap, list);
-    var key = "olf-map-v:" + cat.id;
-    function view(v) {
-      cat.classList.toggle("olf-map-on", v === "map");
-      qa(".olf-map-tg button", wrap).forEach(function (b) {
-        var on = b.getAttribute("data-v") === v;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      ls(key, v);
-    }
-    view(ls(key) === "list" ? "list" : "map");
-    q(".olf-map-tg", wrap).addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("button[data-v]") : null;
-      if (b) view(b.getAttribute("data-v"));
-    });
-  }
-  function run() {
-    if (!d.body || d.body.id !== "board") return;
-    qa(".board > li.skin_tbl").forEach(function (cat) {
-      var t = q(".mtitle", cat);
-      if (!t) return;
-      var name = norm((t.childNodes[0] && t.childNodes[0].nodeValue) || t.textContent);
-      Object.keys(MAPS).forEach(function (k) {
-        if (name.indexOf(k) === 0) build(cat, MAPS[k]);
-      });
-    });
-  }
-  /* ---------- le scene: nelle sezioni di gioco le discussioni sono schede ---------- */
-  function scenes() {
-    if (!d.body || (d.body.id !== "forum" && d.body.id !== "search")) return;
-    var f = (location.search.match(/[?&]f=(\d+)/) || [])[1];
-    if (d.body.id !== "forum" || (C.turnSections || []).indexOf(f) < 0) return;
-    d.body.classList.add("olf-game");
-    qa(".forum .big_list > li.wg-trow").forEach(function (li) {
-      if (q(".olf-scene-st", li)) return;
-      var txt = li.textContent || "",
-        cls = String(li.className),
-        closed = /closed|locked|chius/i.test(cls) || !!q('.aa [class*="lock"], .aa [class*="closed"], img[src*="closed"], img[src*="lock"]', li),
-        pin = /pinned|important|sticky/i.test(cls) || /^\s*(importante|in rilievo)/i.test((q(".bb", li) || {}).textContent || "");
-      if (closed) li.classList.add("olf-closed");
-      if (pin) li.classList.add("is-pinned");
-      var st = d.createElement("span");
-      st.className = "olf-scene-st";
-      st.textContent = pin ? "In rilievo" : closed ? "Conclusa" : "In corso";
-      li.appendChild(st);
-      void txt;
-    });
   }
   (window.WG_PLUGINS = window.WG_PLUGINS || []).push(function (api) {
-    (api.after = api.after || []).push(function () {
-      try {
-        run();
-      } catch (e) {}
-      try {
-        scenes();
-      } catch (e) {}
-    });
+    W = api;
+    (api.after = api.after || []).push(all);
   });
 })();
