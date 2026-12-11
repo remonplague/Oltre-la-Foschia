@@ -9899,6 +9899,90 @@ var WG_CONFIG = {
     else ns.appendChild(el);
   }
 
+  /* ---------- le giocate: la narrazione (capolettera, dialoghi nel colore del personaggio) ---------- */
+  function gameTopic() {
+    var f = "";
+    qa(".container > .nav a, .navsub a.wg-back, .navsub a.current_forum").forEach(function (a) {
+      var m = (a.getAttribute("href") || "").match(/[?&]f=(\d+)/);
+      if (m) f = m[1];
+    });
+    return f && (C.turnSections || []).indexOf(f) > -1;
+  }
+  var narrN = 0;
+  function narrate() {
+    if (d.body.id !== "topic" || !gameTopic()) return;
+    d.body.classList.add("nx-game");
+    var waiting = false;
+    qa("li.post").forEach(function (li) {
+      if (li.getAttribute("data-nxn")) return;
+      var cells = qa("tr.center > td.right table.color td", li),
+        cell = cells[cells.length - 1];
+      if (!cell) return;
+      if (!li.hasAttribute("data-pgok") && /\[pg[:=]\d/i.test(cell.textContent)) {
+        waiting = true;
+        return;
+      }
+      li.setAttribute("data-nxn", "1");
+      var pc = q(".al-pc", li) || q("td.al-has-pc", li),
+        vc = pc ? getComputedStyle(pc).getPropertyValue("--vc").trim() : "";
+      if (vc) li.style.setProperty("--vc", vc);
+      /* i dialoghi tra caporali o virgolette prendono il colore del personaggio */
+      var tw = d.createTreeWalker(cell, 4, null),
+        nodes = [],
+        n;
+      while ((n = tw.nextNode())) {
+        if (n.parentNode.closest && n.parentNode.closest("blockquote, .quote, code, .code, a, .nx-dlg, .spoiler")) continue;
+        if (/[«“]/.test(n.nodeValue)) nodes.push(n);
+      }
+      nodes.forEach(function (tn) {
+        var t = tn.nodeValue,
+          re = /«[^»]{1,800}»|“[^”]{1,800}”/g,
+          frag = d.createDocumentFragment(),
+          last = 0,
+          m,
+          hit = false;
+        while ((m = re.exec(t))) {
+          hit = true;
+          if (m.index > last) frag.appendChild(d.createTextNode(t.slice(last, m.index)));
+          var sp = d.createElement("span");
+          sp.className = "nx-dlg";
+          sp.textContent = m[0];
+          frag.appendChild(sp);
+          last = m.index + m[0].length;
+        }
+        if (!hit) return;
+        if (last < t.length) frag.appendChild(d.createTextNode(t.slice(last)));
+        tn.parentNode.replaceChild(frag, tn);
+      });
+      /* il capolettera: la prima lettera del racconto, incorniciata */
+      var tw2 = d.createTreeWalker(cell, 4, null),
+        first = null;
+      while ((n = tw2.nextNode())) {
+        if (/\S/.test(n.nodeValue)) {
+          first = n;
+          break;
+        }
+      }
+      if (first && !(first.parentNode.closest && first.parentNode.closest(".nx-dlg, blockquote, .quote, a"))) {
+        var mm = first.nodeValue.match(/^(\s*)([A-Za-zÀ-ÖØ-öø-ÿ])/);
+        if (mm) {
+          var cap = d.createElement("span");
+          cap.className = "nx-dc";
+          cap.setAttribute("aria-hidden", "true");
+          cap.innerHTML = "<b>" + esc(mm[2]) + "</b>";
+          var sr = d.createElement("span");
+          sr.className = "nx-sr";
+          sr.textContent = mm[2];
+          first.nodeValue = first.nodeValue.slice(mm[0].length);
+          first.parentNode.insertBefore(cap, first);
+          first.parentNode.insertBefore(sr, first);
+        }
+      }
+      cell.classList.add("nx-narr");
+    });
+    if (waiting && narrN++ < 20) setTimeout(narrate, 250);
+  }
+
   /* ---------- in fondo: la firma subito dopo il sito, la pubblicita' per ultima ---------- */
   function footer() {
     var f = q(".nx-foot"),
@@ -9980,6 +10064,9 @@ var WG_CONFIG = {
     } catch (e) {}
     try {
       footer();
+    } catch (e) {}
+    try {
+      narrate();
     } catch (e) {}
     try {
       prestavolti();
