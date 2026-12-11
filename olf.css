@@ -3684,3 +3684,8 @@ html body .olf-tc :is(.olf-tc-tags, .olf-tc-deb) li::marker{content:''}
 .olf-tc footer .olf-pp{margin-right:8px}
 .olf-tc footer .olf-pp i{width:9px; height:9px}
 @media (max-width:760px){.olf-tcs{grid-template-columns:1fr}}
+html body .nx-case .nx-cbs{margin-top:4px!important}
+html body .nx-case .nx-case-f{margin-top:auto!important}
+html body .nx-case .nx-cbs ~ .nx-case-f{margin-top:auto!important; padding-top:13px}
+html body .nx-case{gap:0}
+html body .nx-case .nx-cbs, html body .nx-case .nx-cb-drawer{margin-bottom:16px!important}
