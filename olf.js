@@ -5692,8 +5692,8 @@ var WG_CONFIG = {
     qa(".container > .board > li.skin_tbl").forEach(function (cat) {
       var mt = q(".mtitle", cat);
       if (mt) {
-        mt.textContent = "Luoghi";
-        mt.setAttribute("data-ghost", "Luoghi");
+        mt.textContent = "Sottosezioni";
+        mt.setAttribute("data-ghost", "Sottosezioni");
       }
       qa(".big_list > li", cat).forEach(function (li) {
         buildCard(li);
