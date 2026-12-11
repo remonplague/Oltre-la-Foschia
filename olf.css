@@ -1645,6 +1645,8 @@ li.post.al-reg-raw{display:none!important}
  --f-mono:'Space Mono', 'Courier New', monospace;
  --f-sans:'Source Sans 3', 'Segoe UI', Arial, sans-serif;
  --f-read:'Source Serif 4', Georgia, serif;
+ --f-narr:'EB Garamond', 'Source Serif 4', Georgia, serif;
+ --f-cap:'Cinzel Decorative', 'Cinzel', 'Playfair Display', serif;
  --f-goth:var(--f-read); --f-cin:var(--f-mono); --f-deco:var(--f-serif); --f-hand:var(--f-read); --f-lcd:var(--f-mono);
  --f-display:var(--f-serif); --f-title:var(--f-serif); --f-thin:var(--f-sans);
  --f-quote:var(--f-read); --f-text:var(--f-sans); --f-heavy:var(--f-mono);
@@ -3676,7 +3678,7 @@ html body .olf-tc h4{margin:7px 0 0!important; padding:0!important; border:0!imp
 html body .olf-tc :is(.olf-tc-tags, .olf-tc-deb){display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0!important; padding:0!important; list-style:none!important}
 html body .olf-tc :is(.olf-tc-tags, .olf-tc-deb) li{margin:0!important; padding:5px 9px!important; list-style:none!important; font:600 12.5px/1.2 var(--f-sans)}
 html body .olf-tc :is(.olf-tc-tags, .olf-tc-deb) li::marker{content:''}
-.olf-tc-tags li{border:1px solid rgba(232,115,44,.55); color:var(--text-strong)}
+.olf-tc-tags li{border:1px solid rgba(var(--acc-rgb),.55); color:var(--text-strong)}
 .olf-tc-tags li::before{content:'+'; margin-right:6px; font:700 11px/1 var(--f-mono); color:var(--acc)}
 .olf-tc-deb li{border:1px dashed var(--line3); font-style:italic!important; font-weight:400!important; color:var(--muted)}
 .olf-tc-deb li::before{content:'\2212'; margin-right:6px; font:700 11px/1 var(--f-mono); font-style:normal; color:#c8483c}
@@ -3903,46 +3905,101 @@ html body .topic .navsub, html body .container .navsub{width:100%!important; max
 html body .navsub>.left, html body .navsub>.right{flex:0 0 auto; width:auto!important; margin:0!important; float:none!important}
 html body .navsub.bottom .nx-tinfo{flex:0 0 auto}
 
-/* il post di gioco: grana, profondita', il colore del personaggio */
-html body.nx-game #topic .topic li.post.post, html body#topic.nx-game .topic li.post.post{position:relative; overflow:hidden; background:
-  radial-gradient(120% 70% at 0 0, color-mix(in srgb, var(--vc, #e8732c) 10%, transparent), transparent 55%),
-  radial-gradient(90% 60% at 100% 100%, rgba(0,0,0,.55), transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-  #0f0f0f!important; box-shadow:inset 0 0 80px rgba(0,0,0,.55), 0 18px 40px rgba(0,0,0,.35)!important; border-color:rgba(255,255,255,.09)!important}
-html.wg-light body#topic.nx-game .topic li.post.post{background:
-  radial-gradient(120% 70% at 0 0, color-mix(in srgb, var(--vc, #c95a17) 9%, transparent), transparent 55%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-  #ffffff!important; box-shadow:0 14px 34px rgba(0,0,0,.08)!important; border-color:rgba(0,0,0,.1)!important}
-/* la greca sotto l'intestazione del post */
-html body#topic.nx-game .topic li.post .al3-pbar{position:relative}
-html body#topic.nx-game .topic li.post .al3-pbar::after{content:''; position:absolute; left:0; right:0; bottom:-5px; height:9px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M0 8.5h12M10.5 8.5v-8h-9v5.5h5.5v-3H5' fill='none' stroke='%23e8732c' stroke-width='1'/%3E%3C/svg%3E") repeat-x; opacity:.38; pointer-events:none}
-html body#topic.nx-game .topic li.post tr.center>td.right{padding:40px 50px 30px!important}
+/* il post di gioco: un solo colore, una greca appena visibile */
+html body#topic.nx-game .topic li.post.post{position:relative; overflow:hidden; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M5 29V5h24v20H11V11h12v8h-6' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 34px 34px, #101010!important; box-shadow:0 16px 36px rgba(0,0,0,.32)!important; border-color:rgba(255,255,255,.09)!important}
+html.wg-light body#topic.nx-game .topic li.post.post{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M5 29V5h24v20H11V11h12v8h-6' fill='none' stroke='%23000000' stroke-opacity='.035' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 34px 34px, #ffffff!important; box-shadow:0 12px 30px rgba(0,0,0,.07)!important; border-color:rgba(0,0,0,.1)!important}
+html body#topic.nx-game .topic li.post td.al-has-pc.al-has-pc{background:rgba(0,0,0,.28)!important}
+html.wg-light body#topic.nx-game .topic li.post td.al-has-pc.al-has-pc{background:rgba(0,0,0,.025)!important}
+/* la greca sotto l'intestazione: dentro la barra, nel colore del dio */
+html body#topic.nx-game .topic li.post .al3-pbar{position:relative; padding-bottom:12px!important}
+html body#topic.nx-game .topic li.post .al3-pbar::after{content:''; position:absolute; left:0; right:0; bottom:0; height:9px; background:var(--vc, #e8732c); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M0 8.5h12M10.5 8.5v-8h-9v5.5h5.5v-3H5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 12px 9px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M0 8.5h12M10.5 8.5v-8h-9v5.5h5.5v-3H5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 12px 9px repeat-x; opacity:.45; pointer-events:none}
+html body#topic.nx-game .topic li.post tr.center>td.right{padding:38px 50px 30px!important}
+/* il ritratto: piu' piccolo, incorniciato, con aria intorno */
+html body .al-pc .al-pc-pic.al-pc-pic{width:auto!important; margin:18px 14px 0!important; aspect-ratio:3/4!important; border:1px solid color-mix(in srgb, var(--vc, #e8732c) 55%, transparent)!important; box-shadow:5px 5px 0 color-mix(in srgb, var(--vc, #e8732c) 24%, transparent)!important; outline:3px solid rgba(0,0,0,.35); outline-offset:-4px}
+html.wg-light body .al-pc .al-pc-pic.al-pc-pic{outline-color:rgba(255,255,255,.35)}
+html body .al-pc .al-pc-name{margin-top:18px!important}
+/* il colore del genitore divino, non l'arancione */
+html body .al-pc, html body .al3-sheet, html body#topic.nx-game li.post{--acc:var(--vc, #e8732c); --gold:var(--vc, #e8732c); --gold-text:color-mix(in srgb, var(--vc, #e8732c) 70%, #ffffff); --red:var(--vc, #e8732c); --rose:var(--vc, #e8732c); --on-acc:#0b0b0b}
+html.wg-light body .al-pc, html.wg-light body .al3-sheet, html.wg-light body#topic.nx-game li.post{--gold-text:color-mix(in srgb, var(--vc, #c95a17) 72%, #000000)}
+html.wg-light body :is(.al-pc, .al3-sheet) :is(.al-pc-name small, .olf-mv-t b:first-child, .olf-tc-k, .al-kick, .al3-sh-sub){color:color-mix(in srgb, var(--vc, #c95a17) 72%, #000000)!important}
+html body :is(.al-pc, .al3-sheet) .olf-th-k{color:#0b0b0b!important}
 /* il testo: un racconto */
-html body .nx-narr.nx-narr{font:400 17px/1.88 var(--f-read)!important; color:var(--text)!important; text-align:left!important; hyphens:manual}
-html body .nx-narr::first-line{font-variant:small-caps; letter-spacing:.035em; color:var(--text-strong)}
+html body#topic .topic .nx-narr.nx-narr.nx-narr, html body#topic .topic li.post tr.center>td.right .color.nx-narr{font:400 19px/1.78 var(--f-narr)!important; color:var(--text)!important; text-align:left!important; hyphens:manual; font-kerning:normal; font-variant-ligatures:common-ligatures}
+html body#topic .topic .nx-narr.nx-narr::first-line{font-family:var(--f-narr)!important; font-weight:400!important; letter-spacing:.06em; text-transform:uppercase; font-size:.84em; color:var(--text-strong)}
 html body .nx-narr i, html body .nx-narr em{color:var(--text-strong)}
 html body .nx-narr b, html body .nx-narr strong{color:var(--text-strong)}
-/* il capolettera */
-html body .nx-dc{position:relative; float:left; display:grid; place-items:center; width:86px; height:86px; margin:7px 20px 6px 2px; border:1px solid color-mix(in srgb, var(--vc, #e8732c) 65%, transparent); background:
-  radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--vc, #e8732c) 28%, transparent), transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M0 8.5h12M10.5 8.5v-8h-9v5.5h5.5v-3H5' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E"),
-  #0d0d0d; box-shadow:inset 0 0 0 4px #0d0d0d, inset 0 0 0 5px color-mix(in srgb, var(--vc, #e8732c) 35%, transparent), 6px 6px 0 color-mix(in srgb, var(--vc, #e8732c) 30%, transparent)}
-html.wg-light body .nx-dc{background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--vc, #c95a17) 22%, transparent), transparent 70%), #faf9f6; box-shadow:inset 0 0 0 4px #faf9f6, inset 0 0 0 5px color-mix(in srgb, var(--vc, #c95a17) 35%, transparent), 6px 6px 0 color-mix(in srgb, var(--vc, #c95a17) 25%, transparent)}
-html body .nx-dc::before, html body .nx-dc::after{content:''; position:absolute; width:9px; height:9px; background:var(--vc, #e8732c); transform:rotate(45deg)}
-html body .nx-dc::before{left:-5px; top:-5px} html body .nx-dc::after{right:-5px; bottom:-5px}
-html body .nx-dc b{font:900 62px/1 var(--f-serif)!important; color:#f7f3ec!important; text-shadow:3px 3px 0 var(--vc, #e8732c)!important; transform:translateY(-2px)}
-html.wg-light body .nx-dc b{color:#151413!important}
+/* il capolettera: piu' piccolo, in capitali da iscrizione */
+html body .nx-dc{position:relative; float:left; display:grid; place-items:center; width:62px; height:62px; margin:8px 16px 2px 1px; border:1px solid color-mix(in srgb, var(--vc, #e8732c) 60%, transparent); background:#0c0c0c; box-shadow:inset 0 0 0 3px #0c0c0c, inset 0 0 0 4px color-mix(in srgb, var(--vc, #e8732c) 30%, transparent), 4px 4px 0 color-mix(in srgb, var(--vc, #e8732c) 26%, transparent)}
+html.wg-light body .nx-dc{background:#ffffff; box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px color-mix(in srgb, var(--vc, #c95a17) 30%, transparent), 4px 4px 0 color-mix(in srgb, var(--vc, #c95a17) 22%, transparent)}
+html body .nx-dc::before, html body .nx-dc::after{content:''; position:absolute; width:7px; height:7px; background:var(--vc, #e8732c); transform:rotate(45deg)}
+html body .nx-dc::before{left:-4px; top:-4px} html body .nx-dc::after{right:-4px; bottom:-4px}
+html body .nx-dc b{font:700 40px/1 var(--f-cap)!important; color:var(--vc, #e8732c)!important; text-shadow:none!important; transform:translateY(1px)}
+html.wg-light body .nx-dc b{color:color-mix(in srgb, var(--vc, #c95a17) 80%, #000000)!important}
 .nx-sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-/* i dialoghi */
-html body .nx-narr .nx-dlg{color:color-mix(in srgb, var(--vc, #e8732c) 72%, #ffffff); font-weight:600; text-shadow:0 0 18px color-mix(in srgb, var(--vc, #e8732c) 25%, transparent)}
-html.wg-light body .nx-narr .nx-dlg{color:color-mix(in srgb, var(--vc, #c95a17) 78%, #000000); text-shadow:none}
+/* i dialoghi: il colore del dio, niente alone */
+html body .nx-narr .nx-dlg, html body .nx-narr .nx-dlg .av-say, html body .nx-narr .av-say{color:var(--vc, #e8732c)!important; font-weight:500; font-style:normal; text-shadow:none!important; background:none!important; box-shadow:none!important}
+html.wg-light body .nx-narr .nx-dlg, html.wg-light body .nx-narr .nx-dlg .av-say, html.wg-light body .nx-narr .av-say{color:color-mix(in srgb, var(--vc, #c95a17) 80%, #000000)!important}
 /* la chiusa: tre perle sotto il racconto */
-html body .nx-narr::after{content:''; display:block; clear:both; width:90px; height:12px; margin:30px auto 0; background:radial-gradient(circle, var(--vc, #e8732c) 0 3.5px, transparent 4px) 0 50% / 30px 12px repeat-x; opacity:.75}
+html body .nx-narr::after{content:''; display:block; clear:both; width:90px; height:12px; margin:30px auto 0; background:radial-gradient(circle, var(--vc, #e8732c) 0 3.5px, transparent 4px) 0 50% / 30px 12px repeat-x; opacity:.7}
 /* la risposta rapida: lo stesso foglio */
-html body#topic.nx-game .container .fast, html body#topic.nx-game .container .wg-qr{background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-  #0f0f0f!important}
-@media (max-width:760px){html body#topic.nx-game .topic li.post tr.center>td.right{padding:26px 20px 22px!important} html body .nx-dc{width:66px; height:66px} html body .nx-dc b{font-size:46px!important}}
+html body#topic.nx-game .container .fast, html body#topic.nx-game .container .wg-qr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M5 29V5h24v20H11V11h12v8h-6' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 34px 34px, #101010!important}
+html.wg-light body#topic.nx-game .container .fast, html.wg-light body#topic.nx-game .container .wg-qr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M5 29V5h24v20H11V11h12v8h-6' fill='none' stroke='%23000000' stroke-opacity='.035' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 34px 34px, #ffffff!important}
+@media (max-width:760px){html body#topic.nx-game .topic li.post tr.center>td.right{padding:26px 20px 22px!important} html body .nx-dc{width:52px; height:52px} html body .nx-dc b{font-size:33px!important} html body#topic .topic .nx-narr.nx-narr.nx-narr{font-size:18px!important}}
 html body .container .fast, html body .container .wg-qr{max-width:var(--nx-w)!important; margin-left:auto!important; margin-right:auto!important; box-sizing:border-box}
-html body .nx-narr .nx-dlg .av-say, html body .nx-narr .av-say{color:color-mix(in srgb, var(--vc, #e8732c) 72%, #ffffff)!important; font-weight:600; font-style:normal}
-html.wg-light body .nx-narr .nx-dlg .av-say, html.wg-light body .nx-narr .av-say, html.wg-light body .nx-narr .nx-dlg{color:color-mix(in srgb, var(--vc, #c95a17) 88%, #000000)!important; text-shadow:none}
+
+/* la barra del post: tutte icone, tutte allineate */
+html body#topic .topic li.post .al3-pbar .al3-edited{display:inline-grid!important; place-items:center; width:26px!important; height:26px!important; margin:0!important; font-size:0!important; line-height:0!important; vertical-align:middle}
+html body#topic .topic li.post .al3-pbar :is(.al3-edited, .al3-pbtn, .nx-pc) svg{display:block!important; width:15px!important; height:15px!important; margin:0!important}
+html body#topic .topic li.post .al3-pbar a.al3-pcount.nx-pc{display:inline-grid!important; place-items:center; width:26px!important; height:26px!important; margin:0!important; padding:0!important; font-size:0!important; line-height:0!important; letter-spacing:0!important; color:var(--muted)!important; text-decoration:none!important; cursor:default}
+html body#topic .topic li.post .al3-pbar a.al3-pcount.nx-pc:hover{color:var(--acc)!important}
+html body#topic .topic li.post .al3-pbar .al3-edited:not(.is-on){color:var(--muted)!important}
+html body#topic .topic li.post .al3-pbar-r{gap:2px!important}
+
+/* l'intestazione della discussione: piu' piccola, senza foto */
+html body#topic .topic .av-thead.av-thead td.mback_center.mback_center::before, html body#topic .topic.has-img .av-thead.av-thead td.mback_center.mback_center::before{display:none!important; content:none!important; background:none!important}
+html body#topic .topic .av-thead.av-thead td.mback_center.mback_center{height:auto!important; min-height:0!important; padding:24px 30px 22px!important; vertical-align:middle!important; border-left:3px solid var(--acc)!important}
+html body#topic .topic .av-thead.av-thead .mtitle.mtitle{min-height:0!important; gap:8px!important}
+html body#topic .topic .av-thead.av-thead .mtitle.mtitle h1{font:900 clamp(22px, 2.3vw, 30px)/1.08 var(--f-serif)!important; text-shadow:2px 2px 0 rgba(var(--acc-rgb), .4)!important; max-width:900px}
+html body#topic .topic .av-thead.av-thead .mtitle.mtitle>h2.mdesc{margin-top:2px!important}
+
+/* =====================================================================
+   v8.5 - IL TELEFONO: I MESSAGGI COME UNA CHAT
+   ===================================================================== */
+html.nx-fr-falo .nx-falo-root ol#tagObject{gap:2px; padding:12px 12px 10px!important; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M5 29V5h24v20H11V11h12v8h-6' fill='none' stroke='%23ffffff' stroke-opacity='.028' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 34px 34px, #0c0c0c!important; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.12) transparent}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm{position:relative; display:grid!important; grid-template-columns:28px fit-content(236px) minmax(0, 1fr)!important; grid-template-rows:auto auto auto auto!important; grid-template-areas:"day day day" "ava name ." "ava msg ." "ava meta ."!important; justify-content:stretch; align-items:start; column-gap:8px!important; row-gap:0!important; margin:8px 0 0!important; padding:0!important; border:0!important; background:none!important; list-style:none!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-cont{margin-top:2px!important}
+/* la nuvoletta */
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm::before{content:''!important; display:block!important; grid-column:2; grid-row:2 / 5; align-self:stretch!important; justify-self:stretch!important; z-index:0; background:#1f1f1f; border:1px solid rgba(255,255,255,.06); border-radius:18px 18px 18px 6px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-next::before{border-bottom-left-radius:18px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-cont::before{border-top-left-radius:6px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>*{position:relative; z-index:1}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.wg-ava{grid-area:ava; grid-row:2 / 5; align-self:end; width:28px!important; height:28px!important; margin:0!important; border:0!important; border-radius:50%!important; overflow:hidden}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.wg-ava img{width:100%!important; height:100%!important; object-fit:cover; border-radius:50%!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-next>.wg-ava{visibility:hidden}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.nickname{grid-area:name; justify-self:start; margin:0!important; padding:8px 13px 0!important; font:700 9.5px/1.2 'Space Mono', monospace!important; letter-spacing:.06em!important; text-transform:uppercase; color:#f2955a!important; text-decoration:none!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-cont>.nickname{display:none!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.tmsg{grid-area:msg; justify-self:stretch; max-width:none!important; margin:0!important; padding:3px 13px 0!important; border:0!important; border-radius:0!important; background:none!important; font:400 14px/1.42 'Source Sans 3', sans-serif!important; color:#ececec!important; overflow-wrap:break-word}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-cont>.tmsg{padding-top:8px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.tmsg a{color:#f2955a!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.tmsg img{max-width:100%; height:auto; vertical-align:middle}
+/* ora in basso a destra, strumenti di moderazione solo al passaggio */
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.when{grid-area:meta; justify-self:end; margin:0!important; padding:3px 12px 7px!important; font:400 9px/1 'Space Mono', monospace!important; letter-spacing:.03em; color:rgba(255,255,255,.42)!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>img{grid-area:meta; justify-self:start; align-self:center; margin:0 0 4px 13px!important; opacity:0; transition:opacity .2s}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>a:not(.nickname){grid-area:meta; justify-self:start; align-self:center; margin:0 0 4px 28px!important; font:700 8px/1 'Space Mono', monospace!important; color:rgba(255,255,255,.45)!important; opacity:0; transition:opacity .2s}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm:hover>img, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm:hover>a:not(.nickname){opacity:.75}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>:is(.tsep, br){display:none!important}
+/* i miei messaggi: a destra, nel colore del Campo */
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me{grid-template-columns:minmax(0, 1fr) fit-content(250px)!important; grid-template-areas:"day day" ". name" ". msg" ". meta"!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me::before{grid-column:2; background:#e8732c; border-color:transparent; border-radius:18px 18px 6px 18px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me.nx-next::before{border-bottom-right-radius:18px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me.nx-cont::before{border-top-left-radius:18px!important; border-top-right-radius:6px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.wg-ava, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.nickname{display:none!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.tmsg{padding-top:8px!important; color:#170b03!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.tmsg a{color:#170b03!important; text-decoration:underline!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.when{color:rgba(23,11,3,.6)!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>img{grid-column:2; grid-row:4}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>a:not(.nickname){grid-column:2; grid-row:4; color:rgba(23,11,3,.7)!important}
+/* il giorno, al centro, sopra il primo messaggio */
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm::after{content:none; grid-area:day}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-dayfirst::after{content:attr(data-day)!important; display:block!important; justify-self:center; margin:10px 0 10px; padding:5px 11px; border-radius:999px!important; background:rgba(255,255,255,.07); font:700 8.5px/1 'Space Mono', monospace; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.55)}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-dayfirst{margin-top:4px!important}

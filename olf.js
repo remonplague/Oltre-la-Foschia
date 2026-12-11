@@ -8822,13 +8822,59 @@ var WG_CONFIG = {
         if (liftN++ < 80) setTimeout(lift, 150);
         return;
       }
-      if (d.querySelector(".nx-falo-root")) return;
+      if (d.querySelector(".nx-falo-root")) return chatInit();
       var root = d.createElement("div");
       root.className = "nx-falo-root";
       d.body.insertBefore(root, d.body.firstChild);
       root.appendChild(hub);
       d.documentElement.classList.add("nx-fr-ok");
+      chatInit();
     };
+    /* NX-CHAT-START: i messaggi del telefono come una chat */
+    var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    var chatPaint = function () {
+      var ol = d.getElementById("tagObject");
+      if (!ol || !ol.querySelector("li.wg-tm:not([data-nxp])")) return;
+      /* la lista e' dalla piu' recente: la giro per leggerla in ordine */
+      var items = Array.prototype.slice.call(ol.querySelectorAll("li.wg-tm")).reverse(),
+        info = items.map(function (li) {
+          var w = li.querySelector(".when"),
+            nk = li.querySelector(".nickname"),
+            full = w ? w.getAttribute("data-nxw") || w.textContent.trim() : "";
+          if (w && !w.getAttribute("data-nxw")) {
+            w.setAttribute("data-nxw", full);
+            w.setAttribute("title", full);
+            var tm = full.match(/(\d{1,2}[:.]\d{2})\s*$/);
+            if (tm) w.textContent = tm[1];
+          }
+          var dm = full.match(/^(\d{1,2})\/(\d{1,2})(?:\/\d+)?\s/),
+            day = dm ? dm[1] + " " + (MESI[+dm[2] - 1] || dm[2]) : /^\d{1,2}[:.]\d{2}$/.test(full) ? "oggi" : "";
+          return { li: li, who: nk ? nk.textContent.trim() : "", day: day };
+        });
+      info.forEach(function (x, i) {
+        var p = info[i - 1],
+          n = info[i + 1],
+          first = !!x.day && (!p || p.day !== x.day);
+        x.li.setAttribute("data-nxp", "1");
+        x.li.classList.toggle("nx-dayfirst", first);
+        if (first) x.li.setAttribute("data-day", x.day);
+        else x.li.removeAttribute("data-day");
+        x.li.classList.toggle("nx-cont", !first && !!(p && p.who === x.who && p.day === x.day));
+        x.li.classList.toggle("nx-next", !!(n && n.who === x.who && n.day === x.day && n.day !== "" && !(n.day !== x.day)));
+      });
+    };
+    var chatInit = function () {
+      var root = d.querySelector(".nx-falo-root");
+      if (!root || root.getAttribute("data-nxchat")) return;
+      root.setAttribute("data-nxchat", "1");
+      chatPaint();
+      setTimeout(chatPaint, 600);
+      if (window.MutationObserver)
+        new MutationObserver(function () {
+          chatPaint();
+        }).observe(root, { childList: true, subtree: true });
+    };
+    /* NX-CHAT-END */
     if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", lift);
     else lift();
     d.addEventListener(
@@ -9912,6 +9958,7 @@ var WG_CONFIG = {
   function narrate() {
     if (d.body.id !== "topic" || !gameTopic()) return;
     d.body.classList.add("nx-game");
+    narrFonts();
     var waiting = false;
     qa("li.post").forEach(function (li) {
       if (li.getAttribute("data-nxn")) return;
@@ -9981,6 +10028,51 @@ var WG_CONFIG = {
       cell.classList.add("nx-narr");
     });
     if (waiting && narrN++ < 20) setTimeout(narrate, 250);
+  }
+
+  /* ---------- i caratteri del racconto (solo dove servono) ---------- */
+  function narrFonts() {
+    if (d.getElementById("nx-f-narr")) return;
+    var l = d.createElement("link");
+    l.id = "nx-f-narr";
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel+Decorative:wght@700&display=swap";
+    d.head.appendChild(l);
+  }
+
+  /* ---------- il colore del genitore divino anche dove serve in rgb ---------- */
+  function hexRgb(c) {
+    var m = String(c || "").trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!m) return "";
+    var h = m[1];
+    if (h.length === 3) h = h.replace(/./g, "$&$&");
+    return [0, 2, 4]
+      .map(function (i) {
+        return parseInt(h.substr(i, 2), 16);
+      })
+      .join(",");
+  }
+  function godAcc() {
+    qa(".al-pc, .al3-sheet, body.nx-game li.post").forEach(function (e) {
+      var r = hexRgb(e.style.getPropertyValue("--vc") || getComputedStyle(e).getPropertyValue("--vc"));
+      if (r && e.getAttribute("data-nxrgb") !== r) {
+        e.style.setProperty("--acc-rgb", r);
+        e.setAttribute("data-nxrgb", r);
+      }
+    });
+  }
+
+  /* ---------- il conteggio dei caratteri diventa un'icona ---------- */
+  function pcount() {
+    qa(".al3-pbar a.al3-pcount:not(.nx-pc)").forEach(function (a) {
+      var n = (a.textContent.match(/[\d.]+/) || [""])[0];
+      a.classList.add("nx-pc");
+      a.removeAttribute("title");
+      a.setAttribute("data-av-tip", "Lunghezza|" + (n ? n + " caratteri" : "caratteri"));
+      a.setAttribute("aria-label", (n || "") + " caratteri");
+      a.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10.5h16M4 15h10M4 19.5h6"/><path d="M17 15.5l2.5 4 2.5-4"/></svg>';
+    });
   }
 
   /* ---------- in fondo: la firma subito dopo il sito, la pubblicita' per ultima ---------- */
@@ -10067,6 +10159,13 @@ var WG_CONFIG = {
     } catch (e) {}
     try {
       narrate();
+    } catch (e) {}
+    try {
+      pcount();
+      godAcc();
+      setTimeout(godAcc, 700);
+      setTimeout(godAcc, 2000);
+      setTimeout(godAcc, 4500);
     } catch (e) {}
     try {
       prestavolti();
