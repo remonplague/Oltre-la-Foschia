@@ -371,12 +371,18 @@ var WG_CONFIG = {
     c = c || {};
     var th = themes(c),
       top = "";
+    var dr = snum(c.dracme);
     CONTI.forEach(function (k) {
       var n = snum(c[k[0]]);
       if (isNaN(n)) return;
+      if (!small && k[0] === "dracme") return;
       top += '<div class="olf-ct"><b>' + n + "</b><span>" + k[1] + "</span></div>";
     });
-    if (!th.length && !top) return "";
+    if (!th.length && !top && isNaN(dr)) return "";
+    /* nella scheda le dracme stanno a parte: una moneta d'oro con il conto */
+    var coin = !small && !isNaN(dr)
+      ? '<div class="olf-dr" title="Dracme d\u2019oro"><span class="olf-dr-coin" aria-hidden="true"><i>\u0394</i></span><span class="olf-dr-t"><b>' + dr + "</b><small>dracme d\u2019oro<br>nella borsa</small></span></div>"
+      : "";
     var s = th.filter(function (t) {
         return t.k === "s";
       }).length,
@@ -432,7 +438,9 @@ var WG_CONFIG = {
           return "<i>" + mesc(x) + "</i>";
         }).join("") + "</div>"
       : "";
-    return '<div class="olf-stats olf-mist' + (small ? "" : " is-big") + '">' + (top ? '<div class="olf-cts">' + top + "</div>" : "") + meter + body + st + "</div>";
+    var head = top ? '<div class="olf-cts">' + top + "</div>" : "";
+    if (coin) head = '<div class="olf-top">' + head + coin + "</div>";
+    return '<div class="olf-stats olf-mist' + (small ? "" : " is-big") + '">' + head + meter + body + st + "</div>";
   }
   function fatigue() {
     return "";
@@ -8798,6 +8806,43 @@ var WG_CONFIG = {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* il cellulare: dentro la sua finestra la home mostra solo la chat del falo' */
+  var FRAMED = false;
+  try {
+    FRAMED = window.self !== window.top;
+  } catch (e) {
+    FRAMED = true;
+  }
+  if (FRAMED && /[?&]olf=falo(&|$)/.test(location.search)) {
+    d.documentElement.classList.add("nx-fr-falo");
+    var liftN = 0;
+    var lift = function () {
+      var hub = d.querySelector(".nx-falo-src .wg-hub") || d.querySelector(".wg-hub");
+      if (!hub || !q(".tag", hub) || !d.body) {
+        if (liftN++ < 80) setTimeout(lift, 150);
+        return;
+      }
+      if (d.querySelector(".nx-falo-root")) return;
+      var root = d.createElement("div");
+      root.className = "nx-falo-root";
+      d.body.insertBefore(root, d.body.firstChild);
+      root.appendChild(hub);
+      d.documentElement.classList.add("nx-fr-ok");
+    };
+    if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", lift);
+    else lift();
+    d.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        var h = a.getAttribute("href") || "";
+        if (!h || h.charAt(0) === "#" || /^javascript:/i.test(h)) return;
+        a.target = "_top";
+      },
+      true,
+    );
+  }
   function svg(p) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>';
   }
@@ -9006,7 +9051,14 @@ var WG_CONFIG = {
     var camp = d.getElementById("nx-camp"),
       board = q(".board");
     if (camp && board && board.parentNode) board.parentNode.insertBefore(camp, board.nextSibling);
+    var sc = q(".nx-scroll", box);
+    if (sc)
+      sc.addEventListener("click", function () {
+        var to = q(".nx-dash", box) || q(".board");
+        if (to) window.scrollTo({ top: to.getBoundingClientRect().top + window.pageYOffset - 46, behavior: "smooth" });
+      });
     latest();
+    ldOff();
     gods();
     me();
     census();
@@ -9021,6 +9073,7 @@ var WG_CONFIG = {
     } catch (e) {}
     if (hit && hit.t > Date.now() - 18e4) {
       fire(hit.a);
+      ldPaint("ldgame", (hit.l || []).slice(0, 5));
       return paint(hit.l);
     }
     var secs = (C.turnSections || []).slice(0, 16);
@@ -9053,6 +9106,7 @@ var WG_CONFIG = {
       } catch (e) {}
       fire(act);
       paint(all);
+      ldPaint("ldgame", all.slice(0, 5));
     });
     function paint(l) {
       if (!l || !l.length) {
@@ -9087,6 +9141,62 @@ var WG_CONFIG = {
     set2("fireh", m.toFixed(1).replace(".", ",") + " <small>m</small>");
     set2("firemood", "<b>" + moods[0] + "</b> " + moods[1]);
     set2("fireact", act + (act === 1 ? " giocata mossa" : " giocate mosse") + " in settimana");
+  }
+  /* le ultime discussioni in fondo alla home: dal Campo (gioco) e dal forum (fuori gioco) */
+  var OFF = ["65116536", "65116537", "65116538", "65123249", "65123250", "65123251", "65123252", "65123267", "65123268"];
+  function secName(f) {
+    var a = q('.board a[href*="f=' + f + '"]');
+    return a ? a.textContent.trim() : "";
+  }
+  function ldPaint(k, l) {
+    var el = q('[data-nx="' + k + '"]');
+    if (!el) return;
+    if (!l || !l.length) {
+      el.innerHTML = '<p class="nx-empty">Ancora nessuna discussione.</p>';
+      return;
+    }
+    el.innerHTML = l
+      .map(function (x, i) {
+        var nm = secName(x.f);
+        return (
+          '<a class="nx-ld-r" href="/?t=' + esc(x.id) + '&amp;view=getnewpost"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(x.t) + "</b><small>" +
+          (nm ? "<em>" + esc(nm) + "</em> &middot; " : "") + esc(x.who) + " &middot; " + esc(ago(x.when)) + "</small></span>" + arrow() + "</a>"
+        );
+      })
+      .join("");
+  }
+  function ldOff() {
+    if (!q('[data-nx="ldoff"]')) return;
+    var hit = null;
+    try {
+      hit = JSON.parse(sessionStorage.getItem("nx-ldoff1") || "null");
+    } catch (e) {}
+    if (hit && hit.t > Date.now() - 18e4) return ldPaint("ldoff", hit.l);
+    Promise.all(
+      OFF.map(function (f) {
+        return api("/api.php?f=" + f)
+          .then(function (j) {
+            return (j.threads || []).map(function (x) {
+              var inf = x.info || {},
+                l = inf.last || inf.start || {};
+              return { id: x.id, t: unHtml(x.title), who: l.name || "", when: l.date || "", f: f };
+            });
+          })
+          .catch(function () {
+            return [];
+          });
+      }),
+    ).then(function (ls) {
+      var all = [].concat.apply([], ls);
+      all.sort(function (a, b) {
+        return Date.parse(b.when || 0) - Date.parse(a.when || 0);
+      });
+      all = all.slice(0, 5);
+      try {
+        sessionStorage.setItem("nx-ldoff1", JSON.stringify({ t: Date.now(), l: all }));
+      } catch (e) {}
+      ldPaint("ldoff", all);
+    });
   }
   function set2(k, h) {
     qa('[data-nx="' + k + '"]').forEach(function (e) {
@@ -9466,6 +9576,338 @@ var WG_CONFIG = {
     });
   }
 
+  /* =====================================================================
+     GLI STRUMENTI: calendario e cellulare nella barra, "Con chi entri?",
+     i puntini di navigazione, le informazioni della discussione
+     ===================================================================== */
+  function icon(path, sw) {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+  }
+  function railTools() {
+    var r = q("nav.wg-rail"),
+      list = r && q(".wg-rail-list", r);
+    if (!list || q(".nx-tools", list)) return;
+    var g = d.createElement("span");
+    g.className = "wg-rail-group nx-tools";
+    g.textContent = "Strumenti";
+    list.appendChild(g);
+    function tool(cls, label, path, fn) {
+      var b = d.createElement("button");
+      b.type = "button";
+      b.className = "wg-rail-item " + cls;
+      b.setAttribute("title", label);
+      b.innerHTML = '<span class="wg-rail-ico">' + icon(path) + '</span><span class="wg-rail-label">' + label + "</span>";
+      b.addEventListener("click", fn);
+      list.appendChild(b);
+      return b;
+    }
+    tool("nx-cal-btn", "Calendario delle giocate", "M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9M10 18h4", function (e) {
+      e.preventDefault();
+      var t = q(".wg-topbar .al-tt-btn");
+      if (t) t.click();
+      else location.hash = "#calendario";
+    });
+    tool("nx-phone-btn", "Il cellulare del Campo", "M8 2.5h8a1.6 1.6 0 0 1 1.6 1.6v15.8a1.6 1.6 0 0 1-1.6 1.6H8a1.6 1.6 0 0 1-1.6-1.6V4.1A1.6 1.6 0 0 1 8 2.5zM10.5 18.4h3M10.2 5.2h3.6", function (e) {
+      e.preventDefault();
+      phone();
+    });
+  }
+
+  /* ---------- il cellulare del Campo: la chat del falo' ovunque ---------- */
+  var phoneBox = null;
+  function nyTime() {
+    try {
+      return new Intl.DateTimeFormat("it-IT", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date());
+    } catch (e) {
+      return "";
+    }
+  }
+  function phone() {
+    if (phoneBox) {
+      var on = !phoneBox.classList.contains("is-on");
+      phoneBox.classList.toggle("is-on", on);
+      return;
+    }
+    phoneBox = d.createElement("div");
+    phoneBox.className = "nx-phone";
+    phoneBox.innerHTML =
+      '<div class="nx-ph-bg" data-x="1"></div><div class="nx-ph" role="dialog" aria-label="Il cellulare del Campo">' +
+      '<div class="nx-ph-st"><span data-ph="t">' + nyTime() + '</span><span class="nx-ph-notch" aria-hidden="true"></span><span class="nx-ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i><em>Foschia</em></span></div>' +
+      '<header class="nx-ph-h"><span class="nx-ph-av" aria-hidden="true">' + icon("M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z", 1.6) + '</span><div><b>Il fal&ograve;</b><small>la chat del Campo &middot; Long Island</small></div><button type="button" class="nx-ph-x" data-x="1" aria-label="Chiudi">&times;</button></header>' +
+      '<p class="nx-ph-warn">Ogni messaggio attira un mostro. Scrivi con moderazione.</p>' +
+      '<div class="nx-ph-scr"><iframe title="Il fal&ograve;" src="/?olf=falo"></iframe><div class="nx-ph-load"><i></i>La Foschia si dirada&hellip;</div></div>' +
+      '<div class="nx-ph-bar" aria-hidden="true"></div></div>';
+    d.body.appendChild(phoneBox);
+    var fr = q("iframe", phoneBox);
+    fr.addEventListener("load", function () {
+      var tries = 0;
+      (function ok() {
+        var ready = false;
+        try {
+          ready = fr.contentDocument.documentElement.classList.contains("nx-fr-ok");
+        } catch (e) {
+          ready = true;
+        }
+        if (ready || tries++ > 40) phoneBox.classList.add("is-ready");
+        else setTimeout(ok, 150);
+      })();
+    });
+    phoneBox.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("[data-x]")) phoneBox.classList.remove("is-on");
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && phoneBox) phoneBox.classList.remove("is-on");
+    });
+    setInterval(function () {
+      var t = q('[data-ph="t"]', phoneBox);
+      if (t) t.textContent = nyTime();
+    }, 30000);
+    requestAnimationFrame(function () {
+      phoneBox.classList.add("is-on");
+    });
+  }
+
+  /* ---------- "Con chi entri?": il personaggio si sceglie come un ingresso ---------- */
+  function kinds(c) {
+    var out = [];
+    for (var i = 1; i <= 4; i++) {
+      var t = String((c && c["tema" + i]) || "");
+      if (t) out.push(/^\s*(sangue|mito)/i.test(t) ? "s" : "v");
+    }
+    return out;
+  }
+  var entraBox = null;
+  function entra(auto) {
+    if (entraBox || !window.OLF_PG) return;
+    if (!W || !W.myId || !W.myId()) {
+      location.href = "/?act=Login";
+      return;
+    }
+    window.OLF_PG.mine().then(function (list) {
+      if (entraBox) return;
+      var P = window.OLF_PG,
+        cur = P.current(list),
+        ok = list.filter(function (c) {
+          return c.sheet && c.sheet.ok;
+        }),
+        pend = list.filter(function (c) {
+          return !(c.sheet && c.sheet.ok);
+        }),
+        place = ((q(".wg-sec-head h2") || q(".container > .nav a:last-of-type") || {}).textContent || "").trim();
+      var cards = ok
+        .map(function (c) {
+          var v = vOf(c),
+            ks = kinds(c);
+          return (
+            '<button type="button" class="nx-en-c' + (cur && cur.t === c.t ? " is-on" : "") + '" data-t="' + esc(c.t) + '" style="--vc:' + esc(v.c || "") + '">' +
+            '<span class="nx-en-pic"' + bg(c.ritratto) + '><i class="nx-en-tag">In gioco</i></span>' +
+            '<span class="nx-en-b"><small>' + esc(v.kanji ? "Casa " + v.kanji : "Il Campo") + "</small><b>" + esc(c.nome) + "</b><em>" + esc(window.olfSub ? window.olfSub(c, v) : v.name || "") + "</em>" +
+            (ks.length ? '<span class="nx-en-mv">' + ks.map(function (k) {
+              return '<i class="is-' + k + '"></i>';
+            }).join("") + "</span>" : "") +
+            "</span></button>"
+          );
+        })
+        .join("");
+      cards += pend
+        .map(function (c) {
+          return '<a class="nx-en-c is-pend" href="/?t=' + esc(c.t) + '"><span class="nx-en-pic"' + bg(c.ritratto) + '></span><span class="nx-en-b"><small>In attesa del segno</small><b>' + esc(c.nome) + "</b><em>scheda in revisione</em></span></a>";
+        })
+        .join("");
+      if (list.length < (P.LIMIT || 3))
+        cards += '<a class="nx-en-c is-new" href="/?f=' + esc((C.sheetSections || [])[1] || "65123250") + '"><span class="nx-en-pic"><i>+</i></span><span class="nx-en-b"><small>Posto libero</small><b>Nuovo semidio</b><em>scrivi una scheda</em></span></a>';
+      entraBox = d.createElement("div");
+      entraBox.className = "nx-entra";
+      entraBox.setAttribute("role", "dialog");
+      entraBox.setAttribute("aria-modal", "true");
+      entraBox.setAttribute("aria-labelledby", "nx-entra-t");
+      entraBox.innerHTML =
+        '<div class="nx-en-bg" data-x="1"></div><div class="nx-en-card"><button type="button" class="nx-en-x" data-x="1" aria-label="Chiudi">&times;</button>' +
+        '<header><span class="nx-en-k">' + (auto && place ? "Stai entrando in &middot; " + esc(place) : "Il confine del Campo") + '</span><h2 id="nx-entra-t">Con chi entri?</h2>' +
+        "<p>Scegli il semidio con cui giocare: ritratto, Casa e temi lo seguono in ogni post che scrivi.</p></header>" +
+        '<div class="nx-en-l">' + (cards || '<p class="nx-empty">Non hai ancora un semidio.</p>') + "</div>" +
+        '<footer><span>' + list.length + " di " + (P.LIMIT || 3) + ' personaggi</span><a href="/?f=65123283">Schedario' + arrow() + "</a></footer></div>";
+      d.body.appendChild(entraBox);
+      requestAnimationFrame(function () {
+        entraBox.classList.add("is-on");
+      });
+      function close() {
+        if (!entraBox) return;
+        var b = entraBox;
+        entraBox = null;
+        b.classList.remove("is-on");
+        setTimeout(function () {
+          b.parentNode && b.parentNode.removeChild(b);
+        }, 350);
+      }
+      entraBox.addEventListener("click", function (e) {
+        if (e.target.closest("[data-x]")) return close();
+        var c = e.target.closest("button.nx-en-c[data-t]");
+        if (!c) return;
+        qa(".nx-en-c", entraBox).forEach(function (x) {
+          x.classList.remove("is-on");
+        });
+        c.classList.add("is-on", "is-pick");
+        P.setCurrent(c.getAttribute("data-t"));
+        var nm = (q(".nx-en-b b", c) || {}).textContent || "";
+        setTimeout(function () {
+          close();
+          toast("Ora giochi come <b>" + esc(nm) + "</b>");
+        }, 520);
+      });
+      d.addEventListener("keydown", function esc1(e) {
+        if (e.key === "Escape") {
+          close();
+          d.removeEventListener("keydown", esc1);
+        }
+      });
+    });
+  }
+  function toast(h) {
+    var t = d.createElement("div");
+    t.className = "nx-toast";
+    t.innerHTML = h;
+    d.body.appendChild(t);
+    requestAnimationFrame(function () {
+      t.classList.add("is-on");
+    });
+    setTimeout(function () {
+      t.classList.remove("is-on");
+      setTimeout(function () {
+        t.parentNode && t.parentNode.removeChild(t);
+      }, 400);
+    }, 2600);
+  }
+  function entraInit() {
+    if (entraInit.done || !window.OLF_PG) return;
+    entraInit.done = 1;
+    d.addEventListener(
+      "click",
+      function (e) {
+        var b = e.target.closest ? e.target.closest(".olf-who-btn") : null;
+        if (!b) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        entra(false);
+      },
+      true,
+    );
+    var f = (location.search.match(/[?&]f=(\d+)/) || [])[1];
+    if (d.body.id === "forum" && f && (C.turnSections || []).indexOf(f) > -1 && W && W.myId && W.myId()) {
+      var k = "nx-entra-" + f;
+      try {
+        if (sessionStorage.getItem(k)) return;
+        sessionStorage.setItem(k, "1");
+      } catch (e) {
+        return;
+      }
+      window.OLF_PG.mine().then(function (l) {
+        if (l.filter(function (c) {
+          return c.sheet && c.sheet.ok;
+        }).length > 1) entra(true);
+      });
+    }
+  }
+
+  /* ---------- i puntini a destra: dalla testata alle statistiche ---------- */
+  function dots() {
+    if (d.body.id !== "board" || q(".nx-dots") || !q("#nx-home")) return;
+    var T = [];
+    var hero = q("#nx-home .nx-hero");
+    if (hero) T.push([hero, "Oltre la Foschia"]);
+    var dash = q("#nx-home .nx-dash");
+    if (dash) T.push([dash, "Il Campo oggi"]);
+    qa(".board > li.skin_tbl[data-nxc]").forEach(function (c) {
+      var h = q(".nx-ch h2", c),
+        l = q(".nx-cl", c);
+      T.push([c, (l ? l.textContent + " · " : "") + (h ? h.textContent : "")]);
+    });
+    var camp = q("#nx-camp");
+    if (camp) T.push([camp, "Il Campo stasera"]);
+    var reg = q("#al-registry");
+    if (reg) T.push([reg, "Lo stato del Campo"]);
+    if (T.length < 3) return;
+    var nav = d.createElement("nav");
+    nav.className = "nx-dots";
+    nav.setAttribute("aria-label", "Vai a");
+    nav.innerHTML = T.map(function (t, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="' + esc(t[1]) + '"><i></i><span>' + esc(t[1]) + "</span></button>";
+    }).join("");
+    d.body.appendChild(nav);
+    var btns = qa("button", nav);
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-i]") : null;
+      if (!b) return;
+      var el = T[+b.getAttribute("data-i")][0];
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 52), behavior: "smooth" });
+    });
+    function spy() {
+      var y = window.innerHeight * 0.38,
+        cur = 0;
+      T.forEach(function (t, i) {
+        if (t[0].getBoundingClientRect().top <= y) cur = i;
+      });
+      if (window.innerHeight + window.pageYOffset >= d.documentElement.scrollHeight - 4) cur = T.length - 1;
+      btns.forEach(function (b, i) {
+        b.classList.toggle("on", i === cur);
+      });
+    }
+    var raf = 0;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          spy();
+        });
+      },
+      { passive: true },
+    );
+    spy();
+  }
+
+  /* ---------- la discussione: risposte e visite in un'icona ---------- */
+  function tinfo() {
+    if (d.body.id !== "topic" || q(".nx-tinfo")) return;
+    var bar = q(".mainbg > .title.bottom"),
+      ns = q(".navsub.bottom");
+    if (!bar || !ns) return;
+    var left = q(".left", bar),
+      right = q(".right", bar),
+      txt = left ? left.textContent.replace(/\s+/g, " ").trim() : "",
+      m = txt.match(/(\d+)\s+rispost[ae]\s+dal\s+(.+?)\s+(\d+)\s+visit/i);
+    var el = d.createElement("div");
+    el.className = "nx-tinfo";
+    el.innerHTML =
+      '<button type="button" class="nx-tinfo-b" aria-label="Informazioni sulla discussione">' + icon("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6h.01", 1.8) + "</button>" +
+      '<div class="nx-tinfo-c" role="tooltip">' +
+      (m
+        ? '<div class="nx-tinfo-n"><div><b>' + m[1] + "</b><span>" + (m[1] === "1" ? "risposta" : "risposte") + "</span></div><div><b>" + m[3] + "</b><span>visite</span></div></div><p>Aperta il " + esc(m[2]) + "</p>"
+        : "<p>" + esc(txt) + "</p>") +
+      '<div class="nx-tinfo-l"></div></div>';
+    if (right)
+      qa("a", right).forEach(function (a) {
+        var c = a.cloneNode(true),
+          t = a.getAttribute("title");
+        if (t) c.insertAdjacentHTML("beforeend", "<span>" + esc(t) + "</span>");
+        q(".nx-tinfo-l", el).appendChild(c);
+      });
+    bar.classList.add("nx-hide");
+    var r = q(".right", ns);
+    if (r) ns.insertBefore(el, r);
+    else ns.appendChild(el);
+  }
+
+  /* ---------- in fondo: la firma subito dopo il sito, la pubblicita' per ultima ---------- */
+  function footer() {
+    var f = q(".nx-foot"),
+      ff = q("body > div.footer");
+    if (!f || !ff || f.getAttribute("data-nx")) return;
+    f.setAttribute("data-nx", "1");
+    ff.parentNode.insertBefore(f, ff);
+  }
+
   /* ---------- Prestavolti: la galleria si compone da sola dalle schede ---------- */
   function prestavolti() {
     if (d.body.id !== "forum" || !/[?&]f=65123251(&|$)/.test(location.search) || q(".nx-pv") || !window.OLF_PG) return;
@@ -9523,6 +9965,21 @@ var WG_CONFIG = {
     }
     try {
       home();
+    } catch (e) {}
+    try {
+      railTools();
+    } catch (e) {}
+    try {
+      entraInit();
+    } catch (e) {}
+    try {
+      dots();
+    } catch (e) {}
+    try {
+      tinfo();
+    } catch (e) {}
+    try {
+      footer();
     } catch (e) {}
     try {
       prestavolti();
