@@ -71,23 +71,30 @@ var WG_CONFIG = {
   banner: olfPhoto("1793910373096-5d13684e365e", 1800),
   banners: [],
   nav: [
-    { label: "Guida", href: "/?f=65116536", icon: "book" },
-    { label: "Le Case", href: "/?f=65123255", icon: "omega" },
+    { label: "Manuale", href: "/?f=65116537", icon: "olftomo" },
+    { label: "Le Case", href: "/?f=65123255", icon: "olfomega" },
   ],
   railLogo: "",
   rail: [
     { group: "Il Campo" },
-    { label: "Home", href: "/", icon: "home" },
-    { label: "Guida", href: "/?f=65116536", icon: "book" },
-    { label: "Le Case", href: "/?f=65123255", icon: "omega" },
+    { label: "Home", href: "/", icon: "olftempio" },
+    { label: "Manuale", href: "/?f=65116537", icon: "olftomo" },
+    { label: "Bacheche", href: "/?f=65116536", icon: "olfconca" },
+    { label: "Le Case", href: "/?f=65123255", icon: "olfomega" },
     { group: "Il gioco" },
-    { label: "Personaggi", href: "/?act=Members", icon: "users" },
-    { label: "Schedario", href: "/?f=65123283", icon: "scroll" },
-    { group: "Archivi" },
-    { label: "Giocate concluse", href: "/?f=65123269", icon: "archive" },
-    { label: "Bacheca", href: "/?f=65116536", icon: "bell" },
+    { label: "Personaggi", href: "/?act=Members", icon: "olfelmo" },
+    { label: "Schedario", href: "/?f=65123283", icon: "olfrotolo" },
+    { label: "La trama", href: "/?f=65123262", icon: "olffuso" },
   ],
   icons: {
+    /* la barra laterale: icone disegnate per il Campo */
+    olftempio: "M3 9.5 12 4l9 5.5M4.5 9.5h15M6.5 9.5V18M10.2 9.5V18M13.8 9.5V18M17.5 9.5V18M4 18h16M3 20.5h18",
+    olftomo: "M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20M7 9h2.5M7 12h2.5M14.5 9H17M14.5 12H17",
+    olfconca: "M4 15.5C4 9.5 8.5 5 14 5c3.5 0 6 2.4 6 5.5 0 4-3.3 6.5-7 6.5H9l-5 3zM9.5 11c1.2-1.8 3.4-2.6 5.4-2M9 14.2c2.2-.6 4.6-.3 6.4.9",
+    olfomega: "M4 20h5v-2.6A7.4 7.4 0 1 1 15 17.4V20h5",
+    olfelmo: "M6.5 20.5V12a5.5 5.5 0 0 1 11 0v8.5h-4V15h-3v5.5zM12 6.5V3M12 3c3.4 0 6.2 1.4 7.6 4M9.5 11.5h5",
+    olfrotolo: "M8 4h10v12.5a3.5 3.5 0 0 1-3.5 3.5H6a2 2 0 0 1-2-2v-1.5h9.5V18a2 2 0 0 0 4 0M8 4a2 2 0 0 0-2 2v10.5M10.5 8H15M10.5 11.5H15",
+    olffuso: "M8 3.5h8M8 20.5h8M9.5 3.5c0 4.2 5 4.2 5 8.5s-5 4.3-5 8.5M14.5 3.5c0 4.2-5 4.2-5 8.5s5 4.3 5 8.5",
     quill: "M20 4C12 4 7 9 5 18l-1 3M20 4c0 7-4 11-11 12M14 9l-5 5",
     castle: "M4 21V9l2-1V5h2v2h2V5h4v2h2V5h2v3l2 1v12M4 21h16M10 21v-5a2 2 0 0 1 4 0v5M8 12h.01M16 12h.01",
     banner: "M6 3v18M6 4h12l-3 4 3 4H6",
@@ -114,7 +121,7 @@ var WG_CONFIG = {
   hiddenSections: [],
   stripCategories: [],
   housesPage: "",
-  gameCategories: ["Campo Mezzosangue", "Il mondo dei mortali", "Oltre la Foschia"],
+  gameCategories: ["Campo Mezzosangue", "Il mondo dei mortali", "Oltre la Foschia", "La trama"],
   realmCategories: [],
   guideCategory: "",
   avatars: true,
@@ -127,7 +134,7 @@ var WG_CONFIG = {
     Readers: { acc: "#9AA19F", motto: "Lettori", icon: "eye" },
   },
   registryTopic: "",
-  doneSection: "65123269",
+  doneSection: "",
   sheetSections: ["65123249", "65123250"],
   /* quanti personaggi puo' avere un account (schede approvate e in revisione) */
   pgLimit: 3,
@@ -147,17 +154,18 @@ var WG_CONFIG = {
   ],
   /* gruppi di sezioni: sottotitolo e iniziale */
   catInfo: {
-    benvenuto: ["Primi passi oltre il confine", "B"],
+    benvenuto: ["Bacheche, manuale e alleanze", "B"],
     schedario: ["Schede, volti e legami", "S"],
     "campo mezzosangue": ["Long Island, oltre la Collina", "\u03a9"],
     "il mondo dei mortali": ["New York, dove la Foschia inganna", "M"],
     "oltre la foschia": ["Olimpo, Inferi e terre del mito", "O"],
+    "la trama": ["Imprese, profezie e fili del destino", "T"],
     "fuori dal gioco": ["Chiacchiere e archivio", "F"],
   },
   /* sezioni: colore, foto (Unsplash), citazione e come le vedono i mortali */
   sections: {
-    f65116536: { acc: "#E8913A", img: olfPhoto("1594026200204-a25bea256816"), quote: "Avvisi dalla Casa Grande. Leggere prima di lamentarsi col direttore.", mortal: "una bacheca di sughero con le offerte del mese" },
-    f65116537: { acc: "#E8913A", img: olfPhoto("1593283590172-adfce2adf213"), quote: "Ogni semidio ha una storia. Di solito comincia con un mostro in classe.", mortal: "un nuovo iscritto al campo estivo" },
+    f65116536: { acc: "#E8913A", img: olfPhoto("1594026200204-a25bea256816"), quote: "Annunci dalla Casa Grande, nuovi arrivi e assenze. Chi arriva al Campo si presenta qui.", mortal: "una bacheca di sughero con le offerte del mese" },
+    f65116537: { acc: "#E8913A", img: olfPhoto("1481627834876-b7833e8f5570"), quote: "Regolamento, ambientazione e sistema: tutto quello che Chirone vorrebbe che leggessi prima di fare danni.", mortal: "il regolamento del campo estivo, che nessuno legge" },
     f65116538: { acc: "#C9A15A", img: olfPhoto("1628250192999-1a9f14d64b17"), quote: "Anche gli eroi hanno bisogno di alleati. E di un passaggio in pegaso.", mortal: "un cavallo bianco. Niente ali. Proprio niente." },
     f65123283: { acc: "#D6A64A", img: olfPhoto("1672478384289-af60579cadd6"), quote: "Ogni semidio comincia da un foglio: nome, volto, e un dio che non risponde al telefono.", mortal: "la segreteria di un campo estivo" },
     f65123249: { acc: "#4CC9B0", img: olfPhoto("1672478384289-af60579cadd6"), quote: "Riconosciuti: il simbolo è apparso, non si torna indietro.", mortal: "ragazzi con l’ADHD e una sfortuna leggendaria" },
@@ -180,7 +188,6 @@ var WG_CONFIG = {
     f65123266: { acc: "#2FD3C1", img: olfPhoto("1765206609511-e227ffcbc915"), quote: "Altrove si perdono le navi. Qui si perdono gli eroi.", mortal: "il Triangolo delle Bermuda. Visto? Tutto spiegato." },
     f65123267: { acc: "#E8913A", img: olfPhoto("1475483768296-6163e08872a1"), quote: "Marshmallow, chiacchiere e teorie su chi verrà riconosciuto per primo.", mortal: "" },
     f65123268: { acc: "#FFC845", img: olfPhoto("1666816584311-ba40d5299760"), quote: "Tiro con l’arco, quiz e premi. Apollo approva.", mortal: "" },
-    f65123269: { acc: "#9AA19F", img: olfPhoto("1773017825019-b8d05f7eac4b"), quote: "Storie concluse, scolpite nel marmo.", mortal: "" },
   },
 };
 (function (c) {
@@ -311,44 +318,121 @@ var WG_CONFIG = {
     return "";
   }
   /* parti del sistema di gioco: vuote finche' il sistema non c'e' */
-  /* le Doti: sei valori da 1 a 5 e i contatori del Campo, sempre in vista sotto il ritratto */
-  var DOTI = [
-    ["forza", "FOR", "Forza", "muscoli e resistenza"],
-    ["agilita", "AGI", "Agilit\u00e0", "riflessi e velocit\u00e0"],
-    ["ingegno", "ING", "Ingegno", "astuzia e strategia"],
-    ["fascino", "FAS", "Fascino", "presenza e parola"],
-    ["sangue", "SAN", "Sangue divino", "forza dei poteri"],
-    ["foschia", "FOS", "Foschia", "vedere oltre il velo"],
-  ];
+  /* IL SISTEMA - City of Mist adattato. Quattro temi: Sangue (il mito del genitore divino) e Vita
+     (la vita mortale). Ogni tema ha i suoi tag di potere, una debolezza, un Mistero (Sangue) o
+     un'Identita' (Vita), e due tracce da 0 a 3: Attenzione (si cresce) e Crepa (si perde il tema). */
+  function mesc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x];
+    });
+  }
+  function mlist(s) {
+    return String(s || "")
+      .split(/\s*[,;]\s*/)
+      .map(function (x) {
+        return x.trim();
+      })
+      .filter(Boolean);
+  }
+  function themes(c) {
+    c = c || {};
+    var out = [];
+    for (var i = 1; i <= 4; i++) {
+      var t = String(c["tema" + i] || "").trim();
+      if (!t) continue;
+      var p = t.split(/\s*\|\s*/),
+        k = /sangue|mito|mythos/i.test(p[0]) ? "s" : "v",
+        tr = String(c["tr" + i] || "").match(/[0-9]+/g) || [];
+      out.push({
+        k: k,
+        book: p.length > 2 ? p[1] : "",
+        name: p.length > 1 ? p.slice(p.length > 2 ? 2 : 1).join(" | ") : p[0],
+        tags: mlist(c["tag" + i]),
+        deb: mlist(c["deb" + i]),
+        mis: String(c["mis" + i] || "").trim(),
+        att: Math.max(0, Math.min(3, +tr[0] || 0)),
+        cre: Math.max(0, Math.min(3, +tr[1] || 0)),
+      });
+    }
+    return out;
+  }
+  function pips(n, cls) {
+    var h = '<span class="olf-pp is-' + cls + '">';
+    for (var i = 1; i <= 3; i++) h += "<i" + (i <= n ? ' class="on"' : "") + "></i>";
+    return h + "</span>";
+  }
   var CONTI = [
     ["eta", "Et\u00e0"],
-    ["livello", "Livello"],
     ["estati", "Estati"],
     ["dracme", "Dracme"],
   ];
+  var RICHIAMO = ["nessuno", "debole", "medio", "forte", "fortissimo"];
   function statTiles(c, small) {
     c = c || {};
-    var any = 0,
-      top = "",
-      dt = "";
+    var th = themes(c),
+      top = "";
     CONTI.forEach(function (k) {
       var n = snum(c[k[0]]);
       if (isNaN(n)) return;
-      if (k[0] !== "eta") any++;
       top += '<div class="olf-ct"><b>' + n + "</b><span>" + k[1] + "</span></div>";
     });
-    DOTI.forEach(function (k) {
-      var n = snum(c[k[0]]);
-      if (isNaN(n)) return;
-      any++;
-      n = Math.max(0, Math.min(5, n));
-      var pips = "";
-      for (var i = 1; i <= 5; i++) pips += "<i" + (i <= n ? ' class="on"' : "") + "></i>";
-      dt +=
-        '<div class="olf-dt" title="' + k[2] + ": " + n + ' su 5"><span>' + (small ? k[1] : k[2] + "<small>" + k[3] + "</small>") + "</span><b>" + n + "</b><em>" + pips + "</em></div>";
-    });
-    if (!any) return "";
-    return '<div class="olf-stats' + (small ? "" : " is-big") + '">' + (top ? '<div class="olf-cts">' + top + "</div>" : "") + (dt ? '<div class="olf-dts">' + dt + "</div>" : "") + "</div>";
+    if (!th.length && !top) return "";
+    var s = th.filter(function (t) {
+        return t.k === "s";
+      }).length,
+      v = th.length - s;
+    var meter = th.length
+      ? '<div class="olf-mv" title="Sangue ' + s + " \u00b7 Vita " + v + '"><span class="olf-mv-b">' +
+        th
+          .map(function (t) {
+            return '<i class="is-' + t.k + '"></i>';
+          })
+          .join("") +
+        '</span><span class="olf-mv-t"><b>Sangue ' + s + "</b><i>/</i><b>Vita " + v + "</b>" +
+        (small ? "" : '<em>Richiamo dei mostri: ' + RICHIAMO[s] + "</em>") + "</span></div>"
+      : "";
+    var body = "";
+    if (small)
+      body = th.length
+        ? '<div class="olf-ths">' +
+          th
+            .map(function (t) {
+              return (
+                '<div class="olf-th is-' + t.k + '" title="' + mesc(t.name) + (t.tags.length ? ": " + mesc(t.tags.join(", ")) : "") + '">' +
+                '<span class="olf-th-k">' + (t.k === "s" ? "S" : "V") + '</span><span class="olf-th-n"><b>' + mesc(t.name) + "</b><small>" + mesc(t.book || (t.k === "s" ? "Sangue" : "Vita")) + "</small></span>" +
+                '<span class="olf-th-tr">' + pips(t.att, "a") + pips(t.cre, "c") + "</span></div>"
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
+    else
+      body = th.length
+        ? '<div class="olf-tcs">' +
+          th
+            .map(function (t) {
+              return (
+                '<article class="olf-tc is-' + t.k + '"><header><span class="olf-tc-k">' + (t.k === "s" ? "Sangue" : "Vita") + (t.book ? " \u00b7 " + mesc(t.book) : "") + "</span><h4>" + mesc(t.name) + "</h4></header>" +
+                (t.mis ? '<p class="olf-tc-m"><i>' + (t.k === "s" ? "Mistero" : "Identit\u00e0") + "</i>" + mesc(t.mis) + "</p>" : "") +
+                (t.tags.length ? '<ul class="olf-tc-tags">' + t.tags.map(function (x) {
+                  return "<li>" + mesc(x) + "</li>";
+                }).join("") + "</ul>" : "") +
+                (t.deb.length ? '<ul class="olf-tc-deb">' + t.deb.map(function (x) {
+                  return "<li>" + mesc(x) + "</li>";
+                }).join("") + "</ul>" : "") +
+                '<footer><span>Attenzione</span>' + pips(t.att, "a") + "<span>Crepa</span>" + pips(t.cre, "c") + "</footer></article>"
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
+    var stati = mlist(c.stati);
+    var st = stati.length
+      ? '<div class="olf-sts"><span>Stati</span>' + stati.map(function (x) {
+          return "<i>" + mesc(x) + "</i>";
+        }).join("") + "</div>"
+      : "";
+    return '<div class="olf-stats olf-mist' + (small ? "" : " is-big") + '">' + (top ? '<div class="olf-cts">' + top + "</div>" : "") + meter + body + st + "</div>";
   }
   function fatigue() {
     return "";
@@ -1751,15 +1835,29 @@ var WG_CONFIG = {
         stile: pick(F, "poteri", "potere", "doni", "dono"),
         atteggiamento: pick(F, "difetto fatale", "difetto", "temperamento"),
         eta: pick(F, "eta"),
-        forza: pick(F, "forza"),
-        agilita: pick(F, "agilita"),
-        ingegno: pick(F, "ingegno"),
-        fascino: pick(F, "fascino"),
-        sangue: pick(F, "sangue divino", "sangue"),
-        foschia: pick(F, "foschia"),
-        livello: pick(F, "livello"),
+        tema1: pick(F, "tema 1", "tema i"),
+        tag1: pick(F, "tag 1", "tag i"),
+        deb1: pick(F, "debolezza 1", "debolezza i"),
+        mis1: pick(F, "mistero 1", "identita 1", "mistero i", "identita i"),
+        tr1: pick(F, "tracce 1", "tracce i"),
+        tema2: pick(F, "tema 2", "tema ii"),
+        tag2: pick(F, "tag 2", "tag ii"),
+        deb2: pick(F, "debolezza 2", "debolezza ii"),
+        mis2: pick(F, "mistero 2", "identita 2", "mistero ii", "identita ii"),
+        tr2: pick(F, "tracce 2", "tracce ii"),
+        tema3: pick(F, "tema 3", "tema iii"),
+        tag3: pick(F, "tag 3", "tag iii"),
+        deb3: pick(F, "debolezza 3", "debolezza iii"),
+        mis3: pick(F, "mistero 3", "identita 3", "mistero iii", "identita iii"),
+        tr3: pick(F, "tracce 3", "tracce iii"),
+        tema4: pick(F, "tema 4", "tema iv"),
+        tag4: pick(F, "tag 4", "tag iv"),
+        deb4: pick(F, "debolezza 4", "debolezza iv"),
+        mis4: pick(F, "mistero 4", "identita 4", "mistero iv", "identita iv"),
+        tr4: pick(F, "tracce 4", "tracce iv"),
         estati: pick(F, "estati al campo", "estati"),
         dracme: pick(F, "dracme"),
+        stati: pick(F, "stati"),
       };
       var v = villageOf(c) || NONE,
         name = pick(F, "nome") || "Senza nome",
@@ -1810,7 +1908,7 @@ var WG_CONFIG = {
         esc(c.atteggiamento || "-") +
         "</p></div></div></div></div>";
       var doti = AL.statTiles(c, false);
-      if (doti) h += '<section class="al3-sh-sec olf-sh-doti"><h3 class="al-box-h">Le Doti</h3>' + doti + "</section>";
+      if (doti) h += '<section class="al3-sh-sec olf-sh-doti"><h3 class="al-box-h">Il mito e la vita</h3>' + doti + "</section>";
       var T = [
         ["aspetto", "Aspetto", "eye"],
         ["carattere", "Carattere", "heart"],
@@ -5017,15 +5115,29 @@ var WG_CONFIG = {
     ["stile", "Poteri"],
     ["atteggiamento", "Difetto fatale"],
     ["eta", "Et\u00e0"],
-    ["forza", "Forza"],
-    ["agilita", "Agilit\u00e0"],
-    ["ingegno", "Ingegno"],
-    ["fascino", "Fascino"],
-    ["sangue", "Sangue divino"],
-    ["foschia", "Foschia"],
-    ["livello", "Livello"],
+    ["tema1", "Tema 1"],
+    ["tag1", "Tag 1"],
+    ["deb1", "Debolezza 1"],
+    ["mis1", "Mistero 1"],
+    ["tr1", "Tracce 1"],
+    ["tema2", "Tema 2"],
+    ["tag2", "Tag 2"],
+    ["deb2", "Debolezza 2"],
+    ["mis2", "Mistero 2"],
+    ["tr2", "Tracce 2"],
+    ["tema3", "Tema 3"],
+    ["tag3", "Tag 3"],
+    ["deb3", "Debolezza 3"],
+    ["mis3", "Mistero 3"],
+    ["tr3", "Tracce 3"],
+    ["tema4", "Tema 4"],
+    ["tag4", "Tag 4"],
+    ["deb4", "Debolezza 4"],
+    ["mis4", "Mistero 4"],
+    ["tr4", "Tracce 4"],
     ["estati", "Estati al Campo"],
     ["dracme", "Dracme"],
+    ["stati", "Stati"],
     ["stato", "Stato"],
     ["pv", "Volto"],
     ["player", "Interpretato da"],
@@ -5039,6 +5151,34 @@ var WG_CONFIG = {
     sangue: "sangue",
     estati: "estati",
     "anni al campo": "estati",
+    "identita 1": "mis1",
+    "tema i": "tema1",
+    "tag i": "tag1",
+    "debolezza i": "deb1",
+    "mistero i": "mis1",
+    "identita i": "mis1",
+    "tracce i": "tr1",
+    "identita 2": "mis2",
+    "tema ii": "tema2",
+    "tag ii": "tag2",
+    "debolezza ii": "deb2",
+    "mistero ii": "mis2",
+    "identita ii": "mis2",
+    "tracce ii": "tr2",
+    "identita 3": "mis3",
+    "tema iii": "tema3",
+    "tag iii": "tag3",
+    "debolezza iii": "deb3",
+    "mistero iii": "mis3",
+    "identita iii": "mis3",
+    "tracce iii": "tr3",
+    "identita 4": "mis4",
+    "tema iv": "tema4",
+    "tag iv": "tag4",
+    "debolezza iv": "deb4",
+    "mistero iv": "mis4",
+    "identita iv": "mis4",
+    "tracce iv": "tr4",
     "genitore divino": "villaggio",
     genitore: "villaggio",
     discendenza: "villaggio",
@@ -8575,11 +8715,15 @@ var WG_CONFIG = {
           var r = d.createElement("div");
           r.className = "olf-ac-pgs";
           r.innerHTML =
-            "<small>I suoi semidei</small><div>" +
+            "<small>" + (cs.length === 1 ? "Il suo semidio" : "I suoi " + cs.length + " semidei") + "</small><div>" +
             cs
               .map(function (c) {
-                var v = vOf(c);
-                return '<a href="/?t=' + esc(c.t) + '" title="' + esc(c.nome) + '" style="--vc:' + esc(v.c || "#d4a554") + '">' + pic(c, "olf-ac-pic") + "</a>";
+                var v = vOf(c),
+                  sub = window.olfSub ? window.olfSub(c, v) : v.name || "";
+                return (
+                  '<a href="/?t=' + esc(c.t) + '" title="' + esc(c.nome) + '" style="--vc:' + esc(v.c || "#d4a554") + '">' + pic(c, "olf-ac-pic") +
+                  '<span class="olf-ac-pt"><b>' + esc(c.nome) + "</b><i>" + esc(sub) + "</i></span>" + (v.kanji ? '<em class="olf-ac-k">' + esc(v.kanji) + "</em>" : "") + "</a>"
+                );
               })
               .join("") +
             "</div>";
@@ -8696,35 +8840,30 @@ var WG_CONFIG = {
   /* ---------- la barra laterale ---------- */
   function rail() {
     var r = q("nav.wg-rail");
-    if (!r || q(".nx-burger", r)) return;
-    var b = d.createElement("button");
-    b.type = "button";
-    b.className = "nx-burger";
-    b.setAttribute("aria-label", "Apri il menu");
-    b.setAttribute("aria-expanded", "false");
-    b.innerHTML = svg("M4 7h16M4 12h16M4 17h16");
-    var list = q(".wg-rail-list", r);
-    r.insertBefore(b, list);
-    b.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var on = !d.body.classList.contains("olf-nav-open");
-      d.body.classList.toggle("olf-nav-open", on);
-      b.setAttribute("aria-expanded", String(on));
-    });
-    d.addEventListener("click", function (e) {
-      if (d.body.classList.contains("olf-nav-open") && !r.contains(e.target)) {
-        d.body.classList.remove("olf-nav-open");
-        b.setAttribute("aria-expanded", "false");
-      }
-    });
-    d.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") d.body.classList.remove("olf-nav-open");
-    });
+    if (!r || r.getAttribute("data-nx")) return;
+    r.setAttribute("data-nx", "1");
+    /* in fondo alla barra: su, tema, giu' */
+    var foot = q(".wg-rail-foot", r),
+      th = foot && q(".wg-theme-btn", foot),
+      up = foot && q(".wg-up-btn", foot);
+    if (foot && th && up) {
+      var ic = q(".wg-rail-ico", up);
+      if (ic) ic.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+      foot.insertBefore(up, th);
+      var dn = d.createElement("button");
+      dn.type = "button";
+      dn.className = "wg-rail-item nx-down-btn";
+      dn.setAttribute("title", "Vai in fondo");
+      dn.innerHTML = '<span class="wg-rail-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="wg-rail-label">Vai in fondo</span>';
+      foot.appendChild(dn);
+      dn.addEventListener("click", function () {
+        window.scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" });
+      });
+    }
     /* le etichette al passaggio, quando la barra e' chiusa */
     var tip = null;
     r.addEventListener("mouseover", function (e) {
-      if (d.body.classList.contains("olf-nav-open")) return;
-      var a = e.target.closest ? e.target.closest(".wg-rail-item, .nx-burger, .olf-who-btn") : null;
+      var a = e.target.closest ? e.target.closest(".wg-rail-item, .olf-who-btn") : null;
       if (!a) return;
       var t = a.getAttribute("title") || a.getAttribute("aria-label") || ((q(".wg-rail-label", a) || {}).textContent || "");
       if (a.classList.contains("olf-who-btn")) t = "Gioca come";
@@ -8762,15 +8901,6 @@ var WG_CONFIG = {
       })
       .join("");
     if (brand) brand.parentNode.insertBefore(p, brand.nextSibling);
-    var ar = d.createElement("span");
-    ar.className = "nx-arrows";
-    ar.innerHTML = '<button type="button" data-go="up" aria-label="Torna su">' + svg("M12 20V4M5 11l7-7 7 7") + '</button>/<button type="button" data-go="down" aria-label="Vai in fondo">' + svg("M12 4v16M5 13l7 7 7-7") + "</button>";
-    bar.appendChild(ar);
-    ar.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("button[data-go]") : null;
-      if (!b) return;
-      window.scrollTo({ top: b.getAttribute("data-go") === "up" ? 0 : d.documentElement.scrollHeight, behavior: "smooth" });
-    });
   }
 
   /* ---------- schede delle sezioni ---------- */
@@ -8843,6 +8973,26 @@ var WG_CONFIG = {
     var stag = t.m === 12 || t.m <= 2 ? "inverno" : t.m <= 5 ? "primavera" : t.m <= 8 ? "estate" : "autunno";
     set("season", stag + " / " + MESI[t.m - 1]);
     set("stag", stag);
+    /* l'Oracolo: un responso al giorno */
+    var ORC = [
+      "Chi segue il fumo verde trover&agrave; la porta, ma non la strada del ritorno.",
+      "Tre partiranno verso ovest; due torneranno, e uno non sar&agrave; pi&ugrave; lo stesso.",
+      "Il figlio del mare temer&agrave; il fuoco, la figlia del fuoco temer&agrave; lo specchio.",
+      "Un dono rifiutato torner&agrave; come debito.",
+      "Quando il pino trema, conta le stelle: ne mancher&agrave; una.",
+      "Ci&ograve; che il lago restituisce, il bosco lo reclama.",
+      "Il cerchio delle Case si spezzer&agrave; dove nessuno guarda.",
+      "Una bandiera rubata vale meno di una promessa mantenuta.",
+      "Chi mente alla Foschia sar&agrave; creduto. Una volta sola.",
+      "La voce di un dio arriva tardi, ma arriva.",
+      "Un mortale vedr&agrave;, e il suo silenzio coster&agrave; caro.",
+      "Fra le fragole cresce qualcosa che non dovrebbe.",
+      "Il bronzo celeste non taglia i legami: per quelli serve altro.",
+      "Ci&ograve; che hai perso nel Labirinto ti cercher&agrave; fino in superficie.",
+    ];
+    var doy = Math.floor((Date.UTC(t.y, t.m - 1, t.d) - Date.UTC(t.y, 0, 0)) / 864e5);
+    set("oracle", ORC[doy % ORC.length]);
+    set("oracled", "Responso n. " + ((doy % ORC.length) + 1) + " &middot; " + t.d + " " + MESI[t.m - 1]);
     set("wx", {
       inverno: "Neve sulla Collina e ghiaccio ai bordi del lago. Le canoe riposano; la Caccia alla bandiera, purtroppo per qualcuno, no.",
       primavera: "Le fragole tornano a fiorire e le driadi sono di nuovo di buon umore. Quasi tutte.",
@@ -9184,6 +9334,10 @@ var WG_CONFIG = {
     el.innerHTML =
       '<a class="nx-dos-ph" href="' + esc(x.href) + '">' + photo(x, "nx-dos-img") + '<span class="nx-dos-stamp">Archivio<br>del Campo</span><strong>' + esc(x.title) + "</strong></a>" +
       '<div class="nx-dos-b">' + (x.desc ? "<p>" + esc(x.desc) + "</p>" : "") + '<div class="nx-dos-rows">' + rows + "</div>" +
+      '<div class="nx-dos-steps"><span class="nx-dos-k">Come si entra al Campo</span><ol>' +
+      '<li><b>Prenota un volto</b><small>nei Prestavolti, prima di tutto il resto</small></li>' +
+      '<li><b>Scrivi la scheda</b><small>in Schede in revisione, partendo dal modello</small></li>' +
+      '<li><b>Aspetta il segno</b><small>lo staff ti riconosce e ti assegna la Casa</small></li></ol></div>' +
       '<div class="nx-dos-f">' + counts(x) + lastLine(x) + "</div></div>";
     x.li.appendChild(el);
     var aside = d.createElement("aside");
@@ -9229,38 +9383,87 @@ var WG_CONFIG = {
       if (v && v.n > 0) (by[v.n] = by[v.n] || []).push(c);
     });
     var lived = Object.keys(by).length;
-    var star = l.filter(function (c) {
+    function sub(c) {
+      var v = vOf(c);
+      return window.olfSub ? window.olfSub(c, v) : v.name || "";
+    }
+    /* il muro degli eroi: le schede in evidenza (fissate in Schede approvate) */
+    var heroes = l.filter(function (c) {
       return c.sheet && c.sheet.fame;
-    })[0] || l[l.length - 1];
-    var sv = star ? vOf(star) : {};
-    var feat = star
-      ? '<a class="nx-star" href="/?t=' + esc(star.t) + '" style="--vc:' + esc(sv.c || "") + '"><span class="nx-star-pic"' + bg(star.ritratto) + '></span><span class="nx-star-b"><small>' + (star.sheet && star.sheet.fame ? "In evidenza" : "Ultimo arrivo") + "</small><strong>" + esc(star.nome) + "</strong><em>" + esc(window.olfSub ? window.olfSub(star, sv) : sv.name || "") + "</em>" + (star.citazione ? "<q>" + esc(star.citazione) + "</q>" : "") + "</span></a>"
-      : "";
+    });
+    var cards = heroes
+      .map(function (c) {
+        var v = vOf(c);
+        return '<a class="nx-hero-c" href="/?t=' + esc(c.t) + '" style="--vc:' + esc(v.c || "") + '"><span class="nx-hero-pic"' + bg(c.ritratto) + '></span><b>' + esc(c.nome) + "</b><small>" + esc(v.kanji ? "Casa " + v.kanji : sub(c)) + "</small></a>";
+      })
+      .join("");
+    for (var k = heroes.length; k < 4; k++) cards += '<span class="nx-hero-c is-empty"><span class="nx-hero-pic"></span><b>Il prossimo eroe</b><small>scelto dallo staff</small></span>';
+    var wall =
+      '<div class="nx-wall"><div class="nx-wall-h"><span>Il muro degli eroi</span><i>' + heroes.length + " " + (heroes.length === 1 ? "eroe" : "eroi") + '</i></div><div class="nx-wall-row">' + cards + "</div></div>";
     var grid = gods
       .map(function (g) {
         var who = by[g.n] || [],
           faces = who.slice(0, 3).map(function (c) {
-            return '<span class="nx-cb-face" title="' + esc(c.nome) + '"' + bg(c.ritratto) + "></span>";
+            return '<span class="nx-cb-face"' + bg(c.ritratto) + "></span>";
           }).join("");
-        var href = who.length ? "/?t=" + who[0].t : "/?f=" + (g.f || "65123255");
         return (
-          '<a class="nx-cb' + (who.length ? " is-on" : "") + '" href="' + esc(href) + '" style="--vc:' + esc(g.c) + '" title="Casa ' + esc(g.kanji) + " · " + esc(g.name) + (who.length ? " · " + esc(who.map(function (c) {
-            return c.nome;
-          }).join(", ")) : " · vuota") + '">' +
+          '<a class="nx-cb' + (who.length ? " is-on" : "") + '" href="' + esc(who.length ? "/?t=" + who[0].t : "/?f=" + (g.f || "65123255")) + '" data-n="' + g.n + '" style="--vc:' + esc(g.c) + '" title="Casa ' + esc(g.kanji) + " · " + esc(g.name) + (who.length ? "" : " · ancora vuota") + '">' +
           '<span class="nx-cb-n">' + esc(g.kanji) + "</span>" +
           '<svg viewBox="0 0 24 24" aria-hidden="true">' + g.svg + "</svg>" +
           '<span class="nx-cb-g">' + esc(g.name) + "</span>" +
-          (who.length ? '<span class="nx-cb-faces">' + faces + (who.length > 3 ? "<i>+" + (who.length - 3) + "</i>" : "") + "</span>" : "") +
+          (who.length ? '<span class="nx-cb-faces">' + faces + (who.length > 3 ? "<i>+" + (who.length - 3) + "</i>" : "") + '</span><span class="nx-cb-c">' + who.length + "</span>" : "") +
           "</a>"
         );
       })
       .join("");
     aside.innerHTML =
       '<div class="nx-case-h"><span class="nx-case-k">Ω &middot; Il cerchio delle Case</span><h3>Chi abita il Campo</h3>' +
-      '<p><b>' + l.length + "</b> " + (l.length === 1 ? "semidio riconosciuto" : "semidei riconosciuti") + " <i>/</i> <b>" + lived + "</b> " + (lived === 1 ? "Casa abitata" : "Case abitate") + " <i>/</i> <b>" + (gods.length - lived) + "</b> in attesa</p></div>" +
-      feat +
+      "<p><b>" + l.length + "</b> " + (l.length === 1 ? "semidio riconosciuto" : "semidei riconosciuti") + " <i>/</i> <b>" + lived + "</b> " + (lived === 1 ? "Casa abitata" : "Case abitate") + " <i>/</i> <b>" + (gods.length - lived) + "</b> in attesa</p></div>" +
+      wall +
       '<div class="nx-cbs">' + grid + "</div>" +
+      '<div class="nx-cb-drawer" hidden></div>' +
       '<div class="nx-case-f"><a href="/?f=65123249">Tutte le schede' + arrow() + '</a><a href="/?f=65123251">Prenota un volto' + arrow() + "</a></div>";
+    /* una Casa abitata si apre sotto la griglia: tutti i suoi semidei, anche se sono dieci */
+    var drawer = q(".nx-cb-drawer", aside);
+    aside.addEventListener("click", function (e) {
+      var x = e.target.closest ? e.target.closest(".nx-cb-x") : null;
+      if (x) {
+        e.preventDefault();
+        drawer.hidden = true;
+        qa(".nx-cb.is-open", aside).forEach(function (o) {
+          o.classList.remove("is-open");
+        });
+        return;
+      }
+      var cb = e.target.closest ? e.target.closest("a.nx-cb.is-on") : null;
+      if (!cb) return;
+      e.preventDefault();
+      var n = +cb.getAttribute("data-n"),
+        g = gods.filter(function (y) {
+          return y.n === n;
+        })[0],
+        who = by[n] || [];
+      var was = cb.classList.contains("is-open");
+      qa(".nx-cb.is-open", aside).forEach(function (o) {
+        o.classList.remove("is-open");
+      });
+      if (was) {
+        drawer.hidden = true;
+        return;
+      }
+      cb.classList.add("is-open");
+      drawer.style.setProperty("--vc", g.c);
+      drawer.innerHTML =
+        '<div class="nx-cbd-h"><span class="nx-cbd-n">' + esc(g.kanji) + '</span><div><b>' + esc(g.name) + "</b><small>" + esc((g.land || "").replace(/^Casa [IVXLC]+ \u00b7 /, "")) + " &middot; " + who.length + " " + (who.length === 1 ? "semidio" : "semidei") + '</small></div><a href="#" class="nx-cb-x" aria-label="Chiudi">&times;</a></div>' +
+        '<div class="nx-cbd-l">' +
+        who
+          .map(function (c) {
+            return '<a href="/?t=' + esc(c.t) + '"><span class="nx-cbd-pic"' + bg(c.ritratto) + "></span><b>" + esc(c.nome) + "</b><small>" + esc(c.nick || "") + "</small></a>";
+          })
+          .join("") +
+        "</div>";
+      drawer.hidden = false;
+    });
   }
 
   /* ---------- Prestavolti: la galleria si compone da sola dalle schede ---------- */
