@@ -3944,3 +3944,5 @@ html body#topic.nx-game .container .fast, html body#topic.nx-game .container .wg
   #0f0f0f!important}
 @media (max-width:760px){html body#topic.nx-game .topic li.post tr.center>td.right{padding:26px 20px 22px!important} html body .nx-dc{width:66px; height:66px} html body .nx-dc b{font-size:46px!important}}
 html body .container .fast, html body .container .wg-qr{max-width:var(--nx-w)!important; margin-left:auto!important; margin-right:auto!important; box-sizing:border-box}
+html body .nx-narr .nx-dlg .av-say, html body .nx-narr .av-say{color:color-mix(in srgb, var(--vc, #e8732c) 72%, #ffffff)!important; font-weight:600; font-style:normal}
+html.wg-light body .nx-narr .nx-dlg .av-say, html.wg-light body .nx-narr .av-say, html.wg-light body .nx-narr .nx-dlg{color:color-mix(in srgb, var(--vc, #c95a17) 88%, #000000)!important; text-shadow:none}
