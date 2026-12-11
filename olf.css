@@ -4003,3 +4003,14 @@ html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>a:not(.nickname){gr
 html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm::after{content:none; grid-area:day}
 html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-dayfirst::after{content:attr(data-day)!important; display:block!important; justify-self:center; margin:10px 0 10px; padding:5px 11px; border-radius:999px!important; background:rgba(255,255,255,.07); font:700 8.5px/1 'Space Mono', monospace; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.55)}
 html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-dayfirst{margin-top:4px!important}
+
+/* v8.6 - un avatar per ogni messaggio, anche i miei (a destra) */
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm>.wg-ava, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-next>.wg-ava{visibility:visible!important; align-self:start!important; grid-row:2 / 5!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm::before, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-next::before, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.nx-cont::before{border-radius:6px 18px 18px 18px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me{grid-template-columns:minmax(0, 1fr) fit-content(236px) 28px!important; grid-template-areas:"day day day" ". name ava" ". msg ava" ". meta ava"!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me::before, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me.nx-next::before, html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me.nx-cont::before{grid-column:2!important; border-radius:18px 6px 18px 18px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.wg-ava{display:block!important; grid-area:ava!important; grid-row:2 / 5!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.nickname{display:block!important; justify-self:end!important; color:rgba(23,11,3,.72)!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me.nx-cont>.nickname{display:none!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me>.tmsg{padding-top:3px!important}
+html.nx-fr-falo .nx-falo-root ol#tagObject>li.wg-tm.wg-tm-me.nx-cont>.tmsg{padding-top:8px!important}
