@@ -2811,8 +2811,8 @@ html body .wg-topbar .menuwrap li.menu:not(.wg-nav)>a .wg-ico::before, html body
 html body .wg-topbar .menuwrap li.menu:not(.wg-nav)>a .wg-ico svg{width:18px!important; height:18px!important; color:currentColor!important; stroke:currentColor!important; filter:none!important}
 html body .wg-topbar .menuwrap li.menu:not(.wg-nav):hover>a .wg-ico{color:var(--acc)!important; transform:none!important}
 html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a{width:36px!important}
-html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a .nick, html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a:has(.avatar img) .wg-ico{display:none!important}
-html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar{display:block!important; position:relative!important; top:0!important; left:auto!important; width:28px!important; height:28px!important; margin:0!important; border:0!important; border-radius:50%!important; overflow:hidden!important; box-shadow:0 0 0 1.5px var(--line3)!important}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a .nick{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar{display:none!important}
 html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account .avatar img{width:100%!important; height:100%!important; object-fit:cover}
 html body .wg-topbar .olf-who{display:none!important}
 .nx-arrows{display:flex; align-items:center; gap:6px; margin-left:12px; padding-left:12px; border-left:1px solid var(--line); font:400 13px/1 var(--f-mono); color:var(--faint)}
@@ -3695,10 +3695,10 @@ html body .nx-case .nx-cbs, html body .nx-case .nx-cb-drawer{margin-bottom:16px!
    ===================================================================== */
 /* barra laterale: gli strumenti */
 html body nav.wg-rail .nx-tools{margin-top:9px!important}
-html body .wg-topbar .al-tt-btn{display:none!important}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.al-tt-li, html body .wg-topbar .al-tt-btn{display:none!important}
 /* in alto l'account e' solo un'icona: il volto e' quello del personaggio, a sinistra */
 html body .wg-topbar a[class^="user"] .avatar{display:none!important}
-html body .wg-topbar a[class^="user"] .al-user-ico{display:inline-grid!important; place-items:center; width:30px; height:30px; border:1px solid var(--line2); border-radius:50%!important; color:var(--text-strong)}
+html body .wg-topbar.wg-topbar .menuwrap .left>li.av-m-account>a .al-user-ico, html body .wg-topbar a[class^="user"] .al-user-ico{display:inline-grid!important; place-items:center; width:30px; height:30px; border:1px solid var(--line2); border-radius:50%!important; color:var(--text-strong)}
 html body .wg-topbar a[class^="user"] .al-user-ico svg{width:16px; height:16px}
 html body .wg-topbar a[class^="user"]:hover .al-user-ico{border-color:var(--acc); color:var(--acc)}
 
@@ -3885,3 +3885,9 @@ html body .olf-stats.is-big.olf-mist .olf-top .olf-cts{grid-template-columns:rep
 .olf-dr-t b{display:block; font:900 28px/1 var(--f-serif); color:#e8c46a}
 html.wg-light .olf-dr-t b{color:#9c6e1d}
 .olf-dr-t small{display:block; margin-top:3px; font:400 9px/1.25 var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+html body .nx-phone .nx-ph>div, html body .nx-entra div, html body .nx-tinfo div{margin-left:0; margin-right:0}
+html body .nx-phone .nx-ph-st{align-self:stretch; margin:0!important}
+html body .nx-phone .nx-ph-bar{margin:9px auto 2px!important}
+html body .nx-phone .nx-ph-scr{margin:8px 2px 0!important}
+.nx-en-l{grid-template-columns:repeat(auto-fit, minmax(200px, 250px))!important; justify-content:center}
+html body .container .olf-dr-coin, html body .container .olf-dr-coin::after, html body .container .nx-tinfo-b, html body .container .nx-dots i{border-radius:50%!important}
