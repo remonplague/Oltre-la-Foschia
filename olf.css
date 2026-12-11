@@ -3891,3 +3891,6 @@ html body .nx-phone .nx-ph-bar{margin:9px auto 2px!important}
 html body .nx-phone .nx-ph-scr{margin:8px 2px 0!important}
 .nx-en-l{grid-template-columns:repeat(auto-fit, minmax(200px, 250px))!important; justify-content:center}
 html body .container .olf-dr-coin, html body .container .olf-dr-coin::after, html body .container .nx-tinfo-b, html body .container .nx-dots i{border-radius:50%!important}
+html body .nx-tinfo .nx-tinfo-l a{width:auto!important; min-width:0!important; height:auto!important; min-height:0!important; justify-content:flex-start!important; text-align:left!important; box-shadow:none!important; transform:none!important}
+html body .nx-tinfo .nx-tinfo-l a svg{display:block!important; flex:none}
+html body .nx-tinfo .nx-tinfo-l a span{display:inline!important}
