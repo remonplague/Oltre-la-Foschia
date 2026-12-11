@@ -8783,7 +8783,9 @@ var WG_CONFIG = {
         var m = cnt.textContent.match(/(\d+)\D+(\d+)/);
         if (m) cnt.innerHTML = "<b>" + m[1] + "</b> " + (+m[1] === 1 ? "discussione" : "discussioni") + " / <b>" + m[2] + "</b> " + (+m[2] === 1 ? "risposta" : "risposte");
       }
-      var a = q(".wg-card-title a", li);
+      var a = q(".wg-card-title a", li),
+        h = q(".wg-card-title", li);
+      if (h) fit(h);
       if (a) {
         var go = d.createElement("a");
         go.className = "nx-go";
@@ -8793,6 +8795,34 @@ var WG_CONFIG = {
         li.appendChild(go);
       }
     });
+  }
+
+  /* i titoli lunghi si stringono invece di spezzarsi a meta' parola */
+  function fit(h) {
+    var n = 0;
+    h.style.removeProperty("font-size");
+    var size = parseFloat(getComputedStyle(h).fontSize) || 34;
+    while (n++ < 14 && h.scrollWidth > h.clientWidth + 1 && size > 18) {
+      size -= 2;
+      h.style.setProperty("font-size", size + "px", "important");
+    }
+    var a = q("a", h);
+    if (a) {
+      var words = a.textContent.trim().split(/\s+/);
+      var longest = words.reduce(function (m, w) {
+        return w.length > m.length ? w : m;
+      }, "");
+      var probe = d.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit;text-transform:inherit;letter-spacing:inherit";
+      probe.textContent = longest;
+      h.appendChild(probe);
+      var pad = parseFloat(getComputedStyle(h).paddingLeft) + parseFloat(getComputedStyle(h).paddingRight);
+      while (n++ < 30 && probe.offsetWidth > h.clientWidth - pad && size > 18) {
+        size -= 2;
+        h.style.setProperty("font-size", size + "px", "important");
+      }
+      h.removeChild(probe);
+    }
   }
 
   /* ---------- homepage ---------- */
@@ -8936,6 +8966,9 @@ var WG_CONFIG = {
         return a.textContent.trim();
       })
       .filter(Boolean);
+    on = on.filter(function (x, i) {
+      return on.indexOf(x) === i;
+    });
     if (on.length) set2("online", esc(on.slice(0, 6).join(", ")));
   }
 
