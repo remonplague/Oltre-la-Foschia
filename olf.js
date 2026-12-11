@@ -8842,6 +8842,14 @@ var WG_CONFIG = {
     set("year", String(t.y));
     var stag = t.m === 12 || t.m <= 2 ? "inverno" : t.m <= 5 ? "primavera" : t.m <= 8 ? "estate" : "autunno";
     set("season", stag + " / " + MESI[t.m - 1]);
+    set("stag", stag);
+    set("wx", {
+      inverno: "Neve sulla Collina e ghiaccio ai bordi del lago. Le canoe riposano; la Caccia alla bandiera, purtroppo per qualcuno, no.",
+      primavera: "Le fragole tornano a fiorire e le driadi sono di nuovo di buon umore. Quasi tutte.",
+      estate: "Il Campo &egrave; pieno, la spiaggia anche. Le naiadi chiedono un po&rsquo; di silenzio.",
+      autunno: "Foglie sul sentiero del Bosco e le prime partenze. Chi resta prepara le Case per l&rsquo;inverno.",
+    }[stag] || "");
+    set("mese", MESI[t.m - 1]);
     var last = new Date(t.y, t.m, 0).getDate();
     set("onrol", "<b>On-rol:</b> dal 01." + ("0" + t.m).slice(-2) + " al " + last + "." + ("0" + t.m).slice(-2));
     /* il Campo stasera va in fondo, dopo le sezioni */
@@ -8859,9 +8867,12 @@ var WG_CONFIG = {
     if (!el) return;
     var hit = null;
     try {
-      hit = JSON.parse(sessionStorage.getItem("nx-latest1") || "null");
+      hit = JSON.parse(sessionStorage.getItem("nx-latest2") || "null");
     } catch (e) {}
-    if (hit && hit.t > Date.now() - 18e4) return paint(hit.l);
+    if (hit && hit.t > Date.now() - 18e4) {
+      fire(hit.a);
+      return paint(hit.l);
+    }
     var secs = (C.turnSections || []).slice(0, 16);
     Promise.all(
       secs.map(function (f) {
@@ -8882,10 +8893,15 @@ var WG_CONFIG = {
       all.sort(function (a, b) {
         return Date.parse(b.when || 0) - Date.parse(a.when || 0);
       });
-      all = all.slice(0, 8);
+      var wk = Date.now() - 7 * 864e5,
+        act = all.filter(function (x) {
+          return Date.parse(x.when || 0) > wk;
+        }).length;
+      all = all.slice(0, 6);
       try {
-        sessionStorage.setItem("nx-latest1", JSON.stringify({ t: Date.now(), l: all }));
+        sessionStorage.setItem("nx-latest2", JSON.stringify({ t: Date.now(), l: all, a: act }));
       } catch (e) {}
+      fire(act);
       paint(all);
     });
     function paint(l) {
@@ -8896,11 +8912,31 @@ var WG_CONFIG = {
       }
       el.innerHTML = l
         .map(function (x) {
-          return '<a class="nx-lt" href="/?t=' + esc(x.id) + '"><b>' + esc(x.t) + "</b><small><i>" + esc(x.who) + "</i> / " + esc(ago(x.when)) + "</small></a>";
+          return '<a class="nx-lt" href="/?t=' + esc(x.id) + '"><b>' + esc(x.t) + "</b><small><i>" + esc(x.who) + "</i> &middot; " + esc(ago(x.when)) + "</small></a>";
         })
         .join("");
       set2("lastwho", esc(l[0].who));
     }
+  }
+  /* il fuoco del Campo: come nei libri, cresce e cambia colore con l'umore (qui: le giocate mosse in settimana) */
+  function fire(act) {
+    var box = q(".nx-fire");
+    if (!box) return;
+    act = +act || 0;
+    var lv = act === 0 ? 0 : act <= 2 ? 1 : act <= 5 ? 2 : 3,
+      moods = [
+        ["brace", "Il Campo sonnecchia. Qualcuno ravvivi il fuoco.", "#b5452b", 0.34],
+        ["fiamma bassa", "Qualche voce attorno al fuoco, il resto dorme.", "#d8622b", 0.58],
+        ["arancio vivo", "Il Campo &egrave; sveglio: si canta, si litiga, si gioca.", "#e8732c", 0.8],
+        ["oro alto", "Il fuoco supera le panche: il Campo &egrave; in festa.", "#f2b14a", 1],
+      ][lv],
+      m = Math.min(8, 0.6 + act * 0.55);
+    box.style.setProperty("--fh", moods[3]);
+    box.style.setProperty("--fc", moods[2]);
+    box.setAttribute("data-lv", lv);
+    set2("fireh", m.toFixed(1).replace(".", ",") + " <small>m</small>");
+    set2("firemood", "<b>" + moods[0] + "</b> " + moods[1]);
+    set2("fireact", act + (act === 1 ? " giocata mossa" : " giocate mosse") + " in settimana");
   }
   function set2(k, h) {
     qa('[data-nx="' + k + '"]').forEach(function (e) {
@@ -8972,6 +9008,261 @@ var WG_CONFIG = {
     if (on.length) set2("online", esc(on.slice(0, 6).join(", ")));
   }
 
+
+  /* =====================================================================
+     LE CATEGORIE: lettera greca, collana del Campo, tre impaginazioni
+     (fuori gioco = cartoline, Schedario = fascicolo + le Case,
+     luoghi di gioco = mosaico nella Foschia)
+     ===================================================================== */
+  var GREEK = ["\u03b1", "\u03b2", "\u03b3", "\u03b4", "\u03b5", "\u03b6", "\u03b7", "\u03b8", "\u03b9", "\u03ba"];
+  var IMG_RE = /url\((['"]?)(.*?)\1\)/;
+  function imgOf(li) {
+    var v = (li.style.getPropertyValue("--img") || getComputedStyle(li).getPropertyValue("--img") || "").trim(),
+      m = v.match(IMG_RE);
+    return m ? m[2] : "";
+  }
+  function cardData(li) {
+    var a = q(".wg-card-title a", li) || q("a[href*='f=']", li),
+      href = a ? a.getAttribute("href") : "#",
+      id = ((href || "").match(/f=(\d+)/) || [])[1] || "",
+      lt = q(".wg-last-title", li),
+      cnt = q(".wg-count", li),
+      nums = cnt ? (cnt.textContent.match(/\d+/g) || []) : [];
+    return {
+      li: li,
+      id: id,
+      href: href,
+      title: a ? a.textContent.trim() : "",
+      desc: ((q(".wg-card-desc", li) || {}).textContent || "").trim(),
+      chips: qa(".wg-chips a", li).map(function (x) {
+        return { t: x.textContent.trim(), h: x.getAttribute("href") };
+      }),
+      last: lt ? { t: lt.textContent.trim(), h: lt.getAttribute("href"), when: ((q(".wg-last-when", li) || {}).textContent || "").trim(), who: ((q(".wg-last-who", li) || {}).textContent || "").trim().replace(/^(scritto da|di|by)\s+/i, "") } : null,
+      topics: +(nums[0] || 0),
+      posts: +(nums[1] || 0),
+      img: imgOf(li),
+      cfg: (C.sections || {})["f" + id] || {},
+      isNew: li.classList.contains("on"),
+    };
+  }
+  function shortWhen(w) {
+    var m = String(w || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return m ? ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2) : String(w || "");
+  }
+  function arrow() {
+    return '<svg class="nx-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  }
+  function beads(n) {
+    var h = "";
+    for (var i = 0; i < Math.max(3, Math.min(n, 9)); i++) h += '<i class="nx-bd b' + (i % 5) + '"></i>';
+    return '<span class="nx-cord" aria-hidden="true"><span class="nx-cord-l"></span>' + h + "</span>";
+  }
+  var gameN = 0;
+  function cats() {
+    var list = qa(".board > li.skin_tbl");
+    list.forEach(function (cat, ci) {
+      if (cat.getAttribute("data-nxc")) return;
+      var lis = qa(".big_list > li.wg-card", cat);
+      if (!lis.length) return;
+      cat.setAttribute("data-nxc", "1");
+      var mt = q(".mtitle", cat),
+        name = mt ? mt.textContent.trim() : "",
+        info = (C.catInfo || {})[name.toLowerCase()] || [],
+        game = cat.classList.contains("wg-cat-game"),
+        sched = /schedario/i.test(name) && d.body.id === "board";
+      var head = d.createElement("div");
+      head.className = "nx-ch";
+      head.innerHTML =
+        '<span class="nx-cl" aria-hidden="true">' + GREEK[ci % GREEK.length] + '</span><div class="nx-ct"><h2>' + esc(name) + "</h2>" +
+        (info[0] ? "<em>" + esc(info[0]) + "</em>" : "") + "</div>" + beads(lis.length);
+      var tb = q("table.mback", cat);
+      cat.insertBefore(head, tb || cat.firstChild);
+      var data = lis.map(cardData);
+      if (sched) {
+        cat.classList.add("nx-cat-sched");
+        dossier(cat, data[0]);
+      } else if (game) {
+        cat.classList.add("nx-cat-game");
+        mosaic(cat, data, name);
+      } else {
+        cat.classList.add("nx-cat-off");
+        data.forEach(postcard);
+      }
+    });
+  }
+  function lastLine(x) {
+    if (!x.last) return '<span class="nx-nolast">nessuna discussione, per ora</span>';
+    return '<a class="nx-lastl" href="' + esc(x.last.h) + '"><b>' + esc(x.last.t) + "</b><small>" + esc(x.last.who) + " &middot; " + esc(shortWhen(x.last.when)) + "</small></a>";
+  }
+  function counts(x) {
+    return '<span class="nx-cnt"><b>' + x.topics + "</b> " + (x.topics === 1 ? "discussione" : "discussioni") + " <i>/</i> <b>" + x.posts + "</b> " + (x.posts === 1 ? "risposta" : "risposte") + "</span>";
+  }
+  function photo(x, cls) {
+    return '<span class="' + cls + '"' + (x.img ? " style=\"--ph:url('" + esc(x.img.replace(/'/g, "%27")) + "')\"" : "") + "></span>";
+  }
+
+  /* fuori dal gioco: cartoline */
+  function postcard(x, i) {
+    var el = d.createElement("div");
+    el.className = "nx-pc";
+    el.innerHTML =
+      '<a class="nx-pc-ph" href="' + esc(x.href) + '" tabindex="-1" aria-hidden="true">' + photo(x, "nx-pc-img") + '<span class="nx-pc-n">' + ("0" + (i + 1)).slice(-2) + "</span>" + (x.isNew ? '<span class="nx-new">nuovo</span>' : "") + "</a>" +
+      '<div class="nx-pc-b"><h3><a href="' + esc(x.href) + '">' + esc(x.title) + "</a></h3>" + (x.desc ? "<p>" + esc(x.desc) + "</p>" : "") +
+      (x.chips.length ? '<div class="nx-pc-subs">' + x.chips.map(function (c) {
+        return '<a href="' + esc(c.h) + '">' + esc(c.t) + "</a>";
+      }).join("") + "</div>" : "") +
+      "</div>" +
+      '<div class="nx-pc-f">' + counts(x) + lastLine(x) + "</div>";
+    x.li.appendChild(el);
+    x.li.classList.add("nx-li");
+  }
+
+  /* i luoghi di gioco: mosaico; la Foschia si dirada al passaggio */
+  function mosaic(cat, data, catName) {
+    var n = data.length,
+      spans = [];
+    if (n === 1) spans = ["f12"];
+    else if (n === 2) spans = ["f6", "f6"];
+    else {
+      spans = ["f6", "h6", "h6"];
+      var r = n - 3;
+      while (r > 0) {
+        var rows = Math.ceil(r / 4),
+          size = Math.ceil(r / rows);
+        for (var k = 0; k < size; k++) spans.push("s" + 12 / size);
+        r -= size;
+      }
+    }
+    var gl = q(".big_list", cat);
+    if (gl) gl.classList.add("nx-mosaic");
+    data.forEach(function (x, i) {
+      gameN++;
+      var sp = spans[i] || "s4",
+        big = sp.charAt(0) === "f";
+      x.li.classList.add("nx-li", "nx-g-" + sp);
+      var el = d.createElement("a");
+      el.className = "nx-gt" + (big ? " is-big" : "");
+      el.href = x.href;
+      var mortal = x.cfg.mortal || "",
+        truth = x.cfg.quote || x.desc;
+      el.innerHTML =
+        photo(x, "nx-gt-img") + '<span class="nx-gt-mist" aria-hidden="true"></span>' +
+        '<span class="nx-gt-top"><i>' + ("0" + gameN).slice(-2) + "</i>" + (big ? "<span>" + esc(catName) + "</span>" : "") + "</span>" +
+        '<span class="nx-gt-cnt">' + (x.topics ? "<b>" + x.topics + "</b> " + (x.topics === 1 ? "giocata" : "giocate") : "nessuna giocata") + "</span>" +
+        (x.isNew ? '<span class="nx-new">nuovo</span>' : "") +
+        '<span class="nx-gt-b"><strong>' + esc(x.title) + "</strong>" +
+        '<span class="nx-gt-fog">' +
+        (mortal ? '<em class="nx-gt-m"><i>Ai mortali sembra</i>' + esc(mortal) + "</em>" : "") +
+        (truth ? '<em class="nx-gt-t"><i>Oltre la Foschia</i>' + esc(truth) + "</em>" : "") +
+        "</span>" +
+        '<span class="nx-gt-last">' + (x.last ? "<b>" + esc(x.last.t) + "</b> " + esc(x.last.who) + " &middot; " + esc(shortWhen(x.last.when)) : "La scena &egrave; libera") + arrow() + "</span></span>";
+      x.li.appendChild(el);
+      if (x.chips.length) {
+        var ch = d.createElement("span");
+        ch.className = "nx-gt-subs";
+        ch.innerHTML = x.chips.map(function (c) {
+          return '<a href="' + esc(c.h) + '">' + esc(c.t) + "</a>";
+        }).join("");
+        x.li.appendChild(ch);
+      }
+    });
+  }
+
+  /* lo Schedario: il fascicolo a sinistra, le Case a destra */
+  function dossier(cat, x) {
+    if (!x) return;
+    var gl = q(".big_list", cat);
+    if (gl) gl.classList.add("nx-sched-l");
+    x.li.classList.add("nx-li");
+    var el = d.createElement("div");
+    el.className = "nx-dos";
+    var rows = x.chips
+      .map(function (c, i) {
+        return '<a class="nx-dos-r" href="' + esc(c.h) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span>" + esc(c.t) + '</span><b data-nxs="' + i + '"></b>' + arrow() + "</a>";
+      })
+      .join("");
+    el.innerHTML =
+      '<a class="nx-dos-ph" href="' + esc(x.href) + '">' + photo(x, "nx-dos-img") + '<span class="nx-dos-stamp">Archivio<br>del Campo</span><strong>' + esc(x.title) + "</strong></a>" +
+      '<div class="nx-dos-b">' + (x.desc ? "<p>" + esc(x.desc) + "</p>" : "") + '<div class="nx-dos-rows">' + rows + "</div>" +
+      '<div class="nx-dos-f">' + counts(x) + lastLine(x) + "</div></div>";
+    x.li.appendChild(el);
+    var aside = d.createElement("aside");
+    aside.className = "nx-case";
+    aside.setAttribute("aria-label", "Le Case");
+    aside.innerHTML = '<p class="nx-empty">La Foschia si dirada&hellip;</p>';
+    (gl || cat).parentNode.insertBefore(aside, (gl || cat).nextSibling);
+    var wrap = d.createElement("div");
+    wrap.className = "nx-sched-grid";
+    gl.parentNode.insertBefore(wrap, gl);
+    wrap.appendChild(gl);
+    wrap.appendChild(aside);
+    if (!window.OLF_PG) return;
+    window.OLF_PG.index().then(function (ix) {
+      var ok = ix.list.filter(function (y) {
+          return y.ok;
+        }).length,
+        rev = ix.list.length - ok;
+      var b0 = q('[data-nxs="0"]', el),
+        b1 = q('[data-nxs="1"]', el);
+      if (b0) b0.textContent = ok;
+      if (b1) b1.textContent = rev;
+    });
+    window.OLF_PG.all().then(function (l) {
+      cabins(aside, (l || []).filter(function (c) {
+        return c && c.nome;
+      }));
+    });
+  }
+  function bg(u) {
+    return /^https?:/.test(u || "") ? " style=\"background-image:url('" + esc(String(u).replace(/'/g, "%27")) + "')\"" : "";
+  }
+  function cabins(aside, l) {
+    var gods = (window.OLF_GODS || []).filter(function (g) {
+      return g.n > 0;
+    });
+    gods.sort(function (a, b) {
+      return a.n - b.n;
+    });
+    var by = {};
+    l.forEach(function (c) {
+      var v = vOf(c);
+      if (v && v.n > 0) (by[v.n] = by[v.n] || []).push(c);
+    });
+    var lived = Object.keys(by).length;
+    var star = l.filter(function (c) {
+      return c.sheet && c.sheet.fame;
+    })[0] || l[l.length - 1];
+    var sv = star ? vOf(star) : {};
+    var feat = star
+      ? '<a class="nx-star" href="/?t=' + esc(star.t) + '" style="--vc:' + esc(sv.c || "") + '"><span class="nx-star-pic"' + bg(star.ritratto) + '></span><span class="nx-star-b"><small>' + (star.sheet && star.sheet.fame ? "In evidenza" : "Ultimo arrivo") + "</small><strong>" + esc(star.nome) + "</strong><em>" + esc(window.olfSub ? window.olfSub(star, sv) : sv.name || "") + "</em>" + (star.citazione ? "<q>" + esc(star.citazione) + "</q>" : "") + "</span></a>"
+      : "";
+    var grid = gods
+      .map(function (g) {
+        var who = by[g.n] || [],
+          faces = who.slice(0, 3).map(function (c) {
+            return '<span class="nx-cb-face" title="' + esc(c.nome) + '"' + bg(c.ritratto) + "></span>";
+          }).join("");
+        var href = who.length ? "/?t=" + who[0].t : "/?f=" + (g.f || "65123255");
+        return (
+          '<a class="nx-cb' + (who.length ? " is-on" : "") + '" href="' + esc(href) + '" style="--vc:' + esc(g.c) + '" title="Casa ' + esc(g.kanji) + " · " + esc(g.name) + (who.length ? " · " + esc(who.map(function (c) {
+            return c.nome;
+          }).join(", ")) : " · vuota") + '">' +
+          '<span class="nx-cb-n">' + esc(g.kanji) + "</span>" +
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' + g.svg + "</svg>" +
+          '<span class="nx-cb-g">' + esc(g.name) + "</span>" +
+          (who.length ? '<span class="nx-cb-faces">' + faces + (who.length > 3 ? "<i>+" + (who.length - 3) + "</i>" : "") + "</span>" : "") +
+          "</a>"
+        );
+      })
+      .join("");
+    aside.innerHTML =
+      '<div class="nx-case-h"><span class="nx-case-k">Ω &middot; Il cerchio delle Case</span><h3>Chi abita il Campo</h3>' +
+      '<p><b>' + l.length + "</b> " + (l.length === 1 ? "semidio riconosciuto" : "semidei riconosciuti") + " <i>/</i> <b>" + lived + "</b> " + (lived === 1 ? "Casa abitata" : "Case abitate") + " <i>/</i> <b>" + (gods.length - lived) + "</b> in attesa</p></div>" +
+      feat +
+      '<div class="nx-cbs">' + grid + "</div>" +
+      '<div class="nx-case-f"><a href="/?f=65123249">Tutte le schede' + arrow() + '</a><a href="/?f=65123251">Prenota un volto' + arrow() + "</a></div>";
+  }
+
   /* ---------- Prestavolti: la galleria si compone da sola dalle schede ---------- */
   function prestavolti() {
     if (d.body.id !== "forum" || !/[?&]f=65123251(&|$)/.test(location.search) || q(".nx-pv") || !window.OLF_PG) return;
@@ -9022,6 +9313,11 @@ var WG_CONFIG = {
     try {
       cards();
     } catch (e) {}
+    try {
+      cats();
+    } catch (e) {
+      if (window.console) console.warn("nx cats", e);
+    }
     try {
       home();
     } catch (e) {}
